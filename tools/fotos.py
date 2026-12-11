@@ -3,7 +3,7 @@ import re, json, os, io, urllib.request
 from PIL import Image
 s = open('index.html', encoding='utf-8').read()
 P = json.loads(re.search(r'^const P=(\[.*\]);$', s, re.M).group(1))
-MLI = re.compile(r'^\d+-ML[AB]\d+_\d+$')
+MLI = re.compile(r'^\d+-ML[ABU]\d+_\d+$')
 keys = sorted({str(p['img']) for p in P if MLI.match(str(p['img']))})
 ok = falta = erro = 0
 for k in keys:

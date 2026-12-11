@@ -1,6 +1,6 @@
 // Link de produto com prévia (foto, nome e preço) pro WhatsApp, Instagram e Google.
 // carvalhozchoice.pages.dev/p/123 mostra a prévia pros robôs e leva a pessoa pra /#/p/123.
-const MLI = /^\d+-ML[AB]\d+_\d+$/;
+const MLI = /^\d+-ML[ABU]\d+_\d+$/;
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const val = v => parseFloat(String(v || '').replace(/\./g, '').replace(',', '.')) || 0;
 
