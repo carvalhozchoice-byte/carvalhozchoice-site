@@ -1,0 +1,25 @@
+name: Fotos do Mercado Livre
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'tools/fotos.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: fotos
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - run: python tools/fotos.py
+      - run: |
+          git add img
+          if git diff --cached --quiet; then echo "Nenhuma foto nova"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898299+github-actions[bot]@users.noreply.github.com" commit -m "Fotos do Mercado Livre salvas no site"
+          git pull --rebase origin main
+          git push
