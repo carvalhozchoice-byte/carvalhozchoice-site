@@ -12,7 +12,9 @@ function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);
 function wrap(c,t,x,y,mw,lh,max){const w=String(t).split(/\s+/);let l='',n=0;for(let i=0;i<w.length;i++){const s=l?l+' '+w[i]:w[i];if(c.measureText(s).width>mw&&l){if(n===max-1){while(c.measureText(l+'…').width>mw&&l.includes(' '))l=l.slice(0,l.lastIndexOf(' '));c.fillText(l+'…',x,y+n*lh);return y+(n+1)*lh}c.fillText(l,x,y+n*lh);n++;l=w[i]}else l=s}if(l){c.fillText(l,x,y+n*lh);n++}return y+n*lh}
 function spaced(c,t,x,y,sp){let cx=x;for(const ch of t){c.fillText(ch,cx,y);cx+=c.measureText(ch).width+sp}return cx}
 function spacedW(c,t,sp){let w=0;for(const ch of t)w+=c.measureText(ch).width+sp;return w-sp}
-function load(list){return new Promise(r=>{const go=i=>{if(i>=list.length)return r(null);const im=new Image();im.crossOrigin='anonymous';im.onload=()=>r(im);im.onerror=()=>go(i+1);im.src=list[i]};go(0)})}
+const IMC=new Map();
+function load(list){const k=list.join('|');if(IMC.has(k))return IMC.get(k);const pr=load0(list);IMC.set(k,pr);pr.then(im=>{if(!im)IMC.delete(k)});return pr}
+function load0(list){return new Promise(r=>{const go=i=>{if(i>=list.length)return r(null);const im=new Image();im.crossOrigin='anonymous';im.onload=()=>r(im);im.onerror=()=>go(i+1);im.src=list[i]};go(0)})}
 function grain(c,W,H){const g=document.createElement('canvas');g.width=g.height=180;const x=g.getContext('2d'),d=x.createImageData(180,180);let s=7;for(let i=0;i<d.data.length;i+=4){s=(s*16807)%2147483647;const v=s%255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=14}x.putImageData(d,0,0);c.save();c.fillStyle=c.createPattern(g,'repeat');c.fillRect(0,0,W,H);c.restore()}
 function photo(c,im,x,y,w,h,rot){c.save();c.translate(x+w/2,y+h/2);c.rotate(rot);c.shadowColor='rgba(70,48,20,.20)';c.shadowBlur=46;c.shadowOffsetY=18;rr(c,-w/2,-h/2,w,h,14);c.fillStyle=C.card;c.fill();c.shadowColor='transparent';
  if(im){const p=w*.06,k=Math.min((w-2*p)/im.width,(h-2*p)/im.height),iw=im.width*k,ih=im.height*k;c.drawImage(im,-iw/2,-ih/2,iw,ih)}
@@ -117,11 +119,41 @@ function tela(c,W,H,fmt,p,o,im,ic){const L=TL[fmt]||TL.story,pr=nv(p.price),ol=n
  // QR
  const [qx,qy,qw,qh,qs]=L.qw;solid(qx,qy,qw,qh,48);tqr(c,p.url,qx+(qw-qs)/2,qy+(qh-qs)*.3,qs);c.fillStyle='#2a2622';c.font=`700 ${Math.round(Math.min(28,qw*.075))}px ${SANS}`;c.textAlign='center';c.fillText('Abrir no Mercado Livre',qx+qw/2,qy+qh-(qh-qs)*.26);c.textAlign='left';
  c.fillStyle='rgba(251,244,234,.85)';rr(c,W/2-140,H-30,280,10,5);c.fill()}
+/* estilo vitrine (padrão): cara do ícone, preço no topo, Bolota falando */
+function vsq(c,x,y,w,h,n){n=n||4.4;c.beginPath();const cx=x+w/2,cy=y+h/2,a=w/2,b=h/2;for(let i=0;i<=160;i++){const t=i/160*2*Math.PI,ct=Math.cos(t),st=Math.sin(t);c.lineTo(cx+a*Math.sign(ct)*Math.pow(Math.abs(ct),2/n),cy+b*Math.sign(st)*Math.pow(Math.abs(st),2/n))}c.closePath()}
+function vfit(c,t,f,s,mw,min){c.font=f(s);while(c.measureText(t).width>mw&&s>(min||30)){s-=2;c.font=f(s)}return s}
+const VL={story:{lab:150,pf:170,pc:[190,430,700,640,40],nm:[80,1,48,2,54],ah:400,qs:250,bf:31,bl:4,col:0},
+ feed:{lab:96,pf:134,pc:[60,310,600,640,36],nm:[1010,0,40,2,46],ah:270,qs:240,bf:26,bl:6,col:[690,310,330]},
+ quad:{lab:72,pf:110,pc:[60,250,560,560,32],nm:[866,0,34,2,40],ah:210,qs:210,bf:23,bl:5,col:[650,250,370]}};
+function vitrine(c,W,H,fmt,p,o,im,ac){const L=VL[fmt]||VL.story,CRm='#fbf4ea',pr=nv(p.price),ol=nv(p.old);
+ const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#030202');g.addColorStop(.22,'#0a0705');g.addColorStop(.62,'#4a3323');g.addColorStop(.86,'#9a6c45');g.addColorStop(1,'#e6b585');c.fillStyle=g;c.fillRect(0,0,W,H);
+ const [px,py,pw,ph,pad]=L.pc,gx=px+pw/2,gy=py+ph*.45,gl=c.createRadialGradient(gx,gy,40,gx,gy,Math.max(pw,ph)*.95);gl.addColorStop(0,'rgba(255,214,170,.38)');gl.addColorStop(.5,'rgba(255,200,150,.10)');gl.addColorStop(1,'rgba(255,200,150,0)');c.fillStyle=gl;c.fillRect(0,0,W,H);
+ const sh=(b,y,a)=>{c.shadowColor='rgba(0,0,0,'+(a||.35)+')';c.shadowBlur=b;c.shadowOffsetY=y};
+ // preço
+ c.textAlign='center';c.fillStyle='rgba(251,244,234,.6)';c.font=`500 ${Math.round(L.pf*.17)}px ${SANS}`;c.fillText(o?'BAIXOU '+o+'%':'ACHADO DO DIA',W/2,L.lab);
+ const pt='R$ '+p.price,fs=vfit(c,pt,s=>`400 ${s}px ${SERIF}`,L.pf,W-160);c.fillStyle=CRm;c.fillText(pt,W/2,L.lab+fs*.98);
+ if(o&&ol>pr){c.font=`500 ${Math.round(L.pf*.18)}px ${SANS}`;c.fillStyle='rgba(251,244,234,.55)';const t='era R$ '+fbrl(ol),tw=c.measureText(t).width,ty=L.lab+fs+L.pf*.27;c.fillText(t,W/2,ty);c.fillRect(W/2-tw/2,ty-L.pf*.065,tw,2.5)}
+ // produto
+ c.save();sh(70,30,.5);vsq(c,px,py,pw,ph);c.fillStyle='#fff';c.fill();c.restore();c.save();vsq(c,px,py,pw,ph);c.clip();if(im){const k=Math.min((pw-2*pad)/im.width,(ph-2*pad)/im.height),iw=Math.round(im.width*k),ih=Math.round(im.height*k);c.drawImage(tfade(im,iw,ih),px+(pw-iw)/2,py+(ph-ih)/2,iw,ih)}c.restore();
+ // nome
+ const [ny,cen,nf,nmax,nlh]=L.nm;c.fillStyle=CRm;c.font=`400 ${nf}px ${SERIF}`;c.textAlign=cen?'center':'left';let y=cen?py+ph+ny:ny;for(const l of tlines(c,p.name,cen?W-200:pw,nmax)){c.fillText(l,cen?W/2:px,y);y+=nlh}c.textAlign='left';
+ // Bolota, balão e QR
+ const qs=L.qs,qx=W-50-qs,qy=H-(fmt==='quad'?40:fmt==='feed'?50:70)-qs,ah=L.ah,aw=ac?ac.width*ah/ac.height:0;let ax,ay,bx,bw,byy,bh,bl,tail;
+ c.font=`500 ${L.bf}px ${SANS}`;const lh=L.bf*1.36,bp=L.bf*1.1;
+ if(!L.col){ax=50;ay=H-60-ah;bx=ax+aw+10;bw=W-bx-50;bl=tlines(c,p._pitch,bw-2*bp,L.bl);bh=bp*1.9+bl.length*lh;byy=qy-36-bh;tail=[[bx+30,byy+bh-6],[bx-26,byy+bh+40],[bx+80,byy+bh-6]]}
+ else{const [cx,cy,cw]=L.col;bx=cx;bw=cw;bl=tlines(c,p._pitch,bw-2*bp,L.bl);bh=bp*1.9+bl.length*lh;byy=cy;ax=cx+(cw-aw)/2;ay=byy+bh+34;tail=[[bx+cw*.42,byy+bh-6],[bx+cw*.5,byy+bh+30],[bx+cw*.62,byy+bh-6]]}
+ if(ac){c.save();sh(40,16,.5);c.drawImage(ac,ax,ay,aw,ah);c.restore()}
+ c.save();sh(30,10);rr(c,bx,byy,bw,bh,Math.min(44,bh/2));c.fillStyle='#f6f1ea';c.fill();c.beginPath();c.moveTo(...tail[0]);c.lineTo(...tail[1]);c.lineTo(...tail[2]);c.fill();c.restore();
+ c.fillStyle='#231a12';c.font=`500 ${L.bf}px ${SANS}`;bl.forEach((l,i)=>c.fillText(l,bx+bp,byy+bp*.95+L.bf*.95+i*lh));
+ c.save();sh(30,10);vsq(c,qx,qy,qs,qs);c.fillStyle='#fff';c.fill();c.restore();tqr(c,p.url,qx+qs*.1,qy+qs*.1,qs*.8);
+ c.textAlign='right';c.fillStyle='rgba(30,20,12,.85)';c.font=`700 ${Math.round(qs*.104)}px ${SANS}`;c.fillText('abre no Mercado Livre',qx-24,qy+qs-24);if(fmt!=='quad'){c.font=`500 ${Math.round(qs*.096)}px ${SANS}`;c.fillStyle='rgba(30,20,12,.65)';c.fillText('carvalhozchoice.pages.dev',qx-24,qy+qs-24-qs*.15)}c.textAlign='left';
+ grain(c,W,H)}
 async function make(p,fmt,H,style){await Promise.all([fonts(),qrLib()]);const [W,Hh]=FMT[fmt]||FMT.story;const cv=document.createElement('canvas');cv.width=W;cv.height=Hh;const c=cv.getContext('2d');
  c.fillStyle=C.paper;c.fillRect(0,0,W,Hh);grain(c,W,Hh);
  let im=await load(H.MLI.test(p.img)?[H.src(p.img),H.MLU(p.img)]:[H.src(p.img)]);if(!im)im=await load(['img/bolota.png']);const bol=await load(['img/bolota.png']);
  const o=H.off(p),pitch=p.pitch?H.sc(p.pitch):'',link=p.url;
- if(!style||style==='tela'){const ic=await load(['img/icone.png']);tela(c,W,Hh,fmt,Object.assign({},p,{_pitch:pitch}),o,im,ic);return new Promise((r,j)=>{try{cv.toBlob(b=>b?r(b):j(new Error('blob')),'image/png')}catch(e){j(e)}})}
+ if(!style||style==='vitrine'){const ac=await load(['img/bolota-3d.png']);vitrine(c,W,Hh,fmt,Object.assign({},p,{_pitch:pitch}),o,im,ac);return new Promise((r,j)=>{try{cv.toBlob(b=>b?r(b):j(new Error('blob')),'image/png')}catch(e){j(e)}})}
+ if(style==='tela'){const ic=await load(['img/icone.png']);tela(c,W,Hh,fmt,Object.assign({},p,{_pitch:pitch}),o,im,ic);return new Promise((r,j)=>{try{cv.toBlob(b=>b?r(b):j(new Error('blob')),'image/png')}catch(e){j(e)}})}
  if(style!=='etiqueta'){const ic=await load(['img/icone.png']);cupom(c,W,Hh,fmt,Object.assign({},p,{_pitch:pitch}),o,im,ic||bol);return new Promise((r,j)=>{try{cv.toBlob(b=>b?r(b):j(new Error('blob')),'image/png')}catch(e){j(e)}})}
  if(fmt==='story'){header(c,W,112,p,24);photo(c,im,130,196,820,730,-.03);if(o)stamp(c,890,236,108,o);
   c.fillStyle=C.ink;c.font=`400 70px ${SERIF}`;let y=wrap(c,p.name,72,1040,936,76,2);
@@ -137,5 +169,5 @@ async function make(p,fmt,H,style){await Promise.all([fonts(),qrLib()]);const [W
   priceBlock(c,p,o,634,y+20,84,374);
   const th=260,ty=1080-56-th;const t=tag(c,72,ty,936,th,link,200);tagText(c,t.tx,ty,th,t.tw,.92)}
  return new Promise((r,j)=>{try{cv.toBlob(b=>b?r(b):j(new Error('blob')),'image/png')}catch(e){j(e)}})}
-window.CCStory={make,FMT,STY:{tela:'Tela de bloqueio',cupom:'Cupom fiscal'}};
+window.CCStory={make,FMT,STY:{vitrine:'Vitrine',tela:'Tela de bloqueio'}};
 })();
