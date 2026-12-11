@@ -675,21 +675,23 @@ addEventListener('scroll',()=>{POS[curKey]=scrollY;$('top').classList.toggle('sc
 const ST={}; /* estado por página: filtros e quantos itens mostrados */
 const st=(key,def)=>ST[key]||(ST[key]=Object.assign({},def));
 let lastName='';
+const chipKeys=v=>{const c={};return [...v.querySelectorAll('.chips')].map(e=>{const k=(e.closest('.subtabs')?'t':'')+(e.dataset.g||'');c[k]=(c[k]||0)+1;return [k+'#'+c[k],e]})};
+const stickY=()=>{const n=document.querySelector('#view .subtabs'),p=n&&n.previousElementSibling;return p?Math.max(0,p.getBoundingClientRect().bottom+scrollY+12-60):0};
+let lastBase='';
 function render(){
- const r=route(),v=$('view');
+ const r=route(),v=$('view');const base=r.name+(r.k||r.d||''),keepX=base===lastBase?Object.fromEntries(chipKeys(v).map(([k,e])=>[k,e.scrollLeft])):{};
  document.querySelectorAll('[data-tab]').forEach(a=>{if(a.dataset.tab===r.tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  v.innerHTML=({ofertas:pOfertas,categorias:pCategorias,cat:pList,dept:pList,produto:pProduto,presentes:pPresentes,lista:pLista,busca:pBusca,cliques:pCliques}[r.name])(r);
  if(lastName!==r.name+(r.id||r.k||r.d||'')+(r.sub||'')){v.classList.remove('view');void v.offsetWidth;v.classList.add('view')}
- lastName=r.name+(r.id||r.k||r.d||'')+(r.sub||'');
+ lastName=r.name+(r.id||r.k||r.d||'')+(r.sub||'');lastBase=base;
+  chipKeys(v).forEach(([k,e])=>{if(keepX[k])e.scrollLeft=keepX[k];const a=e.querySelector('[aria-current="page"],[aria-pressed="true"]');if(a){const er=e.getBoundingClientRect(),ar=a.getBoundingClientRect();if(ar.left<er.left||ar.right>er.right)e.scrollLeft+=ar.left-er.left-(er.width-ar.width)/2}});
  badges();
  requestAnimationFrame(imgSweep);setTimeout(()=>document.querySelectorAll('.im img:not(.ok),.pimg img:not(.ok)').forEach(i=>i.classList.add('ok')),6000);
  after[r.name]&&after[r.name](r);
 }
 const after={};
 addEventListener('hashchange',()=>{
- curKey=location.hash||'#/';navs++;if(SHEET)closeSheet(true);render();
- const y=POS[curKey];
- requestAnimationFrame(()=>scrollTo(0,route().name==='produto'?0:(y||0)));
+ const pb=lastBase,y0=scrollY;curKey=location.hash||'#/';navs++;if(SHEET)closeSheet(true);render();  const same=pb===lastBase&&!!document.querySelector('#view .subtabs'),y=same?Math.min(y0,stickY()):POS[curKey];  if(same)scrollTo(0,y);requestAnimationFrame(()=>scrollTo(0,route().name==='produto'?0:(y||0)));
 });
 
 /* ---------- OFERTAS (início) ---------- */
@@ -812,7 +814,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('[data-sheet]')){buzz();openSheet();return}
  if(e.target.closest('[data-shut]')){closeSheet();return}
  const g=e.target.closest('[data-g]'),b=e.target.closest('[data-v]');
- if(g&&b){const s=curST();if(!s)return;buzz();const f=g.dataset.g;s[f]=s[f]===b.dataset.v?'':b.dataset.v;s.n=24;refresh();return}
+ if(g&&b){const s=curST();if(!s)return;buzz();const f=g.dataset.g;s[f]=s[f]===b.dataset.v?'':b.dataset.v;s.n=24;refresh();if(b.classList.contains('atile'))scrollTo(0,Math.min(scrollY,stickY()));return}
  const u=e.target.closest('[data-unset]');if(u){const s=curST();if(s){buzz();s[u.dataset.unset]='';s.n=24;refresh()}return}
  const ca=e.target.closest('[data-clearall],[data-clearsheet]');if(ca){const s=curST();if(s){buzz();FKEYS.forEach(k=>s[k]='');if(ca.hasAttribute('data-clearall'))s.r0='';s.n=24;refresh()}return}
  const tb=e.target.closest('[data-subtab]');if(tb){buzz();delete ST[tb.dataset.subtab];return}
