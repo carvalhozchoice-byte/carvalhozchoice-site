@@ -1,0 +1,59 @@
+name: Rastreio de preços
+# Todo dia ao meio-dia de São Paulo (15h UTC; o GitHub pode atrasar alguns minutos).
+# Lê o preço de hoje pela API oficial do Mercado Livre e guarda em dados/.
+# Não mexe no index.html.
+on:
+  schedule:
+    - cron: '0 15 * * *'
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: 'teste (5 produtos), completo ou sondar'
+        default: 'teste'
+  push:
+    branches: [rastreio-precos]
+    paths: ['tools/rastreio.py', 'tools/confere.py', '.github/workflows/rastreio.yml']
+permissions:
+  contents: write
+concurrency: rastreio
+jobs:
+  rastreio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Abrir o acesso guardado
+        env:
+          CHAVE: ${{ secrets.ML_SECRET_KEY }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/rastreio"
+          if [ -n "$CHAVE" ] && [ -f dados/ml-token.enc ]; then
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in dados/ml-token.enc \
+              -out "$RUNNER_TEMP/rastreio/refresh.txt" -pass env:CHAVE || echo "Não abriu o acesso guardado; vai tentar o da primeira vez."
+          fi
+      - name: Rastrear
+        env:
+          ML_APP_ID: ${{ secrets.ML_APP_ID }}
+          ML_SECRET_KEY: ${{ secrets.ML_SECRET_KEY }}
+          ML_REFRESH_TOKEN: ${{ secrets.ML_REFRESH_TOKEN }}
+          MODO: ${{ github.event_name == 'schedule' && 'completo' || inputs.modo || 'teste' }}
+        run: python tools/rastreio.py "--$MODO"
+      - name: Guardar o acesso novo e o histórico
+        if: always()
+        env:
+          CHAVE: ${{ secrets.ML_SECRET_KEY }}
+        run: |
+          if [ -n "$CHAVE" ] && [ -s "$RUNNER_TEMP/rastreio/refresh-novo.txt" ]; then
+            mkdir -p dados
+            openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -in "$RUNNER_TEMP/rastreio/refresh-novo.txt" \
+              -out dados/ml-token.enc -pass env:CHAVE
+          fi
+          rm -rf "$RUNNER_TEMP/rastreio"
+          git add dados 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Nada novo pra guardar"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898299+github-actions[bot]@users.noreply.github.com" commit -m "Rastreio de preços $(TZ=America/Sao_Paulo date +%d/%m)"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
