@@ -185,6 +185,11 @@ h2.sec{font-size:20px;letter-spacing:-.025em;font-weight:720;margin:30px 0 4px}
 .pinfo .big .save{background:var(--greenbg);color:var(--greent);font-weight:700;font-size:13.5px;padding:4px 9px;border-radius:8px}
 .seen{font-size:13px;color:var(--mute);margin-top:6px}
 .card .vis{font-size:11.5px;color:var(--mute);margin-top:2px}
+.card .rlb{position:absolute;left:8px;bottom:8px;display:inline-flex;align-items:center;gap:3px;background:#e2580e;color:#fff;font-weight:700;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;padding:3px 7px;border-radius:7px}
+.card .rl{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;margin-top:4px;white-space:nowrap;background:#fff1e6;color:#b4450a;font-weight:700;font-size:11.5px;padding:3px 7px;border-radius:7px;font-variant-numeric:tabular-nums}
+.rlbox{display:flex;gap:8px;align-items:flex-start;margin-top:10px;background:#fff1e6;color:#8a3608;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.4;font-variant-numeric:tabular-nums}.rlbox svg{flex:none;margin-top:3px;width:14px;height:14px;color:#d9540c}
+[data-theme=dark] .card .rl,[data-theme=dark] .rlbox{background:#3a2112;color:#ffb98a}
+@media(prefers-color-scheme:dark){html:not([data-theme=light]) .card .rl,html:not([data-theme=light]) .rlbox{background:#3a2112;color:#ffb98a}}
 .cupc{flex-basis:100%;font-size:12px;font-weight:650;color:var(--greent)}
 .cupom{background:var(--greenbg);color:var(--greent);border-radius:10px;padding:9px 12px;margin-top:10px;font-size:13.5px;line-height:1.45}
 .cupom code{font-family:inherit;font-weight:750;background:var(--card);border:1px dashed var(--greent);border-radius:6px;padding:1px 6px;user-select:all}
@@ -414,7 +419,10 @@ const brl=v=>v.toLocaleString('pt-BR',{minimumFractionDigits:v%1?2:0,maximumFrac
 const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const ALIAS={};P.forEach(p=>(p.alias||[]).forEach(a=>ALIAS[a]=p.id));
 const relT=p=>{const m=/^(\d\d)\/(\d\d) (\d\d):(\d\d)$/.exec(p.rel||'');if(!m)return 0;const n=new Date();let t=Date.parse(`${n.getFullYear()}-${m[2]}-${m[1]}T${m[3]}:${m[4]}:00-03:00`);if(t-n>200*864e5)t=Date.parse(`${n.getFullYear()-1}-${m[2]}-${m[1]}T${m[3]}:${m[4]}:00-03:00`);return t};
-for(let i=P.length;i--;){const t=relT(P[i]);if(t&&Date.now()>t)P.splice(i,1)}
+const relGone=()=>{let n=0;for(let i=P.length;i--;){const t=relT(P[i]);if(t&&Date.now()>t){P.splice(i,1);n++}}return n};relGone();
+const relLeft=t=>{let s=Math.max(0,Math.floor((t-Date.now())/1e3));const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);s%=60;return d?`${d}d ${h}h`:h?`${h}h ${String(m).padStart(2,'0')}min`:`${m}min ${String(s).padStart(2,'0')}s`};
+const BOLT='<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>';
+setInterval(()=>{if(relGone()){render();return}document.querySelectorAll('[data-rel]').forEach(e=>{const x=e.querySelector('.rlt');if(x)x.textContent=relLeft(+e.dataset.rel)})},1000);
 const visto=p=>{const m=/^(\d\d)\/(\d\d)$/.exec(p.date||'');if(!m)return '';const n=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));const hj=String(n.getDate()).padStart(2,'0')+'/'+String(n.getMonth()+1).padStart(2,'0');const h=/^(\d\d):\d\d$/.exec(p.hora||'');return (p.date===hj?'hoje':'em '+p.date)+(h?' às '+(+h[1])+'h':'')};
 const caiu=p=>!!p.prev&&num({price:p.prev})>num(p);
 const byId=id=>P.find(p=>p.id===id)||P.find(p=>p.id===ALIAS[id]);
@@ -652,7 +660,7 @@ const SECL={labios:'Lábios',make:'Maquiagem',cabelo:'Cabelo',cachos:'Cacheadas'
 const nick=p=>p.title?sc(p.title):p.autor?p.autor:(p.t==='bermuda'?'Bermuda':p.t==='salto'?'Salto':[AREA_L[p.area],SECL[p.sec]].filter(Boolean).filter((x,i,a)=>a.indexOf(x)===i).join(' · '));
 const cupOk=p=>{if(!p.cupom||!p.cupom.d)return false;const[d,m]=p.cupom.d.split('/').map(Number);const n=new Date();let t=new Date(n.getFullYear(),m-1,d);if(t>n)t.setFullYear(t.getFullYear()-1);return (n-t)<3*864e5;};
 const priceRow=p=>`<div class="pr">${p.var?'<small class="apd">a partir de</small> ':''}<b>R$ ${esc(p.price)}</b>${off(p)?`<s>R$ ${esc(p.old)}</s>`:''}${cupOk(p)?`<small class="cupc">com cupom R$ ${esc(p.cupom.pc)}</small>`:''}</div>`;
-const card=p=>`<div class="cw"><a class="card" href="#/p/${p.id}"><div class="im">${img(p.img,p.name)}${off(p)?`<span class="off">-${off(p)}%</span>`:''}${p.faixa?`<span class="fx">${esc(p.faixa)}</span>`:''}</div><div class="bd">${p.brand?`<span class="bnd">${esc(p.brand)}</span>`:''}<span class="nick">${esc(nick(p))}</span>${p.ser?`<span class="sr">${p.sx?`${esc(p.sx)} do ${p.sn}º livro`:`${p.sn}º livro`} · série ${esc(p.ser)}</span>`:''}<h3>${esc(p.name)}</h3>${p.lem||p.forma?`<span class="lem">${esc(sc(p.lem||p.forma))}</span>`:''}${priceRow(p)}${p.date?`<span class="vis">visto ${visto(p)}</span>`:''}</div></a><button class="heart" type="button" data-heart="${p.id}" aria-pressed="${inList(p.id)}" aria-label="Salvar na lista">${HEART}</button></div>`;
+const card=p=>`<div class="cw"><a class="card" href="#/p/${p.id}"><div class="im">${img(p.img,p.name)}${off(p)?`<span class="off">-${off(p)}%</span>`:''}${p.faixa?`<span class="fx">${esc(p.faixa)}</span>`:''}${relT(p)?`<span class="rlb">${BOLT}Relâmpago</span>`:''}</div><div class="bd">${p.brand?`<span class="bnd">${esc(p.brand)}</span>`:''}<span class="nick">${esc(nick(p))}</span>${p.ser?`<span class="sr">${p.sx?`${esc(p.sx)} do ${p.sn}º livro`:`${p.sn}º livro`} · série ${esc(p.ser)}</span>`:''}<h3>${esc(p.name)}</h3>${p.lem||p.forma?`<span class="lem">${esc(sc(p.lem||p.forma))}</span>`:''}${priceRow(p)}${relT(p)?`<span class="rl" data-rel="${relT(p)}">Acaba em <span class="rlt">${relLeft(relT(p))}</span></span>`:''}${p.date?`<span class="vis">visto ${visto(p)}</span>`:''}</div></a><button class="heart" type="button" data-heart="${p.id}" aria-pressed="${inList(p.id)}" aria-label="Salvar na lista">${HEART}</button></div>`;
 const chip=(attr,val,label,on,extra='')=>`<button class="chip" type="button" data-${attr}="${esc(val)}" aria-pressed="${!!on}" ${extra}>${label}</button>`;
 const BACK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>';
 const backLink=(href,label)=>`<a class="back" href="${href}" data-back>${BACK}${label}</a>`;
@@ -884,7 +892,7 @@ function pProduto(r){
   <div class="big"><b>R$ ${esc(p.price)}</b>${o?`<s>R$ ${esc(p.old)}</s><span class="save">Economiza R$ ${brl(oldv(p)-num(p))}</span>`:''}</div>
   ${cupOk(p)?`<p class="cupom"><b>Com cupom sai por R$ ${esc(p.cupom.pc)}.</b> ${p.cupom.cod?`Cupom: <code>${esc(p.cupom.cod)}</code>. `:''}${p.cupom.txt?esc(p.cupom.txt)+'. ':''}Visto em ${esc(p.cupom.d)}, pode acabar.</p>`:''}
   ${p.var?`<p class="seen volt"><b>O preço muda com a voltagem:</b> ${p.var.map(v=>`${esc(v.v)} R$ ${esc(v.price)}${v.old&&num({price:v.old})>num(v)?` <s>R$ ${esc(v.old)}</s>`:''}`).join(' · ')}</p>`:''}
-  <p class="seen">${p.rel?`<b>Oferta relâmpago até ${esc(p.rel.slice(6))} do dia ${esc(p.rel.slice(0,5))}.</b> `:''}${caiu(p)?`<b>Caiu de R$ ${esc(p.prev)} pra R$ ${esc(p.price)} desde a última conferência.</b> `:''}Preço visto ${visto(p)} no ${esc(p.store)}. Pode mudar na loja.${age(p)>5?` <b>Já faz ${age(p)} dias: confere antes de comprar.</b>`:''}</p>
+  ${relT(p)?`<div class="rlbox" data-rel="${relT(p)}">${BOLT}<span><b>Oferta relâmpago, logo vai acabar.</b> Termina em <b class="rlt">${relLeft(relT(p))}</b> (às ${esc(p.rel.slice(6))} do dia ${esc(p.rel.slice(0,5))}). Depois disso sai do site.</span></div>`:''}<p class="seen">${caiu(p)?`<b>Caiu de R$ ${esc(p.prev)} pra R$ ${esc(p.price)} desde a última conferência.</b> `:''}Preço visto ${visto(p)} no ${esc(p.store)}. Pode mudar na loja.${age(p)>5?` <b>Já faz ${age(p)} dias: confere antes de comprar.</b>`:''}</p>
   <div class="ctas">
    <a class="btn pri wide" href="${esc(p.url)}" target="_blank" rel="noopener" data-out="${p.id}" data-t="ml">Ver no ${esc(p.store)}</a>
    ${p.code?`<div class="codebox"><span>Ou cola esse código na busca do app<b>${esc(p.code)}</b></span><button type="button" data-copy="${esc(p.code)}" data-out="${p.id}" data-t="copy">Copiar</button></div>`:''}
