@@ -1,10 +1,15 @@
 name: Rastreio de preços
-# Todo dia ao meio-dia de São Paulo (15h UTC; o GitHub pode atrasar alguns minutos).
-# Lê o preço de hoje pela API oficial do Mercado Livre e guarda em dados/.
-# Não mexe no index.html.
+# Horário de São Paulo (o cron do GitHub é em UTC, SP = UTC-3, e pode atrasar alguns minutos):
+#   de hora em hora das 7h à meia-noite, uma extra às 00h05 (muita oferta acaba à meia-noite)
+#   e de 2 em 2 horas da meia-noite às 7h.
+# Lê o preço pela API oficial do Mercado Livre e guarda em dados/. Não mexe no index.html.
+# Só passa a valer quando este arquivo estiver no ramo main.
 on:
   schedule:
-    - cron: '0 15 * * *'
+    - cron: '0 10-23 * * *'   # 7h às 20h
+    - cron: '0 0-3 * * *'     # 21h à meia-noite
+    - cron: '5 3 * * *'       # 00h05
+    - cron: '0 5,7,9 * * *'   # 2h, 4h e 6h
   workflow_dispatch:
     inputs:
       modo:
@@ -54,6 +59,6 @@ jobs:
           rm -rf "$RUNNER_TEMP/rastreio"
           git add dados 2>/dev/null || true
           if git diff --cached --quiet; then echo "Nada novo pra guardar"; exit 0; fi
-          git -c user.name="github-actions[bot]" -c user.email="41898299+github-actions[bot]@users.noreply.github.com" commit -m "Rastreio de preços $(TZ=America/Sao_Paulo date +%d/%m)"
+          git -c user.name="github-actions[bot]" -c user.email="41898299+github-actions[bot]@users.noreply.github.com" commit -m "Rastreio de preços $(TZ=America/Sao_Paulo date '+%d/%m %Hh%M') [skip ci]"
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin "HEAD:$GITHUB_REF_NAME"
