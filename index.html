@@ -268,8 +268,10 @@ h2.sec{font-size:20px;letter-spacing:-.025em;font-weight:720;margin:30px 0 4px}
 .smell dl{display:grid;gap:10px;margin-top:12px}
 .smell dt{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
 .smell dd{font-size:14.5px;color:var(--ink)}
-.rail{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px 16px 6px;margin:0 -16px;scroll-snap-type:x proximity}
+.rail{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px 16px 6px;margin:0 -16px;scroll-snap-type:x mandatory;scroll-padding:0 16px}
 .rail::-webkit-scrollbar{display:none}
+.railw{position:relative}.rbtn{display:none}.rail.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}.sech{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:30px 0 4px}.sech .sec{margin:0}.seeall{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:650;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px 7px 14px;text-decoration:none;box-shadow:var(--sh)}.seeall:hover{border-color:var(--ink)}@media(hover:hover) and (pointer:fine){.rail{cursor:grab}.rbtn{display:grid;place-items:center;position:absolute;top:78px;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:0 2px 12px rgba(0,0,0,.16);cursor:pointer;z-index:3;transition:opacity .2s,transform .15s}.rbtn.prev{left:-12px}.rbtn.next{right:-12px}.rbtn:hover{transform:scale(1.07)}.rbtn.off{opacity:0;pointer-events:none}}
+
 .rail .cw{flex:none;width:168px;scroll-snap-align:start}
 @media(min-width:900px){.rail .cw{width:200px}}
 
@@ -687,6 +689,8 @@ let lastName='';
 const chipKeys=v=>{const c={};return [...v.querySelectorAll('.chips')].map(e=>{const k=(e.closest('.subtabs')?'t':'')+(e.dataset.g||'');c[k]=(c[k]||0)+1;return [k+'#'+c[k],e]})};
 const stickY=()=>{const n=document.querySelector('#view .subtabs'),p=n&&n.previousElementSibling;return p?Math.max(0,p.getBoundingClientRect().bottom+scrollY+12-60):0};
 let lastBase='';
+function rails(v){v.querySelectorAll('.rail').forEach(r=>{if(r.parentNode.classList.contains('railw'))return;const w=document.createElement('div');w.className='railw';r.before(w);w.append(r);const mk=(d,l)=>{const b=document.createElement('button');b.type='button';b.className='rbtn '+d;b.setAttribute('aria-label',l);b.innerHTML=`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d==='prev'?'M15 18l-6-6 6-6':'M9 6l6 6-6 6'}"/></svg>`;b.onclick=()=>r.scrollBy({left:(d==='prev'?-1:1)*Math.max(200,r.clientWidth*.8),behavior:'smooth'});w.append(b);return b};const a=mk('prev','Ver anteriores'),z=mk('next','Ver mais');const up=r._up=()=>{const m=r.scrollWidth-r.clientWidth;a.classList.toggle('off',r.scrollLeft<8);z.classList.toggle('off',r.scrollLeft>m-8)};r.addEventListener('scroll',up,{passive:true});up();setTimeout(up,500);let x0=0,s0=0,dn=false,mv=false;r.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button)return;dn=true;mv=false;x0=e.clientX;s0=r.scrollLeft});r.addEventListener('pointermove',e=>{if(!dn)return;const dx=e.clientX-x0;if(!mv&&Math.abs(dx)>6){mv=true;r.classList.add('drag');try{r.setPointerCapture(e.pointerId)}catch(_){}}if(mv)r.scrollLeft=s0-dx});const end=()=>{if(!dn)return;dn=false;if(mv){r.classList.remove('drag');setTimeout(()=>{mv=false},0)}};r.addEventListener('pointerup',end);r.addEventListener('pointercancel',end);r.addEventListener('click',e=>{if(mv){e.preventDefault();e.stopPropagation()}},true);r.addEventListener('dragstart',e=>e.preventDefault())})}
+addEventListener('resize',()=>document.querySelectorAll('.rail').forEach(r=>r._up&&r._up()));
 function render(){
  const r=route(),v=$('view');const base=r.name+(r.k||r.d||''),keepX=base===lastBase?Object.fromEntries(chipKeys(v).map(([k,e])=>[k,e.scrollLeft])):{};
  document.querySelectorAll('[data-tab]').forEach(a=>{if(a.dataset.tab===r.tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -694,7 +698,7 @@ function render(){
  if(lastName!==r.name+(r.id||r.k||r.d||'')+(r.sub||'')){v.classList.remove('view');void v.offsetWidth;v.classList.add('view')}
  lastName=r.name+(r.id||r.k||r.d||'')+(r.sub||'');lastBase=base;
   chipKeys(v).forEach(([k,e])=>{if(keepX[k])e.scrollLeft=keepX[k];const a=e.querySelector('[aria-current="page"],[aria-pressed="true"]');if(a){const er=e.getBoundingClientRect(),ar=a.getBoundingClientRect();if(ar.left<er.left||ar.right>er.right)e.scrollLeft+=ar.left-er.left-(er.width-ar.width)/2}});
- badges();
+ badges();rails(v);
  requestAnimationFrame(imgSweep);setTimeout(()=>document.querySelectorAll('.im img:not(.ok),.pimg img:not(.ok)').forEach(i=>i.classList.add('ok')),6000);
  after[r.name]&&after[r.name](r);
 }
@@ -745,7 +749,7 @@ function pOfertas(){
  <div class="chips quick" aria-label="Atalhos">${[...(P.some(caiu)?['caiu']:[]),'ate50','amigo','desconto'].filter(CAT).map(k=>`<a class="chip" href="#/c/${k}">${esc(CAT(k).t)}</a>`).join('')}</div>
  <div class="duo">${F?`<a class="feat" href="#/p/${F.id}"><div class="fi">${img(F.img,F.name,1)}</div><div><span class="tag">Do último post</span><h3>${esc(F.name)}</h3><p>${esc(sc(F.pitch))}</p>${priceRow(F)}</div></a>`:''}
  <a class="feat" href="#/presentes" style="grid-template-columns:56px 1fr"><div class="fi" style="border-radius:50%">${img('bolota','',1)}</div><div><span class="tag">Presente de Natal</span><h3>Não sabe o que dar? Descreve a pessoa.</h3><p>O Bolota cruza com as ofertas e te dá 3 sugestões.</p></div></a></div>
- ${P.some(caiu)?`<h2 class="sec">Caiu de preço</h2><p class="secp">Baixou desde a última conferência. <a href="#/c/caiu">Ver todos</a></p><div class="rail">${P.filter(caiu).sort(sorter('desconto')).slice(0,10).map(card).join('')}</div>`:''}
+ ${P.some(caiu)?`<div class="sech"><h2 class="sec">Caiu de preço</h2><a class="seeall" href="#/c/caiu">Ver todos <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div><p class="secp">Baixou desde a última conferência.</p><div class="rail">${P.filter(caiu).sort(sorter('desconto')).slice(0,10).map(card).join('')}</div>`:''}
  <h2 class="sec" id="todas">Todas as ofertas</h2>
  ${listHtml(homeModel(),s)}`;
 }
