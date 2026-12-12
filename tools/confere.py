@@ -9,7 +9,7 @@ cria uma vez), compara com Zoom/Buscapé e gera relatorio.html só com o que mud
 Precisa só do Python 3. Na primeira vez: preencha config-ml.txt e rode autorizar.bat.
 
 Uso: dois cliques em confere.bat
-     (ou: py confere.py [--teste | --autorizar | --agendado] [index.html ou endereço do site])
+     (ou: py confere.py [--teste | --autorizar | --github | --agendado] [index.html ou endereço do site])
 """
 import concurrent.futures as cf
 import datetime as dt
@@ -1100,9 +1100,30 @@ def autorizar():
     print("Agora rode o testar.bat (5 produtos) e depois o confere.bat.")
 
 
+def para_github():
+    """Passa a autorização deste PC pro rastreio no GitHub (o refresh token do ML só vale uma vez)."""
+    try:
+        sessao = SessaoML()
+        sessao.renovar()
+    except ProblemaML as e:
+        raise SystemExit(str(e))
+    rt = sessao.tok["refresh_token"]
+    os.remove(TOKEN)   # o PC não pode usar de novo, senão invalida o do GitHub
+    print("No GitHub do site: Settings > Secrets and variables > Actions > New repository secret.")
+    print("Crie estes 3 (o nome tem que ser igual, em maiúsculas):\n")
+    print("  ML_APP_ID        = o APP_ID do config-ml.txt")
+    print("  ML_SECRET_KEY    = a SECRET_KEY do config-ml.txt")
+    print("  ML_REFRESH_TOKEN = " + rt)
+    print("\nNão mande isso pra ninguém, nem pro Claude.")
+    print("Daqui pra frente quem usa essa autorização é o GitHub. Se quiser conferir pelo PC de novo,")
+    print("rode o autorizar.bat (aí o GitHub pode precisar de um ML_REFRESH_TOKEN novo).")
+
+
 def main():
     if "--autorizar" in sys.argv:
         return autorizar()
+    if "--github" in sys.argv:
+        return para_github()
     agendado = "--agendado" in sys.argv
     origem = achar_site()
     if not origem:
