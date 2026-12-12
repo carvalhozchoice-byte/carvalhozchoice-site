@@ -450,9 +450,10 @@ const rowOf=(keys,lab)=>keys.map(k=>[k,(lab&&lab[k])||TL[k],p=>typeOf(p)===k]);
 const PRICES=[['50','Até R$ 50',50],['100','Até R$ 100',100],['200','Até R$ 200',200],['500','Até R$ 500',500],['m500','Acima de R$ 500',0]];
 const okPrice=(p,k)=>{if(!k)return true;if(k==='m500')return num(p)>500;return num(p)<=PRICES.find(x=>x[0]===k)[2]};
 const SMELLS=[['banho','Banho tomado'],['fresco','Fresco'],['baunilha','Baunilha'],['doce','Doce'],['floral','Floral'],['madeira','Madeira'],['especiaria','Especiaria']];
-const SORTS=[['destaque','Destaques'],['desconto','Maior desconto'],['preco','Menor preço'],['novos','Mais novos']];
+const SORTS=[['destaque','Destaques'],['queda','Mais caiu de preço'],['desconto','Maior desconto'],['preco','Menor preço'],['novos','Mais novos']];
 const hotr=p=>p.hot||999;
-const sorter=k=>k==='destaque'?(a,b)=>hotr(a)-hotr(b)||off(b)-off(a)||num(a)-num(b):k==='preco'?(a,b)=>num(a)-num(b):k==='novos'?(a,b)=>dnum(b)-dnum(a)||+b.id-+a.id:(a,b)=>off(b)-off(a)||num(a)-num(b);
+const queda=p=>{const v=num({price:p.prev});return p.prev&&v>0?(v-num(p))/v:0};
+const sorter=k=>k==='queda'?(a,b)=>queda(b)-queda(a)||num(a)-num(b):k==='destaque'?(a,b)=>hotr(a)-hotr(b)||off(b)-off(a)||num(a)-num(b):k==='preco'?(a,b)=>num(a)-num(b):k==='novos'?(a,b)=>dnum(b)-dnum(a)||+b.id-+a.id:(a,b)=>off(b)-off(a)||num(a)-num(b);
 
 const ARF=['moda','tênis','calcado'];
 const isSocial=p=>p.sec==='social'||/(sapato|t[eê]nis).*social|social.*(sapato|t[eê]nis)|oxford|mocassim|loafer|derby/i.test(p.name);
@@ -733,7 +734,7 @@ function listHtml(m,s){
  const secs=fsecs(m.base,s,m.opts);
  const list=apply(m.base,s,m.tr?[m.tr]:[]);
  const on=secs.filter(([g])=>s[g]);
- const sorts=SORTS.filter(([k])=>k!=='destaque'||m.key==='home');
+ const sorts=SORTS.filter(([k])=>(k!=='destaque'||m.key==='home')&&(k!=='queda'||m.key==='c-caiu'));
  return `<div class="tbar"><p class="count" aria-live="polite">${list.length} ${list.length===1?'oferta':'ofertas'}</p><div class="tools">${secs.length?`<button class="fbtn" type="button" data-sheet aria-haspopup="dialog">${FICON}Filtros${on.length?`<span class="fb2" aria-label="${on.length} ligados">${on.length}</span>`:''}</button>`:''}<select class="sort" data-sort aria-label="Ordenar">${sorts.map(([k,l])=>`<option value="${k}"${s.sort===k?' selected':''}>${l}</option>`).join('')}</select></div></div>
  ${on.length?`<div class="actf">${on.map(([g,,items])=>{const it=items.find(x=>x[0]===s[g]);return `<button class="tagx" type="button" data-unset="${g}" aria-label="Tirar filtro ${esc(g==='kit'?'Só kits':it?it[1]:s[g])}">${esc(g==='kit'?'Só kits':it?it[1]:s[g])}<span aria-hidden="true">×</span></button>`}).join('')}<button class="clr" type="button" data-clearall>Limpar tudo</button></div>`:''}
  <div id="gridbox">${filteredGrid(list,s,m.key)}</div>`;
@@ -749,7 +750,7 @@ function pOfertas(){
  <div class="chips quick" aria-label="Atalhos">${[...(P.some(caiu)?['caiu']:[]),'ate50','amigo','desconto'].filter(CAT).map(k=>`<a class="chip" href="#/c/${k}">${esc(CAT(k).t)}</a>`).join('')}</div>
  <div class="duo">${F?`<a class="feat" href="#/p/${F.id}"><div class="fi">${img(F.img,F.name,1)}</div><div><span class="tag">Do último post</span><h3>${esc(F.name)}</h3><p>${esc(sc(F.pitch))}</p>${priceRow(F)}</div></a>`:''}
  <a class="feat" href="#/presentes" style="grid-template-columns:56px 1fr"><div class="fi" style="border-radius:50%">${img('bolota','',1)}</div><div><span class="tag">Presente de Natal</span><h3>Não sabe o que dar? Descreve a pessoa.</h3><p>O Bolota cruza com as ofertas e te dá 3 sugestões.</p></div></a></div>
- ${P.some(caiu)?`<div class="sech"><h2 class="sec">Caiu de preço</h2><a class="seeall" href="#/c/caiu">Ver todos <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div><p class="secp">Baixou desde a última conferência.</p><div class="rail">${P.filter(caiu).sort(sorter('desconto')).slice(0,10).map(card).join('')}</div>`:''}
+ ${P.some(caiu)?`<div class="sech"><h2 class="sec">Caiu de preço</h2><a class="seeall" href="#/c/caiu">Ver todos <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div><p class="secp">Baixou desde a última conferência.</p><div class="rail">${P.filter(caiu).sort(sorter('queda')).slice(0,10).map(card).join('')}</div>`:''}
  <h2 class="sec" id="todas">Todas as ofertas</h2>
  ${listHtml(homeModel(),s)}`;
 }
@@ -784,7 +785,7 @@ function model(r){
  }else return null;
  const ck=m.c&&m.c.k;
  m.opts={who:m.dk!=='crianca'&&!['fe','feminino','masculino','smartphones','amigo','infantil','kids','menina','menino','brinquedos'].includes(ck),smell:m.base.some(p=>(p.smell||[]).length),brand:!(m.c&&m.c.brand)};
- m.sort=ck==='ate50'?'preco':'desconto';
+ m.sort=ck==='ate50'?'preco':ck==='caiu'?'queda':'desconto';
  m.phones=ck==='smartphones';
  return m;
 }
