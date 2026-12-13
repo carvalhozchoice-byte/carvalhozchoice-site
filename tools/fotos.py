@@ -24,3 +24,17 @@ for k in keys:
     else:
         erro += 1
 print(f'já tinha {ok}, baixou {falta - erro}, falhou {erro}')
+
+# Fotos de fora do Mercado Livre (Shopee etc.): item com `imgsrc` e `img` sem padrão do ML vira img/{img}.jpg
+for p in P:
+    k, u = str(p.get('img', '')), p.get('imgsrc')
+    if not u or MLI.match(k) or os.path.exists(f'img/{k}.jpg'):
+        continue
+    try:
+        req = urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'})
+        im = Image.open(io.BytesIO(urllib.request.urlopen(req, timeout=20).read())).convert('RGB')
+        im.thumbnail((800, 800))
+        im.save(f'img/{k}.jpg', 'JPEG', quality=90)
+        print('baixou', k)
+    except Exception as e:
+        print('falhou', k, u, e)
