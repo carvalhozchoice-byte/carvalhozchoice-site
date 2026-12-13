@@ -4,6 +4,7 @@ Cada IA acrescenta uma linha no topo da lista ao terminar uma rodada (data e hor
 
 Regra do preço anterior: ao conferir, se o preço mudar mais de 1% (pra cima ou pra baixo), antes de salvar ponha `prev` = preço que estava no site e `prevd` = a `date` dele. Até 1% só atualiza o preço. Produto trocado: apague `prev`/`prevd`. Nunca use o riscado (`old`) como `prev`. A arte de compartilhar mostra "caiu X%" quando `prev` é 5% ou mais acima do preço.
 
+- 13/12 13:34 | IA: Claude Duet | falas do Bolota: tirados preço de mercado/outra loja, vendas e nota sem base no próprio item (só pitch/pt) | 107 falas, ids 25-873 (várias) | 0 saíram | commit (ver git log)
 - 13/12 13:30 | IA: Claude Duet | falas do Bolota reescritas na voz nova (só pitch/pt; preço na fala via {depor}, aparece só com desconto de 30%+) | 1 falas, ids 206-206 (moda) | 0 saíram | commit (ver git log)
 - 13/12 13:30 | IA: Claude Duet | falas do Bolota reescritas na voz nova (só pitch/pt; preço na fala via {depor}, aparece só com desconto de 30%+) | 61 falas, ids 17-868 (tech, smartphone, esporte) | 0 saíram | commit (ver git log)
 - 13/12 13:29 | IA: Claude Duet | falas do Bolota reescritas na voz nova (só pitch/pt; preço na fala via {depor}, aparece só com desconto de 30%+) | 53 falas, ids 02-830 (cristão, natal, brinquedos) | 0 saíram | commit (ver git log)
