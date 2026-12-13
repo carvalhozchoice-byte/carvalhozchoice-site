@@ -4,6 +4,7 @@ Cada IA acrescenta uma linha no topo da lista ao terminar uma rodada (data e hor
 
 Regra do preço anterior: ao conferir, se o preço mudar mais de 1% (pra cima ou pra baixo), antes de salvar ponha `prev` = preço que estava no site e `prevd` = a `date` dele. Até 1% só atualiza o preço. Produto trocado: apague `prev`/`prevd`. Nunca use o riscado (`old`) como `prev`. A arte de compartilhar mostra "caiu X%" quando `prev` é 5% ou mais acima do preço.
 
+- 13/12 14:05 | IA: Claude Duet | conferência completa (707 lidos no Chrome do Ryan): 69 preços mudaram com prev/prevd, 9 relâmpagos até 23:59, 41 cupons; rações 857/858/682 com anúncio novo e link novo; 7 sem desconto ficaram por estar abaixo do mercado (campo mkt) | sem ids novos | 7 saíram (88, 199, 298, 701, 724, 732, 830) | commit (ver git log)
 - 13/12 13:34 | IA: Claude Duet | falas do Bolota: tirados preço de mercado/outra loja, vendas e nota sem base no próprio item (só pitch/pt) | 107 falas, ids 25-873 (várias) | 0 saíram | commit (ver git log)
 - 13/12 13:30 | IA: Claude Duet | falas do Bolota reescritas na voz nova (só pitch/pt; preço na fala via {depor}, aparece só com desconto de 30%+) | 1 falas, ids 206-206 (moda) | 0 saíram | commit (ver git log)
 - 13/12 13:30 | IA: Claude Duet | falas do Bolota reescritas na voz nova (só pitch/pt; preço na fala via {depor}, aparece só com desconto de 30%+) | 61 falas, ids 17-868 (tech, smartphone, esporte) | 0 saíram | commit (ver git log)
