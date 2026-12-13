@@ -1074,5 +1074,31 @@ render();
 })();
 </script>
 <script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
+<script>
+/* Site sempre atualizado: ao abrir ou voltar pro site, confere se tem versão nova e recarrega no mesmo ponto. No modo app, puxar a tela pra baixo recarrega. */
+(function(){
+var V0=null,miss=false,last=0,D=document,R=D.documentElement;
+function busy(){var a=D.activeElement,t=a&&a.tagName;return R.classList.contains('lock')||!!D.querySelector('.story')||t==='INPUT'||t==='TEXTAREA'||t==='SELECT'}
+function ver(){return fetch('/api/v?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){return j&&j.v||null}).catch(function(){return null})}
+function go(){try{sessionStorage.setItem('cc_y',JSON.stringify({h:location.hash,y:scrollY,t:Date.now()}))}catch(e){}location.reload()}
+function check(force){var n=Date.now();if(!force&&n-last<30000)return;last=n;ver().then(function(v){if(!v){if(V0===null)miss=true;return}if(V0===null){V0=v;if(miss&&!busy())go();return}if(v!==V0&&!busy())go()})}
+try{var s=JSON.parse(sessionStorage.getItem('cc_y')||'null');sessionStorage.removeItem('cc_y');if(s&&s.h===location.hash&&Date.now()-s.t<120000&&s.y>0){var put=function(){if(Math.abs(scrollY-s.y)>2)scrollTo(0,s.y)};put();requestAnimationFrame(put);addEventListener('load',put);setTimeout(put,400)}}catch(e){}
+check(true);
+D.addEventListener('visibilitychange',function(){if(D.visibilityState==='visible')check()});
+addEventListener('focus',function(){check()});
+addEventListener('pageshow',function(e){if(e.persisted)check(true)});
+addEventListener('online',function(){check(true)});
+if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true))return;
+var st=D.createElement('style');st.textContent='#ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);width:38px;height:38px;margin-left:-19px;border-radius:50%;background:var(--card);color:var(--green);box-shadow:var(--sh);display:grid;place-items:center;z-index:40;pointer-events:none;opacity:0;transform:translateY(-70px)}#ptr.back{transition:transform .25s,opacity .25s}#ptr.spin svg{animation:ptrs .8s linear infinite}@keyframes ptrs{to{transform:rotate(360deg)}}';D.head.appendChild(st);
+var el=D.createElement('div');el.id='ptr';el.setAttribute('aria-hidden','true');el.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>';D.body.appendChild(el);
+var y0=0,on=false,p=0,T=64;
+function set(v){p=v;el.style.opacity=Math.min(1,v/T);el.style.transform='translateY('+(v-70)+'px) rotate('+(v*4)+'deg)'}
+function back(){el.classList.add('back');el.style.opacity=0;el.style.transform='translateY(-70px)';setTimeout(function(){el.classList.remove('back')},260);on=false;p=0}
+addEventListener('touchstart',function(e){if(scrollY<=0&&e.touches.length===1&&!busy()){y0=e.touches[0].clientY;on=true;el.classList.remove('back')}else on=false},{passive:true});
+addEventListener('touchmove',function(e){if(!on)return;var d=e.touches[0].clientY-y0;if(d<=0||scrollY>0){if(p)back();else on=false;return}set(Math.min(d*.5,96))},{passive:true});
+addEventListener('touchend',function(){if(!on)return;if(p>=T){on=false;el.style.opacity=1;el.style.transform='translateY(0)';el.classList.add('spin');go()}else back()},{passive:true});
+addEventListener('touchcancel',function(){if(on)back()},{passive:true});
+})();
+</script>
 </body>
 </html>
