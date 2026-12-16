@@ -366,9 +366,9 @@ img.fb{object-fit:contain!important;padding:16%;opacity:.45;filter:grayscale(1)}
 .vt{position:relative;margin:4px 0 18px;background:linear-gradient(160deg,#1b1410,#3a271a 70%,#6b4a2c);border-radius:22px;color:#f6efe6;box-shadow:0 14px 30px rgba(40,25,10,.22);overflow:hidden}
 .vtc{display:none;grid-template-columns:44% 1fr;gap:12px;padding:14px 14px 26px;color:inherit;text-decoration:none}.vtc.on{display:grid;animation:vtin .45s ease}
 @keyframes vtin{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
-.vti{background:#fff;border-radius:16px;aspect-ratio:1;position:relative;overflow:hidden}.vt .vti img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;opacity:1}
+.vti{background:#fff;border-radius:16px;aspect-ratio:1;position:relative;overflow:hidden}.vti:before{content:"";position:absolute;inset:-12%;background:var(--vbg) center/cover;filter:blur(16px) saturate(1.1);opacity:.85}.vt .vti img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:1}
 .vtoff{display:inline-block;vertical-align:3px;margin-left:8px;background:var(--red);color:#fff;font-weight:800;font-size:12px;padding:3px 7px;border-radius:8px}
-.vt .vti img{inset:4%;width:92%;height:92%}
+.vtmd{font-size:11px;color:#e8c48a;margin-top:4px;line-height:1.25}
 .vtar{display:none;position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font:700 22px/1 'DM Sans',sans-serif;place-items:center;cursor:pointer;z-index:2;padding:0 0 3px;transition:background .2s}
 .vtar:hover{background:rgba(255,255,255,.28)}
 .vtpv{left:10px}.vtnx{right:10px}
@@ -802,11 +802,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-gdir]');if
 
 /* ---------- VITRINE (relâmpagos no topo) ---------- */
 const vtName=p=>{const t=String(p.name||'').split(/[,|]/)[0].trim();return t.length>64?t.slice(0,62).replace(/\s+\S*$/,'')+'…':t};
+const vtMk=p=>p.mkt&&(p.mkt.n||0)>=5?num({price:p.mkt.v}):0;
+const vtDrop=p=>{const m=vtMk(p),v=num(p);if(!m||!v)return 0;const d=(m-v)/m*100,pv=p.prev?num({price:p.prev}):0;if(d<25||d>60||m-v<20||(pv&&v>pv*1.02))return 0;return Math.round(d)};
 function VT(){
- const n=Date.now();let L=P.filter(p=>relT(p)>n&&off(p)>0).sort((a,b)=>off(b)-off(a)).slice(0,8);const rel=L.length>0;
- if(!rel)L=P.filter(p=>off(p)>0).sort((a,b)=>off(b)-off(a)).slice(0,5);
+ const n=Date.now(),seen={},L=[];
+ P.filter(p=>vtDrop(p)&&(!p.rel||relT(p)>n)).sort((a,b)=>vtDrop(b)-vtDrop(a)).forEach(p=>{const k=p.area||p.cat||'';if(L.length<8&&!seen[k]){seen[k]=1;L.push(p)}});
  if(!L.length)return '';
- return `<section class="vt" aria-label="${rel?'Ofertas relâmpago de hoje':'Maiores descontos de hoje'}"><div class="vts">${L.map((p,i)=>`<a class="vtc${i?'':' on'}" href="#/p/${p.id}"${rel?` data-end="${relT(p)}"`:''}><div class="vti">${img(p.img,p.name,i<1)}</div><div class="vtb"><div class="vtbo"><img src="img/bolota.png" alt="">${rel?'Relâmpago que o Bolota achou':'Maior desconto de hoje'}</div><h3>${esc(vtName(p))}</h3><div class="vtp"><b>R$ ${brl(num(p))}</b>${oldv(p)>num(p)?`<s>R$ ${brl(oldv(p))}</s>`:''}<span class="vtoff">-${off(p)}%</span></div>${rel?`<div class="vtcd"><span>acaba em</span><i data-h>--</i>:<i data-m>--</i>:<i data-s>--</i></div>`:''}<span class="vtgo">Ver oferta</span></div></a>`).join('')}</div>${L.length>1?`<button class="vtar vtpv" type="button" data-vtar="-1" aria-label="Oferta anterior">‹</button><button class="vtar vtnx" type="button" data-vtar="1" aria-label="Próxima oferta">›</button><div class="vtd">${L.map((_,i)=>`<button type="button" data-vtd="${i}" aria-label="Oferta ${i+1} de ${L.length}"${i?'':' class="on"'}></button>`).join('')}</div>`:''}</section>`;
+ return `<section class="vt" aria-label="Maiores quedas de preço de verdade"><div class="vts">${L.map((p,i)=>{const r=relT(p)>n;return `<a class="vtc${i?'':' on'}" href="#/p/${p.id}"${r?` data-end="${relT(p)}"`:''}><div class="vti" style="--vbg:url('${src(p.img)}')">${img(p.img,p.name,i<1)}</div><div class="vtb"><div class="vtbo"><img src="img/bolota.png" alt="">${r?'Relâmpago com queda de verdade':'Queda de verdade que o Bolota achou'}</div><h3>${esc(vtName(p))}</h3><div class="vtp"><b>R$ ${brl(num(p))}</b><span class="vtoff">-${vtDrop(p)}%</span></div><div class="vtmd">abaixo da média do mercado, R$ ${brl(vtMk(p))}</div>${r?`<div class="vtcd"><span>acaba em</span><i data-h>--</i>:<i data-m>--</i>:<i data-s>--</i></div>`:''}<span class="vtgo">Ver oferta</span></div></a>`}).join('')}</div>${L.length>1?`<button class="vtar vtpv" type="button" data-vtar="-1" aria-label="Oferta anterior">‹</button><button class="vtar vtnx" type="button" data-vtar="1" aria-label="Próxima oferta">›</button><div class="vtd">${L.map((_,i)=>`<button type="button" data-vtd="${i}" aria-label="Oferta ${i+1} de ${L.length}"${i?'':' class="on"'}></button>`).join('')}</div>`:''}</section>`;
 }
 let vtHold=0;
 const vtGo=(v,i)=>{const c=v.querySelectorAll('.vtc'),d=v.querySelectorAll('.vtd button');if(!c.length)return;i=(i+c.length)%c.length;c.forEach((e,k)=>e.classList.toggle('on',k===i));d.forEach((e,k)=>e.classList.toggle('on',k===i));v.dataset.i=i;vtTick()};
