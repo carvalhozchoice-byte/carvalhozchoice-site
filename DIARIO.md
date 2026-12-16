@@ -4,6 +4,7 @@ Cada IA acrescenta uma linha no topo da lista ao terminar uma rodada (data e hor
 
 Regra do preço anterior: ao conferir, se o preço mudar mais de 1% (pra cima ou pra baixo), antes de salvar ponha `prev` = preço que estava no site e `prevd` = a `date` dele. Até 1% só atualiza o preço. Produto trocado: apague `prev`/`prevd`. Nunca use o riscado (`old`) como `prev`. A arte de compartilhar mostra "caiu X%" quando `prev` é 5% ou mais acima do preço.
 
+- 16/12 11:20 | IA: Claude Duet | foto do vestido camisa caramelo (id 976) limpa, sem a mesa do recorte | ids novos nenhum | 0 saíram | commit (ver git log)
 - 16/12 10:55 | IA: Claude Duet | página Choice Import (Shein, feminino e masculino, foto recortada no off-white, aviso de imposto e prazo nas importadas) | ids novos 966-1016 (choice) | 0 saíram | commit (ver git log)
 - 16/12 10:55 | IA: Claude Duet | capas novas de todas as categorias e departamentos (pedido do Ryan: fundo único): produto recortado no off-white do site com sombra suave, img/cat-*.jpg e img/dep-*.jpg (880x605), CATS e DEPTS apontam pra elas; categorias sem capa (móveis, construção, achadinhos, mercado, pet, carro, caiu, desconto) ganharam capa fixa | sem ids novos | 0 saíram | commit (ver git log)
 - 16/12 10:10 | IA: Claude Duet | saia jeans longa Y2K (906) saiu a pedido do Ryan (estava 39% acima da média do mercado) | sem ids novos | 1 saiu: 906 | commit (ver git log)
