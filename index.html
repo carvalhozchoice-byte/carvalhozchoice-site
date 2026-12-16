@@ -91,7 +91,7 @@ h2.sec{font-size:20px;letter-spacing:-.025em;font-weight:720;margin:30px 0 4px}
 .cats::-webkit-scrollbar{display:none}
 .cat{flex:none;width:78px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;font-weight:600;text-align:center;scroll-snap-align:start}
 .cat .ci{width:66px;height:66px;border-radius:20px;background:var(--card);border:1px solid var(--line);overflow:hidden;display:grid;place-items:center}
-.cat .ci img{width:100%;height:100%;object-fit:cover}
+.cat .ci img{width:100%;height:100%;object-fit:contain}
 .cat:active .ci{transform:scale(.95)}
 
 /* chips */
@@ -174,6 +174,7 @@ h2.sec{font-size:20px;letter-spacing:-.025em;font-weight:720;margin:30px 0 4px}
 @media(min-width:900px){.pd{grid-template-columns:1fr 1fr;gap:40px;align-items:start;margin-top:20px}.pd .pimg{position:sticky;top:80px}}
 .pimg{background:#fff;border-radius:20px;border:1px solid var(--line);aspect-ratio:1;overflow:hidden;position:relative}
 .pimg img{width:100%;height:100%;object-fit:contain;padding:5%;box-sizing:border-box}
+.card .im.tall{aspect-ratio:3/4}.card .im.tall img{inset:0;width:100%;height:100%}.pimg.tall{aspect-ratio:3/4}.pimg.tall img{padding:0}
 .pimg .off{font-size:14px;left:14px;top:14px;padding:5px 10px;border-radius:9px}
 .meta{display:flex;gap:6px;flex-wrap:wrap}
 .meta span{font-size:12px;font-weight:600;color:var(--ink2);background:var(--soft);padding:4px 9px;border-radius:999px}
@@ -349,7 +350,7 @@ html[data-theme=dark] .thm .sun{display:block}html[data-theme=dark] .thm .moon{d
 .depts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 4px;margin-top:18px}
 .dep{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-width:0}
 .dep .ci{width:58px;height:58px;border-radius:18px;background:var(--card);border:1px solid var(--line);overflow:hidden;display:grid;place-items:center;transition:transform .15s}
-.dep .ci img{width:100%;height:100%;object-fit:cover}
+.dep .ci img{width:100%;height:100%;object-fit:contain}
 .dep .dl{font-size:12px;font-weight:600;line-height:1.2;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}
 .dep:active .ci{transform:scale(.95)}
 @media(min-width:900px){.depts{grid-template-columns:repeat(10,minmax(0,1fr));gap:10px}.dep .ci{width:66px;height:66px;border-radius:20px}.dep .dl{font-size:12.5px;max-width:100px}}
@@ -666,7 +667,8 @@ const SECL={labios:'Lábios',make:'Maquiagem',cabelo:'Cabelo',cachos:'Cacheadas'
 const nick=p=>p.title?sc(p.title):p.autor?p.autor:(p.t==='bermuda'?'Bermuda':p.t==='salto'?'Salto':[AREA_L[p.area],SECL[p.sec]].filter(Boolean).filter((x,i,a)=>a.indexOf(x)===i).join(' · '));
 const cupOk=p=>{if(!p.cupom||!p.cupom.d)return false;const[d,m]=p.cupom.d.split('/').map(Number);const n=new Date();let t=new Date(n.getFullYear(),m-1,d);if(t>n)t.setFullYear(t.getFullYear()-1);return (n-t)<3*864e5;};
 const priceRow=p=>`<div class="pr">${p.var?'<small class="apd">a partir de</small> ':''}<b>R$ ${esc(p.price)}</b>${off(p)?`<s>R$ ${esc(p.old)}</s>`:''}${cupOk(p)?`<small class="cupc">com cupom R$ ${esc(p.cupom.pc)}</small>`:''}${p.imp?`<small class="impc">com imposto ~R$ ${esc(p.imp)}</small>`:''}</div>`;
-const card=p=>`<div class="cw"><a class="card" href="#/p/${p.id}"><div class="im">${img(p.img,p.name)}${off(p)?`<span class="off">-${off(p)}%</span>`:''}${p.faixa?`<span class="fx">${esc(p.faixa)}</span>`:''}${relT(p)?`<span class="rlb">${BOLT}Relâmpago</span>`:''}</div><div class="bd">${p.brand?`<span class="bnd">${esc(p.brand)}</span>`:''}<span class="nick">${esc(nick(p))}</span>${p.ser?`<span class="sr">${p.sx?`${esc(p.sx)} do ${p.sn}º livro`:`${p.sn}º livro`} · série ${esc(p.ser)}</span>`:''}<h3>${esc(p.name)}</h3>${p.lem||p.forma?`<span class="lem">${esc(sc(p.lem||p.forma))}</span>`:''}${priceRow(p)}${relT(p)?`<span class="rl" data-rel="${relT(p)}">Acaba em <span class="rlt">${relLeft(relT(p))}</span></span>`:''}${p.date?`<span class="vis">visto ${visto(p)}</span>`:''}</div></a><button class="heart" type="button" data-heart="${p.id}" aria-pressed="${inList(p.id)}" aria-label="Salvar na lista">${HEART}</button></div>`;
+const tallP=p=>p.store==='Shein'||/^sh\d/.test(p.img||'');
+const card=p=>`<div class="cw"><a class="card" href="#/p/${p.id}"><div class="im${tallP(p)?' tall':''}">${img(p.img,p.name)}${off(p)?`<span class="off">-${off(p)}%</span>`:''}${p.faixa?`<span class="fx">${esc(p.faixa)}</span>`:''}${relT(p)?`<span class="rlb">${BOLT}Relâmpago</span>`:''}</div><div class="bd">${p.brand?`<span class="bnd">${esc(p.brand)}</span>`:''}<span class="nick">${esc(nick(p))}</span>${p.ser?`<span class="sr">${p.sx?`${esc(p.sx)} do ${p.sn}º livro`:`${p.sn}º livro`} · série ${esc(p.ser)}</span>`:''}<h3>${esc(p.name)}</h3>${p.lem||p.forma?`<span class="lem">${esc(sc(p.lem||p.forma))}</span>`:''}${priceRow(p)}${relT(p)?`<span class="rl" data-rel="${relT(p)}">Acaba em <span class="rlt">${relLeft(relT(p))}</span></span>`:''}${p.date?`<span class="vis">visto ${visto(p)}</span>`:''}</div></a><button class="heart" type="button" data-heart="${p.id}" aria-pressed="${inList(p.id)}" aria-label="Salvar na lista">${HEART}</button></div>`;
 const chip=(attr,val,label,on,extra='')=>`<button class="chip" type="button" data-${attr}="${esc(val)}" aria-pressed="${!!on}" ${extra}>${label}</button>`;
 const BACK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>';
 const backLink=(href,label)=>`<a class="back" href="${href}" data-back>${BACK}${label}</a>`;
@@ -892,7 +894,7 @@ function pProduto(r){
  const perf=(p.cheiro||p.lem)?`<div class="smell">${p.lem?`<div class="lembra"><span>Lembra</span>${esc(sc(p.lem))}</div>`:''}${p.cheiro?`<h4>Como é o cheiro</h4><p>${esc(sc(p.cheiro))}</p>`:''}${p.passa||p.usar||p.evitar||p.epoca?`<dl>${dd('Passa a ideia de',p.passa)}${dd('Pra usar',p.usar)}${dd('Evita',p.evitar)}${dd('Época',p.epoca)}</dl>`:''}</div>`:'';
  const wa='https://wa.me/?text='+encodeURIComponent('Olha esse achado que o Bolota garimpou: *'+p.name+'*\n\n'+(p.pitch?sc(p.pitch)+'\n\n':'')+'Por *R$ '+p.price+'*'+(o?' (era R$ '+p.old+', '+o+'% off)':'')+'\n'+p.url);
  return `${backLink(bk?bk[0]:'#/',bk?bk[1]:'Ofertas')}
- <div class="pd"><div class="pimg">${img(p.img,p.name,1)}${o?`<span class="off">-${o}%</span>`:''}${p.faixa?`<span class="fx">${esc(p.faixa)}</span>`:''}</div>
+ <div class="pd"><div class="pimg${tallP(p)?' tall':''}">${img(p.img,p.name,1)}${o?`<span class="off">-${o}%</span>`:''}${p.faixa?`<span class="fx">${esc(p.faixa)}</span>`:''}</div>
  <div class="pinfo">
   <div class="meta"><span>${esc(AREA_L[p.area]||p.area)}</span>${p.as?'<span>Bom pra amigo secreto</span>':''}<span>Nº ${esc(p.id)}</span></div>
   <h1>${esc(p.name)}</h1>${p.inspo?`<p class="inspo">Inspirado em ${esc(p.inspo)}</p>`:''}${p.forma?`<p class="inspo">Formato: ${esc(p.forma)}</p>`:''}
