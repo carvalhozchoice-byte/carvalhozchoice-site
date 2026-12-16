@@ -1,0 +1,29 @@
+name: Fotos recortadas
+on:
+  push:
+    branches: [main]
+    paths: ['tools/recorte.txt', 'tools/recorte.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: recorte
+jobs:
+  recorte:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.u2net
+          key: u2net-isnet
+      - run: pip install pillow "rembg[cpu]"
+      - run: python tools/recorte.py
+      - run: |
+          git add img
+          if git diff --cached --quiet; then echo "Nenhuma foto nova"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898299+github-actions[bot]@users.noreply.github.com" commit -m "Fotos recortadas salvas no site"
+          git pull --rebase origin main
+          git push
