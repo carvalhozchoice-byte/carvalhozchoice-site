@@ -51,3 +51,14 @@ sh583450146 https://img.ltwebstatic.com/v4/j/dps/PS202611309907/45fb227ff11e8b1f
 sh511426337 https://img.ltwebstatic.com/v4/j/spmp/2026/06/26/07/17824833538922817f0dc18fc17ddb1a975429f9ab.jpg
 sh46621073 https://img.ltwebstatic.com/v4/j/spmp/2026/09/24/3e/1790193791603aaf2e712c18fb333529a5a77c028e.jpg
 sh74235105 https://img.ltwebstatic.com/v4/j/spmp/2025/05/09/22/17467755781262564bd27e5de8a90f2d86bb7ca3f6.jpg
+# body splash femininos (ML, 16/12)
+bs1017 https://http2.mlstatic.com/D_NQ_NP_2X_628654-MLA120885280729_112026-F.webp
+bs1018 https://http2.mlstatic.com/D_NQ_NP_2X_954559-MLA97218036227_112025-F.webp
+bs1019 https://http2.mlstatic.com/D_NQ_NP_2X_736490-MLA116891390484_092026-F.webp
+bs1020 https://http2.mlstatic.com/D_NQ_NP_2X_603122-MLA119681280694_112026-F.webp
+bs1021 https://http2.mlstatic.com/D_NQ_NP_2X_602957-MLA118622443541_102026-F.webp
+bs1022 https://http2.mlstatic.com/D_NQ_NP_2X_632642-MLA95721590469_102025-F.webp
+bs1023 https://http2.mlstatic.com/D_NQ_NP_2X_920512-MLA109744772897_032026-F.webp
+bs1024 https://http2.mlstatic.com/D_NQ_NP_2X_676945-MLA122572010097_112026-F.webp
+bs1025 https://http2.mlstatic.com/D_NQ_NP_2X_991033-MLA123505130651_122026-F.webp
+bs1026 https://http2.mlstatic.com/D_NQ_NP_2X_799211-MLA123560824053_122026-F.webp
