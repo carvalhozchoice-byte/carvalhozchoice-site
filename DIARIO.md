@@ -4,6 +4,7 @@ Cada IA acrescenta uma linha no topo da lista ao terminar uma rodada (data e hor
 
 Regra do preço anterior: ao conferir, se o preço mudar mais de 1% (pra cima ou pra baixo), antes de salvar ponha `prev` = preço que estava no site e `prevd` = a `date` dele. Até 1% só atualiza o preço. Produto trocado: apague `prev`/`prevd`. Nunca use o riscado (`old`) como `prev`. A arte de compartilhar mostra "caiu X%" quando `prev` é 5% ou mais acima do preço.
 
+- 16/12 14:25 | IA: Claude Duet | Vitrine de relâmpagos: selo de % saiu de cima da foto (foto inteira) e setas ‹ › pra passar no computador; fotos extras da Choice Import ganharam seta pros dois lados | sem ids novos | 0 saíram | commit (ver git log)
 - 16/12 14:30 | IA: Claude Duet | Choice Import: 2 fotos extras por peça (2ª e 3ª do anúncio, img/sh<id>_2 e _3 via tools/original.txt) no campo novo `fotos`; card e página do produto deslizam entre as fotos (bolinhas, contador e botão ›) | sem ids novos | 0 saíram | commit (ver git log)
 - 16/12 14:20 | IA: Claude Duet | vitrine de relâmpagos no topo da página inicial (função VT: relâmpagos que ainda não acabaram, maior desconto primeiro, troca sozinha a cada 5,5 s, cronômetro, deslizar e bolinhas; sem relâmpago mostra os maiores descontos) | sem ids novos | 0 saíram | commit (ver git log)
 - 16/12 14:15 | IA: Claude Duet | cache do app trocado pra cc-v2 (sw.js) pra forçar a versão nova das fotos; conferido que nenhuma foto de produto usa cover no site | sem ids novos | 0 saíram | commit (ver git log)
