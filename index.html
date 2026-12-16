@@ -207,7 +207,7 @@ h2.sec{font-size:20px;letter-spacing:-.025em;font-weight:720;margin:30px 0 4px}
 .due .dl{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--soft)}
 .due .dl a{color:inherit;font-size:14px}
 .due .dl button{flex:none;font:inherit;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:none;color:inherit;cursor:pointer}
-.fx{position:absolute;right:8px;top:8px;background:rgba(20,20,20,.72);color:#fff;font-weight:700;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;padding:3px 7px;border-radius:7px}
+.fx{position:absolute;right:8px;bottom:8px;background:rgba(20,20,20,.72);color:#fff;font-weight:700;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;padding:3px 7px;border-radius:7px}
 .card .im::before,.pimg::before{content:"";position:absolute;inset:0;background:url(img/bolota.png) center/34% no-repeat;opacity:.16;filter:grayscale(1)}
 .card .im img,.pimg img{opacity:0;transition:opacity .25s;position:relative}
 .card .im img{position:absolute}
@@ -539,7 +539,7 @@ CATS.forEach(c=>{if(!IMG[c.img]&&!MLI.test(c.img||'')){const p=P.find(c.f);c.img
 /* ---------- departamentos ---------- */
 const CAT=k=>CATS.find(c=>c.k===k);
 const DEPTS=[
- {k:'moda',t:'Moda',cats:['feminino','masculino','choice','tenis','acessorios','relogios'],img:'dep-moda',s:'Feminino, masculino e tênis. Escolhe a seção e o que procura.'},
+ {k:'moda',t:'Moda',cats:['feminino','masculino','tenis','acessorios','relogios'],img:'dep-moda',s:'Feminino, masculino e tênis. Escolhe a seção e o que procura.'},
  {k:'beleza',t:'Perfume e beleza',cats:['perfumes','beleza'],img:'dep-beleza',s:'Perfume importado e nacional, cabelo, pele e maquiagem.'},
  {k:'casa',t:'Casa e móveis',cats:['moveis','achadinhos','casa','construcao'],img:'dep-casa',s:'Móveis, cozinha, ferramenta e o que falta na casa nova.'},
  {k:'mercado',t:'Mercado',cats:['mercado'],img:'dep-mercado'},
