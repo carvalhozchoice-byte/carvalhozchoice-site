@@ -53,6 +53,7 @@ sh46621073 https://img.ltwebstatic.com/v4/j/spmp/2026/09/24/3e/1790193791603aaf2
 sh74235105 https://img.ltwebstatic.com/v4/j/spmp/2025/05/09/22/17467755781262564bd27e5de8a90f2d86bb7ca3f6.jpg
 # body splash femininos (ML, 16/12)
 bs1017 https://http2.mlstatic.com/D_NQ_NP_2X_628654-MLA120885280729_112026-F.webp
+bs1017b https://http2.mlstatic.com/D_NQ_NP_2X_647431-MLA120884753269_112026-F.webp
 bs1018 https://http2.mlstatic.com/D_NQ_NP_2X_954559-MLA97218036227_112025-F.webp
 bs1019 https://http2.mlstatic.com/D_NQ_NP_2X_736490-MLA116891390484_092026-F.webp
 bs1020 https://http2.mlstatic.com/D_NQ_NP_2X_603122-MLA119681280694_112026-F.webp
