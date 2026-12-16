@@ -1,0 +1,25 @@
+name: Fotos originais
+on:
+  push:
+    branches: [main]
+    paths: ['tools/original.txt', 'tools/original.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: original
+jobs:
+  original:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - run: python tools/original.py
+      - run: |
+          git add img
+          if git diff --cached --quiet; then echo "Nenhuma foto nova"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898299+github-actions[bot]@users.noreply.github.com" commit -m "Fotos originais salvas no site"
+          git pull --rebase origin main
+          git push
