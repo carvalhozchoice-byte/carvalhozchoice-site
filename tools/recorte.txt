@@ -51,7 +51,7 @@ sh583450146 https://img.ltwebstatic.com/v4/j/dps/PS202611309907/45fb227ff11e8b1f
 sh511426337 https://img.ltwebstatic.com/v4/j/spmp/2026/06/26/07/17824833538922817f0dc18fc17ddb1a975429f9ab.jpg
 sh46621073 https://img.ltwebstatic.com/v4/j/spmp/2026/09/24/3e/1790193791603aaf2e712c18fb333529a5a77c028e.jpg
 sh74235105 https://img.ltwebstatic.com/v4/j/spmp/2025/05/09/22/17467755781262564bd27e5de8a90f2d86bb7ca3f6.jpg
-# body splash femininos (ML, 16/12)
+# body splash femininos (ML, 16/12; Romantic com foto nova bs1017b)
 bs1017 https://http2.mlstatic.com/D_NQ_NP_2X_628654-MLA120885280729_112026-F.webp
 bs1017b https://http2.mlstatic.com/D_NQ_NP_2X_647431-MLA120884753269_112026-F.webp
 bs1018 https://http2.mlstatic.com/D_NQ_NP_2X_954559-MLA97218036227_112025-F.webp
