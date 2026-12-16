@@ -464,10 +464,12 @@ const rowOf=(keys,lab)=>keys.map(k=>[k,(lab&&lab[k])||TL[k],p=>typeOf(p)===k]);
 const PRICES=[['50','Até R$ 50',50],['100','Até R$ 100',100],['200','Até R$ 200',200],['500','Até R$ 500',500],['m500','Acima de R$ 500',0]];
 const okPrice=(p,k)=>{if(!k)return true;if(k==='m500')return num(p)>500;return num(p)<=PRICES.find(x=>x[0]===k)[2]};
 const SMELLS=[['banho','Banho tomado'],['fresco','Fresco'],['baunilha','Baunilha'],['doce','Doce'],['floral','Floral'],['madeira','Madeira'],['especiaria','Especiaria']];
-const SORTS=[['destaque','Destaques'],['queda','Mais caiu de preço'],['desconto','Maior desconto'],['preco','Menor preço'],['novos','Mais novos']];
+const SORTS=[['modesto','Mais discretas primeiro'],['destaque','Destaques'],['queda','Mais caiu de preço'],['desconto','Maior desconto'],['preco','Menor preço'],['novos','Mais novos']];
 const hotr=p=>p.hot||999;
+const MODB={camisas:0,calcas:0,jaquetas:0,tech:0,polos:1,camisetas:1,blusas:1,saias:1,vestidos:2,conjuntos:2,shorts:3,praia:5};
+const modS=p=>{const n=(p.name+' '+(p.title||'')).toLowerCase();let v=MODB[p.sec]??2;if(/biqu[ií]ni|mai[ôo]|sungu/.test(n))v+=2;if(/\b(longo|longa|maxi|midi)\b/.test(n)&&!/manga longa/.test(n.replace(/vestido (midi|longo)/,'')))v-=1;if(/manga longa|mangas? flare/.test(n))v-=1;if(/\b(mini|curto|curta)\b/.test(n)&&!/manga curta/.test(n.replace(/(vestido|saia|short) (curto|curta)/,'x')))v+=0;if(/(vestido|saia) (curto|curta|mini)|mini ?(vestido|saia)|\bmini\b/.test(n))v+=2;if(/sem mangas?|regata|alcinha|tomara/.test(n))v+=1;if(/cropped|decote|bodycon|ajustado ao corpo|frente única|costas nuas|fenda/.test(n))v+=1;return Math.max(0,v)};
 const queda=p=>{const v=num({price:p.prev});return p.prev&&v>0?(v-num(p))/v:0};
-const sorter=k=>k==='queda'?(a,b)=>queda(b)-queda(a)||num(a)-num(b):k==='destaque'?(a,b)=>hotr(a)-hotr(b)||off(b)-off(a)||num(a)-num(b):k==='preco'?(a,b)=>num(a)-num(b):k==='novos'?(a,b)=>dnum(b)-dnum(a)||+b.id-+a.id:(a,b)=>off(b)-off(a)||num(a)-num(b);
+const sorter=k=>k==='modesto'?(a,b)=>modS(a)-modS(b)||off(b)-off(a)||num(a)-num(b):k==='queda'?(a,b)=>queda(b)-queda(a)||num(a)-num(b):k==='destaque'?(a,b)=>hotr(a)-hotr(b)||off(b)-off(a)||num(a)-num(b):k==='preco'?(a,b)=>num(a)-num(b):k==='novos'?(a,b)=>dnum(b)-dnum(a)||+b.id-+a.id:(a,b)=>off(b)-off(a)||num(a)-num(b);
 
 const ARF=['moda','tênis','calcado'];
 const isSocial=p=>p.sec==='social'||/(sapato|t[eê]nis).*social|social.*(sapato|t[eê]nis)|oxford|mocassim|loafer|derby/i.test(p.name);
@@ -750,7 +752,7 @@ function listHtml(m,s){
  const secs=fsecs(m.base,s,m.opts);
  const list=apply(m.base,s,m.tr?[m.tr]:[]);
  const on=secs.filter(([g])=>s[g]);
- const sorts=SORTS.filter(([k])=>(k!=='destaque'||m.key==='home')&&(k!=='queda'||m.key==='c-caiu'));
+ const sorts=SORTS.filter(([k])=>(k!=='destaque'||m.key==='home')&&(k!=='queda'||m.key==='c-caiu')&&(k!=='modesto'||/^c-choice/.test(m.key)));
  return `<div class="tbar"><p class="count" aria-live="polite">${list.length} ${list.length===1?'oferta':'ofertas'}</p><div class="tools">${secs.length?`<button class="fbtn" type="button" data-sheet aria-haspopup="dialog">${FICON}Filtros${on.length?`<span class="fb2" aria-label="${on.length} ligados">${on.length}</span>`:''}</button>`:''}<select class="sort" data-sort aria-label="Ordenar">${sorts.map(([k,l])=>`<option value="${k}"${s.sort===k?' selected':''}>${l}</option>`).join('')}</select></div></div>
  ${on.length?`<div class="actf">${on.map(([g,,items])=>{const it=items.find(x=>x[0]===s[g]);return `<button class="tagx" type="button" data-unset="${g}" aria-label="Tirar filtro ${esc(g==='kit'?'Só kits':it?it[1]:s[g])}">${esc(g==='kit'?'Só kits':it?it[1]:s[g])}<span aria-hidden="true">×</span></button>`}).join('')}<button class="clr" type="button" data-clearall>Limpar tudo</button></div>`:''}
  <div id="gridbox">${filteredGrid(list,s,m.key)}</div>`;
@@ -763,7 +765,7 @@ function pOfertas(){
  <label class="search" for="hq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hq" type="search" placeholder="Busca produto, marca ou nº do achado" autocomplete="off" enterkeyhint="search"></label>
  <nav class="depts" aria-label="Departamentos">${DEPTS.map(d=>`<a class="dep" href="#/d/${d.k}"><span class="ci">${img(d.img,'')}</span><span class="dl">${esc(d.t)}</span></a>`).join('')}</nav>
  ${XMAS()&&CAT('natal')?(()=>{const t=P.find(p=>p.sec==='arvores')||P.find(p=>p.natal);return `<a class="feat xmas" href="#/c/natal"><div class="fi">${img(t.img,'',1)}</div><div><span class="tag">Natal</span><h3>Árvore, enfeite, roupa da ceia e presente.</h3><p>Tudo de Natal num lugar só, com preço conferido. Fica aqui até o dia 26.</p></div></a>`})():''}
- ${(()=>{const c=CAT('choice');if(!c)return '';const L=P.filter(c.f);if(!L.length)return '';const ar='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';const rk=p=>(p.cupom?num({price:p.cupom.pc}):num(p));const rail=(k,t,fn)=>{const l=L.filter(fn).sort((x,y)=>rk(x)-rk(y));return l.length?`<div class="sech chs"><h3 class="ch3">${t}</h3><a class="seeall" href="#/c/choice/${k}">Ver ${l.length} ${ar}</a></div><div class="rail">${l.slice(0,10).map(card).join('')}</div>`:''};return `<section class="choice-home"><div class="sech"><h2 class="sec">Choice Import</h2><a class="seeall" href="#/c/choice">Ver tudo ${ar}</a></div><p class="secp">Roupa da Shein de marca e com nota alta, com o preço do imposto já mostrado.</p>${rail('feminino','Feminino',p=>p.who==='ela')}${rail('masculino','Masculino',p=>p.who==='ele')}${rail('tech','Acessórios e tech',p=>p.sec==='tech')}</section>`})()}
+ ${(()=>{const c=CAT('choice');if(!c)return '';const L=P.filter(c.f);if(!L.length)return '';const ar='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';const rk=p=>(p.cupom?num({price:p.cupom.pc}):num(p));const rail=(k,t,fn)=>{const l=L.filter(fn).sort((x,y)=>modS(x)-modS(y)||rk(x)-rk(y));return l.length?`<div class="sech chs"><h3 class="ch3">${t}</h3><a class="seeall" href="#/c/choice/${k}">Ver ${l.length} ${ar}</a></div><div class="rail">${l.slice(0,10).map(card).join('')}</div>`:''};return `<section class="choice-home"><div class="sech"><h2 class="sec">Choice Import</h2><a class="seeall" href="#/c/choice">Ver tudo ${ar}</a></div><p class="secp">Roupa da Shein de marca e com nota alta, com o preço do imposto já mostrado.</p>${rail('feminino','Feminino',p=>p.who==='ela')}${rail('masculino','Masculino',p=>p.who==='ele')}${rail('tech','Acessórios e tech',p=>p.sec==='tech')}</section>`})()}
  <div class="chips quick" aria-label="Atalhos">${[...(P.some(caiu)?['caiu']:[]),'choice','ate50','amigo','desconto'].filter(CAT).map(k=>`<a class="chip" href="#/c/${k}">${esc(CAT(k).t)}</a>`).join('')}</div>
  <div class="duo">${F?`<a class="feat" href="#/p/${F.id}"><div class="fi">${img(F.img,F.name,1)}</div><div><span class="tag">Do último post</span><h3>${esc(F.name)}</h3><p>${esc(sc(F.pitch))}</p>${priceRow(F)}</div></a>`:''}
  <a class="feat" href="#/presentes" style="grid-template-columns:56px 1fr"><div class="fi" style="border-radius:50%">${img('bolota','',1)}</div><div><span class="tag">Presente de Natal</span><h3>Não sabe o que dar? Descreve a pessoa.</h3><p>O Bolota cruza com as ofertas e te dá 3 sugestões.</p></div></a></div>
@@ -802,7 +804,7 @@ function model(r){
  }else return null;
  const ck=m.c&&m.c.k;
  m.opts={who:m.dk!=='crianca'&&!['fe','feminino','masculino','smartphones','amigo','choice','infantil','kids','menina','menino','brinquedos'].includes(ck),smell:m.base.some(p=>(p.smell||[]).length),brand:!(m.c&&m.c.brand)};
- m.sort=ck==='ate50'?'preco':ck==='caiu'?'queda':'desconto';
+ m.sort=ck==='choice'?'modesto':ck==='ate50'?'preco':ck==='caiu'?'queda':'desconto';
  m.phones=ck==='smartphones';
  return m;
 }
