@@ -446,6 +446,40 @@ html.lock,html.lock body{overflow:hidden}
 .fsec h3{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
 .sfoot{display:grid;grid-template-columns:1fr 2fr;gap:10px;padding:12px 16px calc(12px + var(--safe));border-top:1px solid var(--line)}
 @media(min-width:900px){.sheet{left:auto;top:0;width:400px;max-height:none;border-radius:20px 0 0 20px;animation-name:side}}
+
+/* organização 19/12: home limpa, menu único */
+body[data-r=ofertas] .sbtn{visibility:hidden}
+.search.hs{margin-top:12px}
+.chk2{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute);margin:8px 2px 2px}.chk2 .dot{width:7px;height:7px;border-radius:50%;background:#1a9e55;box-shadow:0 0 0 3px rgba(26,158,85,.16);flex:none}
+.vt{margin-top:14px}
+.depts.d12{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 6px;margin-top:22px}
+.depts.d12 .ci{width:62px;height:62px}
+.dep.dk .ci{background:#0f2a1d}
+@media(min-width:700px){.depts.d12{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(min-width:900px){.depts.d12{grid-template-columns:repeat(12,minmax(0,1fr));gap:10px}.depts.d12 .ci{width:66px;height:66px}}
+.chips.colec{margin-top:22px}
+.card .gcnt{display:none}
+@media(hover:none){.card .gnav{display:none}}
+.menu{display:grid;gap:10px;margin-top:16px}
+@media(min-width:800px){.menu{grid-template-columns:repeat(2,1fr);gap:12px}}
+.mrow{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.mhd{display:flex;align-items:center;gap:12px;padding:10px 14px 10px 10px;color:var(--ink)}
+.mhd .ci{width:52px;height:52px;border-radius:14px;background:#fff;border:1px solid var(--soft);overflow:hidden;flex:none;display:grid;place-items:center}
+.mhd .ci img{width:100%;height:100%;object-fit:contain}
+.mrow:nth-child(n) .mhd svg{margin-left:auto;color:var(--mute);flex:none}
+.mt{font-weight:700;font-size:16px;letter-spacing:-.015em;line-height:1.2}
+.mt small{display:block;font-weight:500;font-size:12.5px;color:var(--mute);margin-top:2px}
+.msub{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 14px 12px 74px}.msub::-webkit-scrollbar{display:none}
+.msub a{flex:none;font-size:13px;font-weight:600;color:var(--ink2);background:var(--soft);border-radius:999px;padding:6px 11px;white-space:nowrap}
+
+.depts.d12 .ci,.mhd .ci{background:#f6f5f1;border:0;border-radius:20px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.mhd .ci{border-radius:14px}
+.depts.d12 .ci img,.mhd .ci img{width:100%;height:100%;object-fit:cover;padding:0}
+.dep.dk .ci{background:#f6f5f1}
+.vti:before{display:none}
+.vti{background:#fff}
+.vt .vti.solid img{padding:7%}
+.vt .vti.photo img{object-fit:cover}
 </style>
 </head>
 <body>
@@ -600,9 +634,9 @@ const CATS=[
  {k:'brinquedos',t:'Brinquedos',s:'LEGO, jogo e coisa que dura.',f:p=>p.kid==='brinquedo',img:'cat-brinquedos',alias:1},
 ].filter(c=>P.some(c.f));
 const bslug=b=>norm(b).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const BRANDS=(()=>{const c={};P.forEach(p=>{if(p.brand)c[p.brand]=(c[p.brand]||0)+1});return Object.entries(c).filter(([,n])=>n>=3).sort((a,b)=>b[1]-a[1]).map(([b])=>b)})();
-BRANDS.forEach(b=>{const l=P.filter(p=>p.brand===b);CATS.push({k:'marca-'+bslug(b),t:b,s:`Tudo de ${b} que está com desconto conferido. ${l.length} ofertas.`,f:p=>p.brand===b,img:[...l].sort((x,y)=>off(y)-off(x))[0].img,brand:1})});
-const brandStrip=(t='Marcas')=>BRANDS.length?`<h2 class="sec">${t}</h2><div class="brands">${BRANDS.map(b=>`<a class="mk" href="#/c/marca-${bslug(b)}"><b>${esc(b)}</b><small>${P.filter(p=>p.brand===b).length} ofertas</small></a>`).join('')}</div>`:'';
+const BRANDS=(()=>{const c={},lab={};P.forEach(p=>{if(!p.brand)return;const k=bslug(p.brand);c[k]=(c[k]||0)+1;lab[k]=lab[k]||{};lab[k][p.brand]=(lab[k][p.brand]||0)+1});return Object.entries(c).filter(([,n])=>n>=3).sort((a,b)=>b[1]-a[1]).map(([k])=>Object.entries(lab[k]).sort((a,b)=>b[1]-a[1])[0][0])})();
+BRANDS.forEach(b=>{const l=P.filter(p=>p.brand&&bslug(p.brand)===bslug(b));CATS.push({k:'marca-'+bslug(b),t:b,s:`Tudo de ${b} que está com desconto conferido. ${l.length} ofertas.`,f:p=>!!p.brand&&bslug(p.brand)===bslug(b),img:[...l].sort((x,y)=>off(y)-off(x))[0].img,brand:1})});
+const brandStrip=(t='Marcas')=>BRANDS.length?`<h2 class="sec">${t}</h2><div class="brands">${BRANDS.map(b=>`<a class="mk" href="#/c/marca-${bslug(b)}"><b>${esc(b)}</b><small>${P.filter(p=>p.brand&&bslug(p.brand)===bslug(b)).length} ofertas</small></a>`).join('')}</div>`:'';
 CATS.forEach(c=>{if(!IMG[c.img]&&!MLI.test(c.img||'')){const p=P.find(c.f);c.img=p.img}});
 
 /* ---------- departamentos ---------- */
@@ -735,7 +769,7 @@ const DOL=5.75; const impO=p=>!!p.imp&&num(p)+2>50*DOL; const impV=p=>{if(!p.imp
 const priceRow=p=>`<div class="pr">${p.var?'<small class="apd">a partir de</small> ':''}<b>R$ ${esc(p.price)}</b>${off(p)?`<s>R$ ${esc(p.old)}</s>`:''}${cupOk(p)?`<small class="cupc">com cupom R$ ${esc(p.cupom.pc)}</small>`:''}${p.imp?`<small class="impc">${impV(p)?`com ${impO(p)?'impostos':'ICMS'} e frete ~R$ ${impV(p)}`:'imposto pode variar'}</small>`:''}</div>`;
 const tallP=p=>p.store==='Shein'||/^sh\d/.test(p.img||'');
 const galH=(p,e)=>{const f=(p.fotos||[]).filter(Boolean);if(!f.length)return img(p.img,p.name,e);const n=f.length+1;return `<div class="gal" data-gal>${img(p.img,p.name,e)}${f.map((k,i)=>img(k,p.name+' foto '+(i+2))).join('')}</div><div class="gdots" aria-hidden="true">${Array.from({length:n},(_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div><button class="gnav gprev" type="button" data-gdir="-1" aria-label="Foto anterior" hidden>‹</button><button class="gnav gnext" type="button" data-gdir="1" aria-label="Próxima foto">›</button><span class="gcnt">1/${n}</span>`};
-const card=p=>`<div class="cw"><a class="card" href="#/p/${p.id}"><div class="im${tallP(p)?' tall':''}">${galH(p)}${off(p)?`<span class="off">-${off(p)}%</span>`:''}${p.faixa?`<span class="fx">${esc(p.faixa)}</span>`:''}${relT(p)?`<span class="rlb">${BOLT}Relâmpago</span>`:''}</div><div class="bd">${p.brand?`<span class="bnd">${esc(p.brand)}</span>`:''}<span class="nick">${esc(nick(p))}</span>${p.ser?`<span class="sr">${p.sx?`${esc(p.sx)} do ${p.sn}º livro`:`${p.sn}º livro`} · série ${esc(p.ser)}</span>`:''}<h3>${esc(p.name)}</h3>${p.lem||p.forma?`<span class="lem">${esc(sc(p.lem||p.forma))}</span>`:''}${priceRow(p)}${relT(p)?`<span class="rl" data-rel="${relT(p)}">Acaba em <span class="rlt">${relLeft(relT(p))}</span></span>`:''}${p.date?`<span class="vis">visto ${visto(p)}</span>`:''}</div></a><button class="heart" type="button" data-heart="${p.id}" aria-pressed="${inList(p.id)}" aria-label="Salvar na lista">${HEART}</button></div>`;
+const card=p=>`<div class="cw"><a class="card" href="#/p/${p.id}"><div class="im${tallP(p)?' tall':''}">${galH(p)}${off(p)?`<span class="off">-${off(p)}%</span>`:''}${p.faixa?`<span class="fx">${esc(p.faixa)}</span>`:''}${relT(p)?`<span class="rlb">${BOLT}Relâmpago</span>`:''}</div><div class="bd">${p.brand?`<span class="bnd">${esc(p.brand)}</span>`:''}${p.ser?`<span class="sr">${p.sx?`${esc(p.sx)} do ${p.sn}º livro`:`${p.sn}º livro`} · série ${esc(p.ser)}</span>`:''}<h3>${esc(p.name)}</h3>${p.lem||p.forma?`<span class="lem">${esc(sc(p.lem||p.forma))}</span>`:''}${priceRow(p)}${relT(p)?`<span class="rl" data-rel="${relT(p)}">Acaba em <span class="rlt">${relLeft(relT(p))}</span></span>`:''}</div></a><button class="heart" type="button" data-heart="${p.id}" aria-pressed="${inList(p.id)}" aria-label="Salvar na lista">${HEART}</button></div>`;
 const chip=(attr,val,label,on,extra='')=>`<button class="chip" type="button" data-${attr}="${esc(val)}" aria-pressed="${!!on}" ${extra}>${label}</button>`;
 const BACK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>';
 const backLink=(href,label)=>`<a class="back" href="${href}" data-back>${BACK}${label}</a>`;
@@ -787,7 +821,7 @@ function render(){
  if(lastName!==r.name+(r.id||r.k||r.d||'')+(r.sub||'')){v.classList.remove('view');void v.offsetWidth;v.classList.add('view')}
  lastName=r.name+(r.id||r.k||r.d||'')+(r.sub||'');lastBase=base;
   chipKeys(v).forEach(([k,e])=>{if(keepX[k])e.scrollLeft=keepX[k];const a=e.querySelector('[aria-current="page"],[aria-pressed="true"]');if(a){const er=e.getBoundingClientRect(),ar=a.getBoundingClientRect();if(ar.left<er.left||ar.right>er.right)e.scrollLeft+=ar.left-er.left-(er.width-ar.width)/2}});
- badges();rails(v);
+ document.body.dataset.r=r.name;badges();rails(v);
  requestAnimationFrame(imgSweep);setTimeout(()=>document.querySelectorAll('.im img:not(.ok),.pimg img:not(.ok)').forEach(i=>i.classList.add('ok')),6000);
  after[r.name]&&after[r.name](r);
 }
@@ -805,15 +839,20 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-gdir]');if
 
 /* ---------- VITRINE (relâmpagos no topo) ---------- */
 const vtName=p=>{const t=String(p.name||'').split(/[,|]/)[0].trim();return t.length>64?t.slice(0,62).replace(/\s+\S*$/,'')+'…':t};
-const vtMk=p=>p.vmed&&p.vmed.v?num({price:p.vmed.v}):0;
-const vtDrop=p=>{const m=vtMk(p),v=num(p);if(!m||!v)return 0;const d=(m-v)/m*100,pv=p.prev?num({price:p.prev}):0;if(d<25||d>60||m-v<20||(pv&&v>pv*1.02))return 0;return Math.round(d)};
+const vtRef=p=>{if(p.vmed&&p.vmed.v){const m=num({price:p.vmed.v});if(m)return{m,t:'média em outras lojas'}}if(p.mkt&&p.mkt.v&&(p.mkt.n||0)>=3){const m=num({price:p.mkt.v});if(m)return{m,t:'preço médio desse produto'}}return null};
+const vtMk=p=>(vtRef(p)||{}).m||0;
+const vtDrop=p=>{const r=vtRef(p),v=num(p);if(!r||!v)return 0;const d=(r.m-v)/r.m*100,pv=p.prev?num({price:p.prev}):0;if(d<25||d>60||r.m-v<20||(pv&&v>pv*1.02))return 0;return Math.round(d)};
+let VTL=null;
+const vtPick=()=>{const n=Date.now();let seen=[];try{seen=JSON.parse(localStorage.getItem('cc_vt')||'[]')}catch(_){}
+ const pool=P.filter(p=>vtDrop(p)&&(!p.rel||relT(p)>n)).sort((a,b)=>vtDrop(b)-vtDrop(a)).slice(0,60);
+ const L=[],ar={};pool.map(p=>[vtDrop(p)*(0.5+Math.random())*(seen.includes(p.id)?0.3:1)+(relT(p)>n?12:0),p]).sort((a,b)=>b[0]-a[0]).forEach(([,p])=>{const k=p.area||p.cat||'';if(L.length<8&&!ar[k]){ar[k]=1;L.push(p.id)}});
+ try{localStorage.setItem('cc_vt',JSON.stringify(L))}catch(_){}return L};
 function VT(){
- const n=Date.now(),seen={},L=[];
- P.filter(p=>vtDrop(p)&&(!p.rel||relT(p)>n)).sort((a,b)=>vtDrop(b)-vtDrop(a)).forEach(p=>{const k=p.area||p.cat||'';if(L.length<8&&!seen[k]){seen[k]=1;L.push(p)}});
+ const n=Date.now();if(!VTL)VTL=vtPick();const L=VTL.map(byId).filter(p=>p&&vtDrop(p)&&(!p.rel||relT(p)>n));
  if(!L.length)return '';
- return `<section class="vt" aria-label="Maiores quedas de preço de verdade"><div class="vts">${L.map((p,i)=>{const r=relT(p)>n;return `<a class="vtc${i?'':' on'}" href="#/p/${p.id}"${r?` data-end="${relT(p)}"`:''}><div class="vti" style="--vbg:url('${src(p.img)}')">${img(p.img,p.name,i<1)}</div><div class="vtb"><div class="vtbo"><img src="img/bolota.png" alt="">${r?'Relâmpago com queda de verdade':'Queda de verdade que o Bolota achou'}</div><h3>${esc(vtName(p))}</h3><div class="vtp"><b>R$ ${brl(num(p))}</b><span class="vtoff">-${vtDrop(p)}%</span></div><div class="vtmd">média em outras lojas: R$ ${brl(vtMk(p))}</div>${r?`<div class="vtcd"><span>acaba em</span><i data-h>--</i>:<i data-m>--</i>:<i data-s>--</i></div>`:''}<span class="vtgo">Ver oferta</span></div></a>`}).join('')}</div>${L.length>1?`<button class="vtar vtpv" type="button" data-vtar="-1" aria-label="Oferta anterior">‹</button><button class="vtar vtnx" type="button" data-vtar="1" aria-label="Próxima oferta">›</button><div class="vtd">${L.map((_,i)=>`<button type="button" data-vtd="${i}" aria-label="Oferta ${i+1} de ${L.length}"${i?'':' class="on"'}></button>`).join('')}</div>`:''}</section>`;
+ return `<section class="vt" aria-label="Maiores quedas de preço de verdade"><div class="vts">${L.map((p,i)=>{const r=relT(p)>n;return `<a class="vtc${i?'':' on'}" href="#/p/${p.id}"${r?` data-end="${relT(p)}"`:''}><div class="vti" style="--vbg:url('${src(p.img)}')">${img(p.img,p.name,i<1)}</div><div class="vtb"><div class="vtbo"><img src="img/bolota.png" alt="">${r?'Relâmpago com queda de verdade':'Queda de verdade que o Bolota achou'}</div><h3>${esc(vtName(p))}</h3><div class="vtp"><b>R$ ${brl(num(p))}</b><span class="vtoff">-${vtDrop(p)}%</span></div><div class="vtmd">${esc(vtRef(p).t)}: R$ ${brl(vtMk(p))}</div>${r?`<div class="vtcd"><span>acaba em</span><i data-h>--</i>:<i data-m>--</i>:<i data-s>--</i></div>`:''}<span class="vtgo">Ver oferta</span></div></a>`}).join('')}</div>${L.length>1?`<button class="vtar vtpv" type="button" data-vtar="-1" aria-label="Oferta anterior">‹</button><button class="vtar vtnx" type="button" data-vtar="1" aria-label="Próxima oferta">›</button><div class="vtd">${L.map((_,i)=>`<button type="button" data-vtd="${i}" aria-label="Oferta ${i+1} de ${L.length}"${i?'':' class="on"'}></button>`).join('')}</div>`:''}</section>`;
 }
-const vtFill=im=>{const b=im.closest('.vti');if(!b||b.dataset.f)return;try{const c=document.createElement('canvas');c.width=c.height=24;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,24,24);const d=x.getImageData(0,0,24,24).data,px=[];for(let i=0;i<24;i++)for(const [u,v] of [[i,0],[i,23],[0,i],[23,i]]){const k=(v*24+u)*4;px.push([d[k],d[k+1],d[k+2]])}const m=[0,1,2].map(j=>px.reduce((a,q)=>a+q[j],0)/px.length),sd=Math.sqrt(px.reduce((a,q)=>a+[0,1,2].reduce((z,j)=>z+(q[j]-m[j])**2,0),0)/px.length/3);b.dataset.f=1;if(sd<14){b.style.background=`rgb(${m.map(Math.round).join(',')})`;b.classList.add('solid')}}catch(e){}};
+const vtFill=im=>{const b=im.closest('.vti');if(!b||b.dataset.f)return;b.dataset.f=1;try{const c=document.createElement('canvas');c.width=c.height=24;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,24,24);const d=x.getImageData(0,0,24,24).data,px=[];for(let i=0;i<24;i++)for(const [u,v] of [[i,0],[i,23],[0,i],[23,i]]){const k=(v*24+u)*4;px.push([d[k],d[k+1],d[k+2]])}const m=[0,1,2].map(j=>px.reduce((a,q)=>a+q[j],0)/px.length),sd=Math.sqrt(px.reduce((a,q)=>a+[0,1,2].reduce((z,j)=>z+(q[j]-m[j])**2,0),0)/px.length/3);if(sd<16){b.style.background=`rgb(${m.map(Math.round).join(',')})`;b.classList.add('solid')}else b.classList.add('photo')}catch(e){b.classList.add('solid')}};
 document.addEventListener('load',e=>{if(e.target.tagName==='IMG'&&e.target.closest('.vti'))vtFill(e.target)},true);
 new MutationObserver(()=>document.querySelectorAll('.vti img').forEach(i=>{if(i.complete&&i.naturalWidth)vtFill(i)})).observe(document.documentElement,{childList:true,subtree:true});
 let vtHold=0;
@@ -857,20 +896,24 @@ function listHtml(m,s){
  ${on.length?`<div class="actf">${on.map(([g,,items])=>{const it=items.find(x=>x[0]===s[g]);return `<button class="tagx" type="button" data-unset="${g}" aria-label="Tirar filtro ${esc(g==='kit'?'Só kits':it?it[1]:s[g])}">${esc(g==='kit'?'Só kits':it?it[1]:s[g])}<span aria-hidden="true">×</span></button>`}).join('')}<button class="clr" type="button" data-clearall>Limpar tudo</button></div>`:''}
  <div id="gridbox">${filteredGrid(list,s,m.key)}</div>`;
 }
+/* menu único: departamentos + Choice Import + Kits (home e Categorias usam o mesmo) */
+const ARW='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+const ICO=k=>`<img src="img/ico-${k}.webp" alt="" loading="lazy" decoding="async">`;
+const MENU=()=>{const L=DEPTS.map(d=>({k:d.k,t:d.t,href:`#/d/${d.k}`,im:ICO(d.k),n:P.filter(p=>d.cats.some(k=>CAT(k).f(p))).length,subs:d.cats.length>1?d.cats.map(k=>[CAT(k).t,`#/d/${d.k}/${k}`]):((CAT(d.cats[0]).rows||[])[0]||[,[]])[1].filter(([,,f])=>P.some(p=>CAT(d.cats[0]).f(p)&&f(p))).map(([k,l])=>[l,`#/d/${d.k}/${k}`])}));
+ const c=CAT('choice');if(c){const l=P.filter(c.f);L.splice(1,0,{k:'choice',t:c.t,href:'#/c/choice',im:ICO('choice'),n:l.length,subs:c.rows[0][1].filter(([,,f])=>l.some(f)).map(([k,t])=>[t,`#/c/choice/${k}`])})}
+ const K=kitsLive();if(K.length)L.push({k:'kits',t:'Kits',href:'#/kits',im:ICO('kits'),n:K.reduce((a,k)=>a+P.filter(CAT(k.k).f).length,0),subs:K.map(k=>[k.t,`#/c/${k.k}`]),kits:1});
+ return L};
+const deptGrid=()=>`<nav class="depts d12" aria-label="Departamentos">${MENU().map(d=>`<a class="dep${d.kits?' dk':''}" href="${d.href}"><span class="ci">${d.im}</span><span class="dl">${esc(d.t)}</span></a>`).join('')}</nav>`;
+const COLS=()=>[...(XMAS()?['natal']:[]),...(P.some(caiu)?['caiu']:[]),'ate50','desconto','amigo'].filter(CAT);
 function pOfertas(){
  const s=st('home',{sort:'destaque',price:'',n:24});
- const F=P.find(p=>p.post);
- const top=[...P].sort(sorter('desconto')).slice(0,1)[0];
- return dueBanner()+VT()+`<div class="ph"><h1>Achados com preço bom de verdade.</h1><p>O Bolota garimpou no Mercado Livre e conferiu o preço de cada um. Sem desconto de mentira.</p><p class="chk"><span class="dot"></span>Preços conferidos em ${(()=>{const c={};P.forEach(p=>c[p.date]=(c[p.date]||0)+1);return Object.entries(c).sort((a,b)=>b[1]-a[1])[0][0]})()}</p></div>
- <label class="search" for="hq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hq" type="search" placeholder="Busca produto, marca ou nº do achado" autocomplete="off" enterkeyhint="search"></label>
- <nav class="depts" aria-label="Departamentos">${DEPTS.map(d=>`<a class="dep" href="#/d/${d.k}"><span class="ci">${img(d.img,'')}</span><span class="dl">${esc(d.t)}</span></a>`).join('')}</nav>
- ${XMAS()&&CAT('natal')?(()=>{const t=P.find(p=>p.sec==='arvores')||P.find(p=>p.natal);return `<a class="feat xmas" href="#/c/natal"><div class="fi">${img(t.img,'',1)}</div><div><span class="tag">Natal</span><h3>Árvore, enfeite, roupa da ceia e presente.</h3><p>Tudo de Natal num lugar só, com preço conferido. Fica aqui até o dia 26.</p></div></a>`})():''}
- ${(()=>{const c=CAT('choice');if(!c)return '';const L=P.filter(c.f);if(!L.length)return '';const ar='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';const rk=p=>(p.cupom?num({price:p.cupom.pc}):num(p));const rail=(k,t,fn)=>{const l=L.filter(fn).sort((x,y)=>modS(x)-modS(y)||rk(x)-rk(y));return l.length?`<div class="sech chs"><h3 class="ch3">${t}</h3><a class="seeall" href="#/c/choice/${k}">Ver ${l.length} ${ar}</a></div><div class="rail">${l.slice(0,10).map(card).join('')}</div>`:''};return `<section class="choice-home"><div class="sech"><h2 class="sec">Choice Import</h2><a class="seeall" href="#/c/choice">Ver tudo ${ar}</a></div><p class="secp">Roupa da Shein de marca e com nota alta, com o preço final (ICMS e frete) já mostrado.</p>${rail('feminino','Feminino',p=>p.who==='ela')}${rail('masculino','Masculino',p=>p.who==='ele')}${rail('tech','Acessórios e tech',p=>p.sec==='tech')}</section>`})()}
- <div class="chips quick" aria-label="Atalhos">${[...(P.some(caiu)?['caiu']:[]),'choice','ate50','amigo','desconto'].filter(CAT).map(k=>`<a class="chip" href="#/c/${k}">${esc(CAT(k).t)}</a>`).join('')}${kitsLive().length?'<a class="chip" href="#/kits">Kits</a>':''}</div>
- ${kitsBlock('Kits')}
- <div class="duo">${F?`<a class="feat" href="#/p/${F.id}"><div class="fi">${img(F.img,F.name,1)}</div><div><span class="tag">Do último post</span><h3>${esc(F.name)}</h3><p>${esc(sc(F.pitch))}</p>${priceRow(F)}</div></a>`:''}
- <a class="feat" href="#/presentes" style="grid-template-columns:56px 1fr"><div class="fi" style="border-radius:50%">${img('bolota','',1)}</div><div><span class="tag">Presente de Natal</span><h3>Não sabe o que dar? Descreve a pessoa.</h3><p>O Bolota cruza com as ofertas e te dá 3 sugestões.</p></div></a></div>
- ${P.some(caiu)?`<div class="sech"><h2 class="sec">Caiu de preço</h2><a class="seeall" href="#/c/caiu">Ver todos <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div><p class="secp">Baixou desde a última conferência.</p><div class="rail">${P.filter(caiu).sort(sorter('queda')).slice(0,10).map(card).join('')}</div>`:''}
+ const dt=(()=>{const c={};P.forEach(p=>c[p.date]=(c[p.date]||0)+1);return Object.entries(c).sort((a,b)=>b[1]-a[1])[0][0]})();
+ return dueBanner()+`<label class="search hs" for="hq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hq" type="search" placeholder="Busca produto, marca ou nº do achado" autocomplete="off" enterkeyhint="search"></label>
+ <p class="chk2"><span class="dot"></span>Preço conferido pelo Bolota em ${dt}. Sem desconto de mentira.</p>
+ ${VT()}
+ ${deptGrid()}
+ <div class="chips colec" aria-label="Coleções">${COLS().map(k=>`<a class="chip" href="#/c/${k}">${esc(CAT(k).t)}</a>`).join('')}</div>
+ ${P.some(caiu)?`<div class="sech"><h2 class="sec">Caiu de preço</h2><a class="seeall" href="#/c/caiu">Ver todos ${ARW}</a></div><div class="rail">${P.filter(caiu).sort(sorter('queda')).slice(0,10).map(card).join('')}</div>`:''}
  <h2 class="sec" id="todas">Todas as ofertas</h2>
  ${listHtml(homeModel(),s)}`;
 }
@@ -878,8 +921,10 @@ after.ofertas=()=>{const i=$('hq');i.addEventListener('input',()=>{ST.busca={q:i
 
 /* ---------- CATEGORIAS ---------- */
 function pCategorias(){
- return `<div class="ph"><h1>Categorias</h1><p>Cada uma com a sua página e os seus filtros.</p></div>
- ${kitsBlock('Kits')}<h2 class="sec">Todas as categorias</h2><div class="cgrid">${CATS.filter(c=>!c.alias&&!c.brand&&!c.kit).map(c=>{const l=P.filter(c.f);const min=Math.min(...l.map(num));return `<a class="ctile" href="${catHref(c.k)}"><div class="ci">${img(c.img,'')}</div><span>${c.t}<small>${l.length} ${l.length===1?'oferta':'ofertas'} · a partir de R$ ${brl(min)}</small></span></a>`}).join('')}</div>${brandStrip('Por marca')}`;
+ return `<div class="ph"><h1>Categorias</h1><p>Escolhe o departamento. Dentro dele tem as seções e os filtros.</p></div>
+ <div class="menu">${MENU().map(d=>`<div class="mrow"><a class="mhd" href="${d.href}"><span class="ci">${d.im}</span><span class="mt">${esc(d.t)}<small>${d.n} ${d.n===1?'oferta':'ofertas'}</small></span>${ARW}</a>${d.subs.length>1?`<div class="msub">${d.subs.map(([t,h])=>`<a href="${h}">${esc(t)}</a>`).join('')}</div>`:''}</div>`).join('')}</div>
+ <h2 class="sec">Coleções</h2><div class="cgrid">${COLS().map(k=>{const c=CAT(k),l=P.filter(c.f);return `<a class="ctile" href="#/c/${k}"><div class="ci">${img(c.img,'')}</div><span>${esc(c.t)}<small>${l.length} ${l.length===1?'oferta':'ofertas'}</small></span></a>`}).join('')}</div>
+ ${brandStrip('Marcas')}`;
 }
 function single(c,title,sub,sub_t,back,href,key){
  const all=P.filter(c.f),row=c.rows&&c.rows[0];
@@ -989,7 +1034,7 @@ function pProduto(r){
  const p=byId(r.id);
  if(!p)return `${backLink('#/','Ofertas')}<div class="empty"><b>Esse produto saiu do catálogo.</b>Dá uma olhada nas ofertas de hoje.</div>`;
  const o=off(p),sim=similar(p),comp=complements(p,sim);
- const bk=(()=>{for(const d of DEPTS)for(const k of d.cats)if(CAT(k).f(p))return[d.cats.length>1?`#/d/${d.k}/${k}`:`#/d/${d.k}`,d.t];return p.natal&&CAT('natal')?['#/c/natal','Natal']:null})();
+ const bk=(()=>{let best=null,bn=1e9;for(const d of DEPTS)for(const k of d.cats)if(CAT(k).f(p)){const n=P.filter(CAT(k).f).length;if(n<bn){bn=n;best=[d.cats.length>1?`#/d/${d.k}/${k}`:`#/d/${d.k}`,d.cats.length>1?CAT(k).t:d.t]}}if(!best&&p.store==='Shein'&&CAT('choice'))best=['#/c/choice','Choice Import'];return best||(p.natal&&CAT('natal')?['#/c/natal','Natal']:null)})();
  const dd=(t,v)=>v?`<div><dt>${t}</dt><dd>${esc(sc(v))}</dd></div>`:'';
  const perf=(p.cheiro||p.lem)?`<div class="smell">${p.lem?`<div class="lembra"><span>Lembra</span>${esc(sc(p.lem))}</div>`:''}${p.cheiro?`<h4>Como é o cheiro</h4><p>${esc(sc(p.cheiro))}</p>`:''}${p.passa||p.usar||p.evitar||p.epoca?`<dl>${dd('Passa a ideia de',p.passa)}${dd('Pra usar',p.usar)}${dd('Evita',p.evitar)}${dd('Época',p.epoca)}</dl>`:''}</div>`:'';
  const wa='https://wa.me/?text='+encodeURIComponent('Olha esse achado que o Bolota garimpou: *'+p.name+'*\n\n'+(p.pitch?sc(p.pitch)+'\n\n':'')+'Por *R$ '+p.price+'*'+(o?' (era R$ '+p.old+', '+o+'% off)':'')+'\n'+p.url);
