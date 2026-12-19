@@ -4,6 +4,7 @@ Cada IA acrescenta uma linha no topo da lista ao terminar uma rodada (data e hor
 
 Regra do preço anterior: ao conferir, se o preço mudar mais de 1% (pra cima ou pra baixo), antes de salvar ponha `prev` = preço que estava no site e `prevd` = a `date` dele. Até 1% só atualiza o preço. Produto trocado: apague `prev`/`prevd`. Nunca use o riscado (`old`) como `prev`. A arte de compartilhar mostra "caiu X%" quando `prev` é 5% ou mais acima do preço.
 
+- 19/12 19:40 | IA: Claude Duet | Choice Import: 10 peças que o Ryan mandou (2 vestidos, conjunto infantil, scarpin, 2 palmilhas/almofadas, 4 tênis) + chip "Calçados" nas seções e acessórios entram em "Acessórios e tech" | ids novos 1230-1239 | 0 saíram | commit (ver git log)
 - 19/12 19:15 | IA: Claude Duet | Choice Import: troca da jaqueta AXEPEAK com capuz e do conjunto AXEPEAK azul (painel de afiliado recusa, estoque insuficiente) por moletom polar Daypath e conjunto Manfinity RebelGame | ids novos 1228-1229 | 0 saíram | commit (ver git log)
 - 19/12 18:45 | IA: Claude Duet | Choice Import: 9 peças que o Ryan mandou (6 calças/jeans, bota caramelo, 2 jaquetas), links de afiliado Shein | ids novos 1219-1227 | 0 saíram | commit (ver git log)
 - 19/12 18:25 | IA: Claude Duet | Choice Import: 18 jaquetas que o Ryan mandou por link (11 estilo chinês, 9 femininas e 2 masculinas, e 7 masculinas DAZY/Mainfolk/HUEFORM/AXEPEAK), todas da Shein Internacional com estoque, nome do anúncio, foto original e link de afiliado, sec jaquetas | ids novos 1201-1218 | 0 saíram | commit (ver git log)
