@@ -403,3 +403,19 @@ sh577538945_3 https://img.ltwebstatic.com/v4/j/spmp/2026/10/10/76/1791645284404e
 sh371666506 https://img.ltwebstatic.com/v4/j/spmp/2026/01/16/4e/1768577222c53d70cd3260f2184a6a0c4af7ad530f_thumbnail_900x.webp
 sh371666506_2 https://img.ltwebstatic.com/v4/j/spmp/2026/01/16/8b/17685772144c9b85c9fcb1c16cc153e33f8334a793_thumbnail_900x.webp
 sh371666506_3 https://img.ltwebstatic.com/v4/j/spmp/2026/01/16/27/1768577235826a0e9e5fed606adbede49e9b64778e_thumbnail_900x.webp
+# leva 4c Choice Import Adidas (19/12)
+sh588955842 https://img.ltwebstatic.com/v4/j/spmp/2026/12/06/7e/1796532760f00ba47f472d989e5448344a8327416b_square_thumbnail_900x.webp
+sh588955842_2 https://img.ltwebstatic.com/v4/j/spmp/2026/12/06/e3/1796532760c8f40ac395f8117f08f8f55c82cd1228_square_thumbnail_900x.webp
+sh588955842_3 https://img.ltwebstatic.com/v4/j/spmp/2026/12/06/47/17965327607778bc31d34bb9af208314ddfa1e07c8_thumbnail_900x.webp
+sh588954577 https://img.ltwebstatic.com/v4/j/spmp/2026/12/06/05/1796532220d5b115a7efee90c8b0992e2460d5af1a_square_thumbnail_900x.webp
+sh588954577_2 https://img.ltwebstatic.com/v4/j/spmp/2026/12/06/5d/179653222428a9d4c9289b3f0bdc554647324b316c_square_thumbnail_900x.webp
+sh588954577_3 https://img.ltwebstatic.com/v4/j/spmp/2026/11/29/5b/1795926548e9e520a7eab58668211f5e39e15885ef_square_thumbnail_900x.webp
+sh587192432 https://img.ltwebstatic.com/v4/p/spmp/2026/12/04/88/1796377903bae4849c9680d6c7a698bf5226d1044e_thumbnail_900x.webp
+sh587192432_2 https://img.ltwebstatic.com/v4/j/spmp/2026/11/20/f2/17951380580aac188f643418dbea4683aa6d0c5ab2_thumbnail_900x.webp
+sh587192432_3 https://img.ltwebstatic.com/v4/j/spmp/2026/11/20/9f/1795138058c1750eed5fb56a08c254e68df92ec9c9_thumbnail_900x.webp
+sh462655984 https://img.ltwebstatic.com/v4/j/spmp/2026/04/28/31/177734578016eb460f0c19462f07498424eedb7c37_thumbnail_900x.webp
+sh462655984_2 https://img.ltwebstatic.com/v4/j/spmp/2026/04/28/84/1777345783133ad9d5010d24ff6f0aee904789c58b_thumbnail_900x.webp
+sh462655984_3 https://img.ltwebstatic.com/v4/j/spmp/2026/04/28/5f/1777345790d58890c9cee51b56aaf20f402b5441a1_thumbnail_900x.webp
+sh490144675 https://img.ltwebstatic.com/v4/p/spmp/2026/09/21/72/17899790278cd26072f33691564656005c6ea7183a_thumbnail_900x.webp
+sh490144675_2 https://img.ltwebstatic.com/v4/p/spmp/2026/09/21/bb/1789979055422061bfa4f44b1d0bc502d70f0de190_thumbnail_900x.webp
+sh490144675_3 https://img.ltwebstatic.com/v4/j/spmp/2026/05/27/db/177986927782e8df59638f68759837f42b54187922_thumbnail_900x.webp
