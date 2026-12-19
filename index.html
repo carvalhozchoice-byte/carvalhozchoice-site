@@ -552,7 +552,7 @@ const rowOf=(keys,lab)=>keys.map(k=>[k,(lab&&lab[k])||TL[k],p=>typeOf(p)===k]);
 const PRICES=[['50','Até R$ 50',50],['100','Até R$ 100',100],['200','Até R$ 200',200],['500','Até R$ 500',500],['m500','Acima de R$ 500',0]];
 const okPrice=(p,k)=>{if(!k)return true;if(k==='m500')return num(p)>500;return num(p)<=PRICES.find(x=>x[0]===k)[2]};
 const SMELLS=[['banho','Banho tomado'],['fresco','Fresco'],['baunilha','Baunilha'],['doce','Doce'],['floral','Floral'],['madeira','Madeira'],['especiaria','Especiaria']];
-const SORTS=[['modesto','Mais discretas primeiro'],['destaque','Destaques'],['queda','Mais caiu de preço'],['desconto','Maior desconto'],['preco','Menor preço'],['novos','Mais novos']];
+const SORTS=[['modesto','Recomendados'],['destaque','Destaques'],['queda','Mais caiu de preço'],['desconto','Maior desconto'],['preco','Menor preço'],['novos','Mais novos']];
 const hotr=p=>p.hot||999;
 const MODB={camisas:0,calcas:0,jaquetas:0,tech:0,polos:1,camisetas:1,blusas:1,saias:1,vestidos:2,conjuntos:2,shorts:3,praia:5};
 const modS=p=>{const n=(p.name+' '+(p.title||'')).toLowerCase();let v=MODB[p.sec]??2;if(/biqu[ií]ni|mai[ôo]|sungu/.test(n))v+=2;if(/\b(longo|longa|maxi|midi)\b/.test(n)&&!/manga longa/.test(n.replace(/vestido (midi|longo)/,'')))v-=1;if(/manga longa|mangas? flare/.test(n))v-=1;if(/\b(mini|curto|curta)\b/.test(n)&&!/manga curta/.test(n.replace(/(vestido|saia|short) (curto|curta)/,'x')))v+=0;if(/(vestido|saia) (curto|curta|mini)|mini ?(vestido|saia)|\bmini\b/.test(n))v+=2;if(/sem mangas?|regata|alcinha|tomara/.test(n))v+=1;if(/cropped|decote|bodycon|ajustado ao corpo|frente única|costas nuas|fenda/.test(n))v+=1;return Math.max(0,v)};
