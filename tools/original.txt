@@ -452,3 +452,25 @@ sh572878520_3 https://img.ltwebstatic.com/v4/j/spmp/2026/10/30/7d/179336132424db
 sh584795495 https://img.ltwebstatic.com/v4/j/spmp/2026/11/16/21/17948229988578401b2b8bc5c305a5f7d11f70c665_thumbnail_900x.webp
 sh584795495_2 https://img.ltwebstatic.com/v4/j/spmp/2026/12/02/9d/17962113004c77e6405793f82d958c3f94e10451c3_thumbnail_900x.webp
 sh584795495_3 https://img.ltwebstatic.com/v4/j/spmp/2026/11/16/a7/1794823000a41d9a2f86c84674f86f5ec5ffe8e2c5_thumbnail_900x.webp
+# leva 5b Choice Import jaquetas masculinas (19/12)
+sh577529444 https://img.ltwebstatic.com/v4/j/dps/PS2026102810546/73416aad0ba8be5051022d7d00b7e33b0053a926df6bfdd54c1fa1d6142d3c15_thumbnail_900x.webp
+sh577529444_2 https://img.ltwebstatic.com/v4/j/dps/PS2026102810546/8e01d1cf4b09d22f87249925f93126a6451918bfa9994f2ddd532c8a4d9dc664_thumbnail_900x.webp
+sh577529444_3 https://img.ltwebstatic.com/v4/j/dps/PS2026102810546/59147e85948cb0568598326b5442aaef936c9efeabe583707a79a0795c4a69d9_thumbnail_900x.webp
+sh580091585 https://img.ltwebstatic.com/v4/j/smartflow/2026/10/29/2f/1793244671dbda439fd367d4649104008b120549ec_thumbnail_900x.webp
+sh580091585_2 https://img.ltwebstatic.com/v4/j/smartflow/2026/10/29/10/17932446710ecad2f16dc2f42e2b8c00da1cc7ffb4_thumbnail_900x.webp
+sh580091585_3 https://img.ltwebstatic.com/v4/j/smartflow/2026/10/29/2a/179324467179168ba1b63af671138d84d181d72c29_thumbnail_900x.webp
+sh574738681 https://img.ltwebstatic.com/v4/j/dps/PS2026121618053/1d07dfad03cc711943abee3d0963438b0987a4a3d0d480a73b4c8883927f1061_thumbnail_900x.webp
+sh574738681_2 https://img.ltwebstatic.com/v4/j/dps/PS2026121618053/4e1bd00ecc3e1c0209fce1c4dc1c810a3271ba10ba745cf38c2db5876376f75a_thumbnail_900x.webp
+sh574738681_3 https://img.ltwebstatic.com/v4/j/dps/PS2026121618053/f87561241da4452c3b9a53cc65e9c0cd6510ae12b7e2f109c2216ac8e361215e_thumbnail_900x.webp
+sh568603246 https://img.ltwebstatic.com/v4/j/dps/PS2026120111184/a27eb7525cf818725c03db149f06e5d16862864c8be34d1dbd53eba1089b4e9e_thumbnail_900x.webp
+sh568603246_2 https://img.ltwebstatic.com/v4/j/dps/PS2026120111184/3c276b155423a4a16d407d3c5fe36e3148fe33fc25889cd22ebed3a2fac8afab_thumbnail_900x.webp
+sh568603246_3 https://img.ltwebstatic.com/v4/j/dps/PS2026120111184/7a211e584656948108ee5fb15f310a50f932545552beea59a54004dcabc8fb05_thumbnail_900x.webp
+sh590087472 https://img.ltwebstatic.com/v4/j/smartflow/2026/12/04/e1/179634852888aba749dc3aa02fb5ebca7cc579d0b3_thumbnail_900x.webp
+sh590087472_2 https://img.ltwebstatic.com/v4/j/smartflow/2026/12/04/4f/1796348528e0b43d1512d82b52bef770a1ad8efd77_thumbnail_900x.webp
+sh590087472_3 https://img.ltwebstatic.com/v4/j/smartflow/2026/12/04/63/1796348528ec5a46086fe7ad373074c94d4216ee2a_thumbnail_900x.webp
+sh582970559 https://img.ltwebstatic.com/v4/j/dps/PS2026120120294/6d316960928396e6860e1530b837435995a041d6c8a2ccc6ebdec4c4255c656b_thumbnail_900x.webp
+sh582970559_2 https://img.ltwebstatic.com/v4/j/dps/PS2026120120294/2e8cffd7fa751db1ba0e05d0a2cf3e625b303ff4af9ea59a2cd10e81bbb24bad_thumbnail_900x.webp
+sh582970559_3 https://img.ltwebstatic.com/v4/j/dps/PS2026120120294/ba51037dcb560a741a761d34b3cded14462170113fce0e5624fb94cba118edb6_thumbnail_900x.webp
+sh557209640 https://img.ltwebstatic.com/v4/j/dps/PS202610131806/7e5b46030016f481a2de390df12a4c2b70b66d0b55aa5569087fc0e7ecccd12c_thumbnail_900x.webp
+sh557209640_2 https://img.ltwebstatic.com/v4/j/dps/PS202610131806/46cbfa81c29e45016dc2cb90bd0f2f7a06349d649a75da0dfc58c32a0f31242d_thumbnail_900x.webp
+sh557209640_3 https://img.ltwebstatic.com/v4/j/dps/PS202610131806/8f7645f8b828ae90929ff266bc79e0dba87191fd2e423630705241c26102b186_thumbnail_900x.webp
