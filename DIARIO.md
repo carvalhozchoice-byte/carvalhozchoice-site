@@ -4,6 +4,7 @@ Cada IA acrescenta uma linha no topo da lista ao terminar uma rodada (data e hor
 
 Regra do preço anterior: ao conferir, se o preço mudar mais de 1% (pra cima ou pra baixo), antes de salvar ponha `prev` = preço que estava no site e `prevd` = a `date` dele. Até 1% só atualiza o preço. Produto trocado: apague `prev`/`prevd`. Nunca use o riscado (`old`) como `prev`. A arte de compartilhar mostra "caiu X%" quando `prev` é 5% ou mais acima do preço.
 
+- 19/12 20:10 | IA: Claude Duet | Choice Import: jaqueta Muchica creme de tricô com lantejoulas (Ryan mandou); trench Muchica marrom ficou fora (painel recusa em todas as cores); PariChic preta já estava (1203) | ids novos 1240 | 0 saíram | commit (ver git log)
 - 19/12 20:05 | IA: Claude Duet | Conjunto de menina da Shein (1232) saiu da Choice Import e foi pra Criança > Menina (Ryan pediu); Choice agora ignora who=criança | ids novos nenhum | 0 saíram | commit (ver git log)
 - 19/12 20:02 | IA: Claude Duet | Choice Import: Ryan pediu pra tirar o 978 (Vestido regata) | ids novos nenhum | 1 saiu (978) | commit (ver git log)
 - 19/12 20:00 | IA: Claude Duet | Choice Import: Ryan pediu pra tirar biquínis e maiôs (saídas de praia ficaram) | ids novos nenhum | 5 saíram (971, 987, 997, 1001, 1003) | commit (ver git log)
