@@ -33,10 +33,11 @@ export async function onRequestGet({ params, request, env }) {
   if (MLI.test(k)) image = 'https://http2.mlstatic.com/D_NQ_NP_2X_' + k + '-F.jpg';
   else if (k) { const m = html.match(new RegExp('"' + k.replace(/[^\w-]/g, '') + '": ?"(\\w+)"')); image = origin + '/img/' + k + '.' + (m ? m[1] : 'jpg'); }
 
-  const o = val(p.old) > val(p.price) ? Math.round((1 - val(p.price) / val(p.old)) * 100) : 0;
+  const mv = p.vmed && p.vmed.v ? val(p.vmed.v) : 0; /* 20/12: só média de outras lojas */
+  const o = mv > val(p.price) ? Math.round((1 - val(p.price) / mv) * 100) : 0;
   const title = p.name + ' · R$ ' + p.price + (o ? ' (-' + o + '%)' : '');
   const pitch = String(p.pitch || 'Oferta garimpada no Mercado Livre pelo Carvalhoz Choice.').replace(/^./, c => c.toUpperCase()).replace(/([.!?]\s+)(\p{Ll})/gu, (m, x, y) => x + y.toUpperCase());
-  const desc = (o && !/R\$/.test(pitch) ? 'De R$ ' + p.old + ' por R$ ' + p.price + '. ' : '') + pitch;
+  const desc = (o && !/R\$/.test(pitch) ? 'Por R$ ' + p.price + ', em outras lojas uns R$ ' + p.vmed.v + '. ' : '') + pitch.replace(/\bde R\$ ?[\d.]+(,\d{2})? por R\$ ?([\d.]+(,\d{2})?)/gi, 'por R$ $2');
   const url = origin + '/p/' + id;
 
   const page = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
