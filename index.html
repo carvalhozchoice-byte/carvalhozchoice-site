@@ -487,6 +487,15 @@ body[data-r=ofertas] .sbtn{visibility:hidden}
 .card .im.fit img,.pimg.fit img{filter:none!important}
 .card .im.cov img,.pimg.cov img{inset:0;width:100%;height:100%;padding:0;object-fit:cover;filter:none!important}
 .card .im.fit::before,.card .im.cov::before,.pimg.fit::before,.pimg.cov::before{display:none}
+/* legenda do card 20/12 */
+.card.nv .bd{gap:2px}
+.card.nv .bnd{min-height:1.45em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card.nv .pr{padding-top:4px}
+.card.nv .l1,.card.nv .l2{display:block;font-size:12px;line-height:1.4;height:1.4em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mute)}
+.card.nv .l1{color:var(--ink2)}
+.card.nv .eco{color:var(--mute)}.card.nv .eco b{color:var(--green);font-weight:750}
+.card.nv .cupc,.card.nv .impc{font-size:12px}
+.card .st{color:#f5b301}
 </style>
 </head>
 <body>
@@ -513,6 +522,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const sc=s=>String(s||'').replace(/(^|[.!?]\s+)([a-záéíóúâêôãõç])/g,(m,a,b)=>a+b.toUpperCase());
 const num=p=>parseFloat(String(p.price).replace(/\./g,'').replace(',','.'));
 const oldv=p=>p.old?parseFloat(p.old.replace(/\./g,'').replace(',','.')):0;
+/* 20/12: preço anterior maior que o riscado = leitura errada (ex.: Cetaphil 209,30 com riscado 148,98); ignora no site todo */ P.forEach(p=>{if(p.prev&&p.old&&num({price:p.prev})>oldv(p)*1.02){delete p.prev;delete p.prevd}});
 /* 20/12: desconto e média só contra outras lojas (vmed), nunca o riscado nem a mediana do ML */ const vmAge=d=>{const[a,b]=String(d||'').split('/').map(Number);if(!a||!b)return 99;const n=new Date();let t=new Date(n.getFullYear(),b-1,a);if(t-n>864e5*30)t.setFullYear(t.getFullYear()-1);return(n-t)/864e5}; const mref=p=>p.vmed&&p.vmed.v&&vmAge(p.vmed.d)<=30?parseFloat(String(p.vmed.v).replace(/\./g,'').replace(',','.'))||0:0; const off=p=>{const m=mref(p),v=num(p);return m>v?Math.round((1-v/m)*100):0};
 const brl=v=>v.toLocaleString('pt-BR',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
 const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
@@ -575,7 +585,7 @@ const hotr=p=>p.hot||999;
 const MODB={camisas:0,calcas:0,jaquetas:0,tech:0,polos:1,camisetas:1,blusas:1,saias:1,vestidos:2,conjuntos:2,shorts:3,praia:5};
 const modS=p=>{const n=(p.name+' '+(p.title||'')).toLowerCase();let v=MODB[p.sec]??2;if(/biqu[ií]ni|mai[ôo]|sungu/.test(n))v+=2;if(/\b(longo|longa|maxi|midi)\b/.test(n)&&!/manga longa/.test(n.replace(/vestido (midi|longo)/,'')))v-=1;if(/manga longa|mangas? flare/.test(n))v-=1;if(/\b(mini|curto|curta)\b/.test(n)&&!/manga curta/.test(n.replace(/(vestido|saia|short) (curto|curta)/,'x')))v+=0;if(/(vestido|saia) (curto|curta|mini)|mini ?(vestido|saia)|\bmini\b/.test(n))v+=2;if(/sem mangas?|regata|alcinha|tomara/.test(n))v+=1;if(/cropped|decote|bodycon|ajustado ao corpo|frente única|costas nuas|fenda/.test(n))v+=1;return Math.max(0,v)};
 const queda=p=>{const v=num({price:p.prev});return p.prev&&v>0?(v-num(p))/v:0};
-const sorter=k=>k==='modesto'?(a,b)=>modS(a)-modS(b)||off(b)-off(a)||num(a)-num(b):k==='queda'?(a,b)=>queda(b)-queda(a)||num(a)-num(b):k==='destaque'?(a,b)=>hotr(a)-hotr(b)||off(b)-off(a)||num(a)-num(b):k==='preco'?(a,b)=>num(a)-num(b):k==='novos'?(a,b)=>dnum(b)-dnum(a)||+b.id-+a.id:(a,b)=>off(b)-off(a)||num(a)-num(b);
+const sorter=k=>k==='modesto'?(a,b)=>modS(a)-modS(b)||off(b)-off(a)||num(a)-num(b):k==='queda'?(a,b)=>off7(b)-off7(a)||eco7(b)-eco7(a)||queda(b)-queda(a)||num(a)-num(b):k==='destaque'?(a,b)=>hotr(a)-hotr(b)||off(b)-off(a)||num(a)-num(b):k==='preco'?(a,b)=>num(a)-num(b):k==='novos'?(a,b)=>dnum(b)-dnum(a)||+b.id-+a.id:(a,b)=>off(b)-off(a)||num(a)-num(b);
 
 const ARF=['moda','tênis','calcado'];
 const isSocial=p=>p.sec==='social'||/(sapato|t[eê]nis).*social|social.*(sapato|t[eê]nis)|oxford|mocassim|loafer|derby/i.test(p.name);
@@ -787,7 +797,14 @@ const DOL=5.75; const impO=p=>!!p.imp&&num(p)+2>50*DOL; const impV=p=>{if(!p.imp
 const priceRow=p=>`<div class="pr">${p.var?'<small class="apd">a partir de</small> ':''}<b>R$ ${esc(p.price)}</b>${off(p)?`<small class="mfo">fora R$ ${brl(mref(p))}</small>`:''}${cupOk(p)?`<small class="cupc">com cupom R$ ${esc(p.cupom.pc)}</small>`:''}${p.imp?`<small class="impc">${impV(p)?`com ${impO(p)?'impostos':'ICMS'} e frete ~R$ ${impV(p)}`:'imposto pode variar'}</small>`:''}</div>`;
 const tallP=p=>p.store==='Shein'||/^sh\d/.test(p.img||'');
 const galH=(p,e)=>{const f=(p.fotos||[]).filter(Boolean);if(!f.length)return img(p.img,p.name,e);const n=f.length+1;return `<div class="gal" data-gal>${img(p.img,p.name,e)}${f.map((k,i)=>img(k,p.name+' foto '+(i+2))).join('')}</div><div class="gdots" aria-hidden="true">${Array.from({length:n},(_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div><button class="gnav gprev" type="button" data-gdir="-1" aria-label="Foto anterior" hidden>‹</button><button class="gnav gnext" type="button" data-gdir="1" aria-label="Próxima foto">›</button><span class="gcnt">1/${n}</span>`};
-const card=p=>`<div class="cw"><a class="card" href="#/p/${p.id}"><div class="im${tallP(p)?' tall':''}">${galH(p)}${off(p)?`<span class="off">-${off(p)}%</span>`:''}${p.faixa?`<span class="fx">${esc(p.faixa)}</span>`:''}${relT(p)?`<span class="rlb">${BOLT}Relâmpago</span>`:''}</div><div class="bd">${p.brand?`<span class="bnd">${esc(p.brand)}</span>`:''}${p.ser?`<span class="sr">${p.sx?`${esc(p.sx)} do ${p.sn}º livro`:`${p.sn}º livro`} · série ${esc(p.ser)}</span>`:''}<h3>${esc(p.name)}</h3>${p.lem||p.forma?`<span class="lem">${esc(sc(p.lem||p.forma))}</span>`:''}${priceRow(p)}${relT(p)?`<span class="rl" data-rel="${relT(p)}">Acaba em <span class="rlt">${relLeft(relT(p))}</span></span>`:''}</div></a><button class="heart" type="button" data-heart="${p.id}" aria-pressed="${inList(p.id)}" aria-label="Salvar na lista">${HEART}</button></div>`;
+/* 20/12 legenda do card: economia só contra outras lojas (vmed) conferida até 7 dias; prova só com o que está no desc (nota, avaliações, vendas, loja); todo card com 2 linhas */
+const mref7=p=>p.vmed&&p.vmed.v&&vmAge(p.vmed.d)<=7?mref(p):0;
+const off7=p=>{const m=mref7(p),v=num(p),o=m>v?Math.round((1-v/m)*100):0;return o>=5?o:0};
+const eco7=p=>off7(p)?Math.floor(mref7(p)-num(p)):0;
+const provaL=p=>{const d=String(p.desc||''),o=[],V=/mais de ([\d.]+ mil|mil|[\d.]+) vendid[oa]s/i,vq=x=>x==='mil'?'+1 mil':'+'+x,m=/nota (\d(?:,\d+)?)/i.exec(d);if(m){const r=d.slice(m.index+m[0].length,m.index+m[0].length+90),a=/^,? com (mais de |quase )?([\d.]+(?: mil)?|mil) (avaliaç(?:ões|ão)|opiniões)/i.exec(r),v=V.exec(r),st=`<span class="st">★</span> ${m[1]}`;if(a){const q=a[2]==='mil'?'1 mil':a[2],pre={'mais de ':'+','quase ':'quase '}[(a[1]||'').toLowerCase()]||'',t=`${pre}${q} avaliações`;o.push(`${st} · ${m[1].length+t.length>21?pre+q:t}`)}else if(v)o.push(`${st} · ${vq(v[1])} vendidos`);else o.push(`${st} no anúncio`)}else{const v=V.exec(d);if(v)o.push(vq(v[1])+' vendidos')}if(/loja oficial/i.test(d))o.push('Loja oficial');else{const v=/vendido por ([^ .,(]+)/i.exec(d);if(v&&!/^(mercado|shein)$/i.test(v[1]))o.push('Vendido por '+esc(v[1]));else o.push(p.store==='Shein'?'Vendido na Shein':'Vendido no '+esc(p.store||'Mercado Livre'))}const vi=visto(p);if(vi)o.push('Conferido '+vi);return o};
+const capL=p=>{const L=[],e=eco7(p);if(e)L.push(`<span class="eco"><b>R$ ${brl(e)} a menos</b> que fora</span>`);if(p.imp)L.push(`<span class="impc">${impV(p)?`com ${impO(p)?'impostos':'ICMS'} e frete ~R$ ${impV(p)}`:'imposto pode variar'}</span>`);if(cupOk(p))L.push(`<span class="cupc">com cupom R$ ${esc(p.cupom.pc)}</span>`);const r=L.concat(provaL(p));return [r[0]||'',r[1]||'']};
+const rotC=p=>p.brand||p.autor||(p.store==='Shein'?'Shein':(AREA_L[p.area]||'Oferta')+(/^(moda|calcado|tênis)$/.test(p.area)&&(p.who==='criança'||p.kid||/infantil/i.test(p.name))?' infantil':''));
+const card=p=>`<div class="cw"><a class="card nv" href="#/p/${p.id}"><div class="im${tallP(p)?' tall':''}">${galH(p)}${off7(p)?`<span class="off">-${off7(p)}%</span>`:''}${p.faixa?`<span class="fx">${esc(p.faixa)}</span>`:''}${relT(p)?`<span class="rlb">${BOLT}Relâmpago</span>`:''}</div><div class="bd"><span class="bnd">${esc(rotC(p))}</span>${p.ser?`<span class="sr">${p.sx?`${esc(p.sx)} do ${p.sn}º livro`:`${p.sn}º livro`} · série ${esc(p.ser)}</span>`:''}<h3>${esc(p.name)}</h3><div class="pr">${p.var?'<small class="apd">a partir de</small> ':''}<b>R$ ${esc(p.price)}</b></div>${capL(p).map((x,i)=>`<span class="l${i+1}">${x}</span>`).join('')}${relT(p)?`<span class="rl" data-rel="${relT(p)}">Acaba em <span class="rlt">${relLeft(relT(p))}</span></span>`:''}</div></a><button class="heart" type="button" data-heart="${p.id}" aria-pressed="${inList(p.id)}" aria-label="Salvar na lista">${HEART}</button></div>`;
 const chip=(attr,val,label,on,extra='')=>`<button class="chip" type="button" data-${attr}="${esc(val)}" aria-pressed="${!!on}" ${extra}>${label}</button>`;
 const BACK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>';
 const backLink=(href,label)=>`<a class="back" href="${href}" data-back>${BACK}${label}</a>`;
