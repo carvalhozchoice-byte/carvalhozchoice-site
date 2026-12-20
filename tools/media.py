@@ -206,6 +206,23 @@ def media_de(prod, hits):
     return {"v": br(round(v, 2)), "f": f"auto: {len(vals)} ofertas iguais entre R$ {br(vals[0])} e R$ {br(vals[-1])}"}, usadas
 
 
+def preco_ml(prod, hits):
+    """Menor preço do MESMO produto no Mercado Livre listado pelo Buscapé/Zoom (ou None)."""
+    nome, marca = prod["name"], prod.get("brand") or ""
+    preco = num(prod.get("price")) or 0
+    corte = 0.75 if obrigatorios(tokens(nome)) else 0.85
+    ml = []
+    for h in hits:
+        p, lj = num(h.get("price")), norm(loja(h))
+        if not p or not ("mercado livre" in lj or "mercadolivre" in lj):
+            continue
+        if preco and not (preco * 0.35 <= p <= preco * 3):
+            continue
+        if parecido(nome, h.get("name") or "", marca) >= corte:
+            ml.append(p)
+    return min(ml) if ml else None
+
+
 # --------------------------------------------------------------- dados
 def ler_produtos():
     s = open(os.path.join(RAIZ, "index.html"), encoding="utf-8").read()
@@ -234,12 +251,17 @@ def ignorados():
         return set()
 
 
-def elegiveis(P):
+def buscaveis(P):
+    """Produtos que o robô procura no Buscapé: com marca (genérico não dá pra garantir o mesmo produto), fora Shein."""
     ign = ignorados()
-    # sem marca (genérico) não dá pra garantir o mesmo produto; mercado é comparado com os mercados da região, não com loja online
-    return [p for p in P if p.get("store") != "Shein" and not p.get("raul") and not p.get("imp")
-            and (p.get("brand") or "").strip() and p.get("area") != "mercado"
-            and str(p["id"]) not in ign and num(p.get("price"))]
+    return [p for p in P if p.get("store") != "Shein" and not p.get("imp")
+            and (p.get("brand") or "").strip() and str(p["id"]) not in ign and num(p.get("price"))]
+
+
+def elegiveis(P):
+    """Dos buscáveis, os que ganham média de fora: mercado é comparado com os mercados da região
+    (não com loja online) e o Kit de Raul fica de fora. Esses só têm o preço do ML conferido."""
+    return [p for p in buscaveis(P) if not p.get("raul") and p.get("area") != "mercado"]
 
 
 def idade(d, hoje):
@@ -252,6 +274,35 @@ def idade(d, hoje):
         return (hoje - x).days
     except (ValueError, AttributeError):
         return 999
+
+
+def quando(dm, hm, agora):
+    """'DD/MM' + 'HH:MM' (SP) -> datetime, no ano mais recente que não fica no futuro."""
+    try:
+        dd, mm = map(int, str(dm).split("/")[:2])
+        hh, mi = (map(int, str(hm).split(":")[:2]) if hm else (0, 0))
+        x = dt.datetime(agora.year, mm, dd, hh, mi, tzinfo=FUSO)
+        if x > agora + dt.timedelta(days=1):
+            x = x.replace(year=agora.year - 1)
+        return x
+    except (ValueError, TypeError):
+        return None
+
+
+def conferido(p, medias):
+    """Última confirmação do preço do ML: a conferência (date/hora do produto) ou o ML listado no Buscapé batendo com o preço."""
+    agora = dt.datetime.now(FUSO)
+    c = quando(p.get("date"), p.get("hora"), agora)
+    m = medias.get(str(p["id"])) or {}
+    if m.get("mls") == "ok" and m.get("mld"):
+        t = quando(*m["mld"].split(" ")[:2], agora)
+        if t and (not c or t > c):
+            c = t
+    return c
+
+
+def horas_desde(t, agora):
+    return (agora - t).total_seconds() / 3600 if t else 1e9
 
 
 def media_valendo(p, medias, hoje):
@@ -267,7 +318,7 @@ def queda(p, m):
 
 # --------------------------------------------------------------- rodada
 def escolher(P, medias, modo, n_teste, hoje, agora):
-    el = elegiveis(P)
+    el = buscaveis(P)
     if modo == "teste" and "--ids" in sys.argv:
         ids = sys.argv[sys.argv.index("--ids") + 1].split(",")
         return [p for p in P if str(p["id"]) in ids]
@@ -282,6 +333,8 @@ def escolher(P, medias, modo, n_teste, hoje, agora):
     el.sort(key=lambda p: int(re.sub(r"\D", "", str(p["id"])) or 0))
     sel = [p for i, p in enumerate(el) if i % 4 == parte]
     vitrine = [p for p in el if p not in sel and (queda(p, media_valendo(p, medias, hoje)) or 0) >= 20]
+    # e quem tem a conferência do preço perto de vencer (60h+), pra tentar confirmar pelo ML listado no Buscapé
+    vitrine += [p for p in el if p not in sel and p not in vitrine and horas_desde(conferido(p, medias), agora) >= 60]
     return sel + vitrine
 
 
@@ -312,6 +365,50 @@ def relatorio(P, medias, hoje, agora, feitos, sem_par, bloqueado):
     return len(acima), len(abaixo)
 
 
+def marcados(P, medias, hist, hoje, agora):
+    """dados/marcados.json pro Fiscal (formato descrito no DIARIO.md)."""
+    def item(p, motivo, **extra):
+        m = media_valendo(p, medias, hoje)
+        c = conferido(p, medias)
+        d = {"id": str(p["id"]), "nome": p["name"], "motivo": motivo, "site": p.get("price"),
+             "media": m["v"] if m else None, "ml": (medias.get(str(p["id"])) or {}).get("ml"),
+             "conferido": c.strftime("%d/%m %H:%M") if c else None}
+        d.update(extra)
+        return d
+    mudou, acima, vencendo, sem_cob = [], [], [], []
+    ontem = (hoje - dt.timedelta(days=1)).isoformat()
+    for p in P:
+        if p.get("store") == "Shein" or p.get("imp"):
+            continue
+        pid = str(p["id"])
+        e = medias.get(pid) or {}
+        h = hist.get(pid) or {}
+        v_hoje = (h.get(hoje.isoformat()) or {}).get("v")
+        antes = [x.get("v") for d, x in sorted(h.items()) if d <= ontem and x.get("v")]
+        if v_hoje and antes and abs(v_hoje - antes[-1]) / antes[-1] > 0.05:
+            mudou.append(item(p, f"média de fora mudou de R$ {br(antes[-1])} pra R$ {br(v_hoje)}"))
+        if e.get("mls") in ("subiu", "acima"):
+            mudou.append(item(p, f"no Buscapé o ML aparece a R$ {e.get('ml')} ({e.get('mld')}), o site diz R$ {p.get('price')}"
+                              + ("; acima da média de fora" if e.get("mls") == "acima" else "")))
+        m = media_valendo(p, medias, hoje)
+        q = queda(p, m) if m and idade(m.get("d", ""), hoje) <= 7 else None
+        lim = 15 if re.search(r"ra[cç][aã]o|areia", p["name"], re.I) else 3
+        if q is not None and q < -lim:
+            acima.append(item(p, f"{abs(q):.0f}% acima da média de fora"))
+        hrs = horas_desde(conferido(p, medias), agora)
+        if hrs >= 60:
+            vencendo.append(item(p, "preço do ML sem confirmação há 72h ou mais: o site já tirou desconto e vitrine" if hrs >= 72
+                                 else "preço do ML vence em menos de 12h (72h sem confirmação)", horas=round(hrs)))
+        if not (m and idade(m.get("d", ""), hoje) <= 7) and not (e.get("ml") and e.get("mld")):
+            sem_cob.append(item(p, "Buscapé não tem o mesmo produto: só a conferência no Chrome confirma"))
+    vencendo.sort(key=lambda x: -x["horas"])
+    sem_cob.sort(key=lambda x: x["conferido"] or "")
+    gravar_json(os.path.join(DADOS, "marcados.json"), {
+        "gerado": agora.strftime("%d/%m %H:%M"), "mudou": mudou, "acima": acima,
+        "vencendo": vencendo, "sem_cobertura": sem_cob})
+    return len(mudou), len(acima), len(vencendo), len(sem_cob)
+
+
 def resumo(txt):
     print(txt, flush=True)
     arq = os.environ.get("GITHUB_STEP_SUMMARY")
@@ -327,9 +424,15 @@ def main():
     hoje = agora.date()
     P = ler_produtos()
     medias = ler_json(MEDIAS, {})
-    ok_ids = {str(p["id"]) for p in elegiveis(P)}
-    medias = {k: v for k, v in medias.items() if k in ok_ids}   # produto que saiu ou deixou de entrar perde a média automática
+    busc = {str(p["id"]) for p in buscaveis(P)}
+    com_media = {str(p["id"]) for p in elegiveis(P)}
+    medias = {k: v for k, v in medias.items() if k in busc}   # produto que saiu do site perde tudo
+    for k, e in medias.items():
+        if k not in com_media:                                  # mercado / Kit de Raul: só o preço do ML
+            for c in ("v", "d", "f"):
+                e.pop(c, None)
     hist = ler_json(HIST, {})
+    hist = {k: {d: (x if isinstance(x, dict) else {"v": x}) for d, x in h.items()} for k, h in hist.items()}
     alvo = escolher(P, medias, modo, n_teste, hoje, agora)
     resumo(f"Modo {modo}: {len(alvo)} produtos")
     feitos = sem_par = 0
@@ -345,24 +448,36 @@ def main():
                 break
             continue
         feitos += 1
-        vmed, usadas = media_de(p, hits)
         pid = str(p["id"])
+        vmed, usadas = media_de(p, hits) if pid in com_media else (None, [])
+        e = medias.setdefault(pid, {})
+        dia = hist.setdefault(pid, {}).setdefault(hoje.isoformat(), {})
         if vmed:
-            vmed["d"] = f"{hoje:%d/%m}"
-            vmed["f"] = f"{fonte}, " + vmed["f"]
-            medias[pid] = vmed
-            hist.setdefault(pid, {})[hoje.isoformat()] = num(vmed["v"])
+            e.update(v=vmed["v"], d=f"{hoje:%d/%m}", f=f"{fonte}, " + vmed["f"])
+            dia["v"] = num(vmed["v"])
         else:
             sem_par += 1
+        ml = preco_ml(p, hits)
+        if ml:
+            site = num(p.get("price"))
+            mv = num(e["v"]) if e.get("v") else None
+            e.update(ml=br(ml), mld=f"{agora:%d/%m %H:%M}",
+                     mls="acima" if mv and ml > mv * 1.03 else "subiu" if ml > site * 1.05 else "ok")
+            dia["ml"] = ml
+        if not e:
+            medias.pop(pid, None)
         if modo == "teste":
             resumo(f"\n[{pid}] {p['name'][:80]} | site R$ {p['price']} | manual {(p.get('vmed') or {}).get('v', '-')} | busca '{q}' ({fonte}, {len(hits)} resultados)")
-            resumo(f"  média automática: {vmed['v'] + ' (' + vmed['f'] + ')' if vmed else 'sem par igual'}")
+            resumo(f"  média automática: {vmed['v'] + ' (' + vmed['f'] + ')' if vmed else 'sem par igual'}"
+                   f" | ML no Buscapé: {('R$ ' + e['ml'] + ' -> ' + e['mls']) if ml else 'não achou'}")
             for u in usadas[:6]:
                 resumo(f"    R$ {br(u[0])} | {u[1]} | {u[2][:70]} | {u[3]}")
         time.sleep(random.uniform(*PAUSA))
     corte = (hoje - dt.timedelta(days=60)).isoformat()
-    hist = {k: {d: v for d, v in h.items() if d >= corte} for k, h in hist.items()}
+    hist = {k: {d: v for d, v in h.items() if d >= corte and v} for k, h in hist.items()}
     na, nb = relatorio(P, medias, hoje, agora, feitos, sem_par, bloqueado)
+    mm = marcados(P, medias, hist, hoje, agora)
+    resumo(f"Marcados: {mm[0]} mudaram, {mm[1]} acima da média, {mm[2]} com conferência vencendo/vencida, {mm[3]} sem cobertura do comparador.")
     resumo(f"\n{feitos} buscados, {feitos - sem_par} com média, {sem_par} sem par igual, em {time.time() - inicio:.0f}s."
            f" Relatório: {na} acima da média, {nb} candidatos à vitrine.")
     if modo != "teste":
