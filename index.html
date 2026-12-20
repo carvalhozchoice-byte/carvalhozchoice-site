@@ -533,7 +533,7 @@ const FIT=new Map();
 const fitApply=(b,r)=>{b.classList.remove('fit','cov');if(!r)return;b.style.setProperty('--fb',r.c);b.classList.add(r.k)};
 const fitImg=im=>{const b=im.parentNode;if(!b||!b.matches||!b.matches('.card .im,.pimg')||!im.naturalWidth)return;const k=im.currentSrc||im.src;if(FIT.has(k))return fitApply(b,FIT.get(k));let r=null;try{const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,32,32);const d=x.getImageData(0,0,32,32).data,px=[];for(let i=0;i<32;i++)for(const [u,v] of [[i,0],[i,1],[i,30],[i,31],[0,i],[1,i],[30,i],[31,i]]){const q=(v*32+u)*4;px.push([d[q],d[q+1],d[q+2]])}const m=[0,1,2].map(j=>px.reduce((a,q)=>a+q[j],0)/px.length),sd=Math.sqrt(px.reduce((a,q)=>a+[0,1,2].reduce((z,j)=>z+(q[j]-m[j])**2,0),0)/px.length/3),col=`rgb(${m.map(Math.round).join(',')})`;
  const ar=im.naturalWidth/im.naturalHeight,br=b.clientWidth/(b.clientHeight||1),near=Math.max(ar/br,br/ar)<=1.3;
- if(sd<18)r={k:'fit',c:col};else if(near)r={k:'cov',c:col};else r={k:'fit',c:col}}catch(e){r=null}
+ const lum=(m[0]+m[1]+m[2])/3;if(sd<18||(lum>185&&sd<48))r={k:'fit',c:col};else if(near)r={k:'cov',c:col};else r={k:'fit',c:col}}catch(e){r=null}
  FIT.set(k,r);fitApply(b,r)};
 document.addEventListener('load',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&!t.classList.contains('fb'))fitImg(t)},true);
 new MutationObserver(()=>document.querySelectorAll('.card .im>img,.pimg>img').forEach(i=>{if(i.complete&&i.naturalWidth&&!i.parentNode.classList.contains('fit')&&!i.parentNode.classList.contains('cov'))fitImg(i)})).observe(document.documentElement,{childList:true,subtree:true});
