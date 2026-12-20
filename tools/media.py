@@ -52,10 +52,10 @@ tamanho tam un unidade unidades pecas peca""".split())
 # palavra que muda o produto: se a oferta tem e o nosso não, não é o mesmo
 VARIANTE = set("""elixir intense extreme night nuit_out woman women feminino feminina masculino masculina
 infantil kids kid junior juvenil baby bebe light lite mini pro max plus ultra refil refill
-combo body splash desodorante creme locao oleo serum sabonete
+combo kit woman women femme her body splash desodorante creme locao oleo serum sabonete
 capa case pelicula carregador cabo suporte replica similar usado recondicionado vitrine""".split())
 CONCENTRACAO = {"edp", "edt", "parfum", "extrait", "cologne", "colonia"}
-GENERO = {"masculino", "masculina", "feminino", "feminina", "infantil", "kids", "kid", "junior", "juvenil", "baby", "bebe", "woman", "women"}
+GENERO = {"masculino", "masculina", "feminino", "feminina", "infantil", "kids", "kid", "junior", "juvenil", "baby", "bebe"}
 UNID = r"(gb|tb|ml|l|w|kg|g|mm|cm|m|pol|v|mah|hz|btu|lumens)"
 
 
@@ -84,7 +84,7 @@ def obrigatorios(toks):
             or re.fullmatch(r"\d{1,5}", w)}
 
 
-CONTAGEM = r"\b\d+\s*(pecas|peca|pcs|pc|unidades|folhas|paginas)\b"
+CONTAGEM = r"\b\d+\s*(pecas|peca|pcs)\b"
 
 
 def parecido(nosso, outro, marca=""):
@@ -183,8 +183,8 @@ def media_de(prod, hits):
         p = num(h.get("price"))
         n = h.get("name") or ""
         lj = loja(h)
-        if not p or any(x in norm(lj) for x in LOJAS_IGNORADAS):
-            continue
+        if not p or h.get("marketplace") or any(x in norm(lj) for x in LOJAS_IGNORADAS):
+            continue   # vendedor de marketplace (preço de terceiro, costuma inflar) não conta
         if preco and not (preco * 0.35 <= p <= preco * 3):
             continue
         s = parecido(nome, n, marca)
@@ -195,11 +195,15 @@ def media_de(prod, hits):
         usadas = [u for u in usadas if med * 0.55 <= u[0] <= med * 1.8]
     if len(usadas) < MIN_OFERTAS:
         return None, usadas
+    if len({norm(u[1]) for u in usadas}) < 2:   # uma loja só (ou importado da Amazon) não é média de mercado
+        return None, usadas
     vals = sorted(u[0] for u in usadas)
     if vals[-1] > vals[0] * 2.5:    # preços espalhados demais: provavelmente produtos diferentes
         return None, usadas
-    v = statistics.median(vals)
-    return {"v": br(v), "f": f"auto: {len(vals)} ofertas iguais entre R$ {br(vals[0])} e R$ {br(vals[-1])}"}, usadas
+    # referência conservadora: 30% das ofertas iguais custam isso ou menos (evita média puxada por loja cara)
+    k = (len(vals) - 1) * 0.3
+    v = vals[int(k)] + (vals[min(int(k) + 1, len(vals) - 1)] - vals[int(k)]) * (k - int(k))
+    return {"v": br(round(v, 2)), "f": f"auto: {len(vals)} ofertas iguais entre R$ {br(vals[0])} e R$ {br(vals[-1])}"}, usadas
 
 
 # --------------------------------------------------------------- dados
@@ -232,7 +236,9 @@ def ignorados():
 
 def elegiveis(P):
     ign = ignorados()
+    # sem marca (genérico) não dá pra garantir o mesmo produto; mercado é comparado com os mercados da região, não com loja online
     return [p for p in P if p.get("store") != "Shein" and not p.get("raul") and not p.get("imp")
+            and (p.get("brand") or "").strip() and p.get("area") != "mercado"
             and str(p["id"]) not in ign and num(p.get("price"))]
 
 
@@ -262,6 +268,9 @@ def queda(p, m):
 # --------------------------------------------------------------- rodada
 def escolher(P, medias, modo, n_teste, hoje, agora):
     el = elegiveis(P)
+    if modo == "teste" and "--ids" in sys.argv:
+        ids = sys.argv[sys.argv.index("--ids") + 1].split(",")
+        return [p for p in P if str(p["id"]) in ids]
     if modo == "teste":
         random.seed(hoje.isoformat())
         com_vmed = [p for p in el if p.get("vmed")][:n_teste // 3]
@@ -318,6 +327,8 @@ def main():
     hoje = agora.date()
     P = ler_produtos()
     medias = ler_json(MEDIAS, {})
+    ok_ids = {str(p["id"]) for p in elegiveis(P)}
+    medias = {k: v for k, v in medias.items() if k in ok_ids}   # produto que saiu ou deixou de entrar perde a média automática
     hist = ler_json(HIST, {})
     alvo = escolher(P, medias, modo, n_teste, hoje, agora)
     resumo(f"Modo {modo}: {len(alvo)} produtos")
@@ -346,7 +357,7 @@ def main():
         if modo == "teste":
             resumo(f"\n[{pid}] {p['name'][:80]} | site R$ {p['price']} | manual {(p.get('vmed') or {}).get('v', '-')} | busca '{q}' ({fonte}, {len(hits)} resultados)")
             resumo(f"  média automática: {vmed['v'] + ' (' + vmed['f'] + ')' if vmed else 'sem par igual'}")
-            for u in usadas[:8]:
+            for u in usadas[:6]:
                 resumo(f"    R$ {br(u[0])} | {u[1]} | {u[2][:70]} | {u[3]}")
         time.sleep(random.uniform(*PAUSA))
     corte = (hoje - dt.timedelta(days=60)).isoformat()
