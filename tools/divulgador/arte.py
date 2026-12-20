@@ -337,7 +337,7 @@ def prova_social(img, xy, nota, aval, anchor='m', tam=34):
     """Pílula: estrelas + nota + nº de avaliações do anúncio."""
     d = ImageDraw.Draw(img, 'RGBA')
     f1 = SANS(tam, 800); f2 = SANS(tam, 500)
-    t1 = nota; t2 = f'  ·  {aval} avaliações'
+    t1 = nota; t2 = f'  ·  {aval} avaliações' if aval else '  no Mercado Livre'
     r = tam * .42; gap = r * 2.3
     w = 5 * gap + 16 + d.textlength(t1, font=f1) + d.textlength(t2, font=f2) + 56
     h = tam * 1.9
@@ -619,7 +619,7 @@ def texto_zap(it):
     """3 linhas pro status/grupos: o quê e quanto, a prova, o link."""
     p, m, eco, pc = conta(it)
     l1 = f"🔥 {it['nome']}: R$ {brl(p)} (nas outras lojas a média é R$ {brl(m)})"
-    l2 = (f"⭐ {it['nota']} com {it['avaliacoes']} avaliações · " if it.get('nota') else '') + f"preço visto {it['data']} {it.get('hora', '')}" + (f", relâmpago até {it['rel'].split()[1]} de {it['rel'].split()[0]}" if it.get('rel') else ', pode mudar a qualquer hora')
+    l2 = ((f"⭐ {it['nota']} com {it['avaliacoes']} avaliações · " if it.get('avaliacoes') else f"⭐ {it['nota']} no Mercado Livre · ") if it.get('nota') else '') + f"preço visto {it['data']} {it.get('hora', '')}" + (f", relâmpago até {it['rel'].split()[1]} de {it['rel'].split()[0]}" if it.get('rel') else ', pode mudar a qualquer hora')
     l3 = f"👉 {it.get('link', '[link de afiliado]')}"
     return '\n'.join([l1, l2, l3])
 
