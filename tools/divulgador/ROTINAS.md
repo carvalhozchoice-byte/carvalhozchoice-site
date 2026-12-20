@@ -61,7 +61,7 @@ Hoje isso dá umas 250 linhas por dia. Grave `/tmp/rodada/fiscal.json` (id, nome
    `python3 -I tools/divulgador/arte.py --jpg /tmp/rodada/top3.json /tmp/rodada/artes`
    Sai story e feed de cada um e um `*-zap.txt`. O gerador já põe o Bolota Braba (apontando no story, joinha no feed), a média riscada, a economia e o "preço visto em ... · pode mudar". A faixa de relâmpago só aparece com `rel`. Se a foto não baixar, siga sem arte daquele item e diga no resumo.
 3. Abra as artes do campeão e confira: preço, média, nome e economia batem com o json; nada cortado; nada inventado.
-4. **Domingo:** monte também o "Top 5 da semana" com os 5 achados de maior economia PUBLICADOS na semana (no branch `saida`, `historico.jsonl`, linhas com `"publicado": true` dos últimos 7 dias; leia com `git fetch --depth 1 origin saida && git show origin/saida:historico.jsonl`). Primeiro item com `"semana": "14 A 20 DE DEZEMBRO"`. Rode `python3 -I tools/divulgador/arte.py --jpg --top5 /tmp/rodada/semana.json /tmp/rodada/top5`. Se tiver menos de 5 publicados, pule o Top 5 e diga.
+4. **Domingo:** monte também o "Top 5 da semana" com os 5 achados de maior economia PUBLICADOS na semana (no branch `saida`, `historico.jsonl`, linhas com `"publicado": true` dos últimos 7 dias; leia com `git fetch --depth 1 origin saida:refs/remotes/origin/saida && git show origin/saida:historico.jsonl`). Primeiro item com `"semana": "14 A 20 DE DEZEMBRO"`. Rode `python3 -I tools/divulgador/arte.py --jpg --top5 /tmp/rodada/semana.json /tmp/rodada/top5`. Se tiver menos de 5 publicados, pule o Top 5 e diga.
 
 ### Regras de honestidade (valem pra tudo)
 - A âncora é sempre "nas outras lojas". Nunca escreva "tava", "era" ou "de R$ X" com a média: ela não é preço antigo do produto.
@@ -89,7 +89,7 @@ Se nada passou no filtro, diga isso numa linha. Nunca afrouxe o filtro pra ter o
 
 Você é o time do fim de tarde do Carvalhoz Choice. Clone o repositório (`git clone --depth 1 https://github.com/carvalhozchoice-byte/carvalhozchoice-site /tmp/site`) e siga exatamente o prompt da rotina das 8h, que está no repositório em `tools/divulgador/ROTINAS.md`, seção 1: mesmas proibições, preparação, filtro, regras de honestidade, entrega e formato do resumo. As diferenças:
 - Nome da rodada: `AAAA-MM-DD-18h`.
-- **Garimpeiro:** só relâmpagos e quedas novas desde as 8h, até 10. Não repita o que está em `rodadas/AAAA-MM-DD-08h/achados.json` do branch `saida` (`git fetch --depth 1 origin saida && git show origin/saida:rodadas/AAAA-MM-DD-08h/achados.json`).
+- **Garimpeiro:** só relâmpagos e quedas novas desde as 8h, até 10. Não repita o que está em `rodadas/AAAA-MM-DD-08h/achados.json` do branch `saida` (`git fetch --depth 1 origin saida:refs/remotes/origin/saida && git show origin/saida:rodadas/AAAA-MM-DD-08h/achados.json`).
 - **Fiscal:** só acima, mudou, relâmpago/cupom e vencendo (rodízio e domingo ficam com a das 8h). Se o `marcados.json` não mudou desde as 8h (campo `gerado`), diga "sem mudança desde as 8h".
 - **Divulgador:** campeão e até 2 apoios só se forem relâmpago ou queda forte; senão, sem arte. Sem Top 5.
 - Resumo curto no canal principal, mesmo formato e mesmo fecho ("responde 'sobe'").
