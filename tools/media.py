@@ -457,6 +457,8 @@ def main():
             dia["v"] = num(vmed["v"])
         else:
             sem_par += 1
+            for c in ("v", "d", "f"):   # não achou mais o mesmo produto: a média automática antiga sai
+                e.pop(c, None)
         ml = preco_ml(p, hits)
         if ml:
             site = num(p.get("price"))
