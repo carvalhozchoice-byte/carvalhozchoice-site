@@ -1,19 +1,20 @@
-# Média de outras lojas, 20/12 02:49
+# Média de outras lojas, 20/12 03:06
 
-Nesta rodada: 338 buscados, 264 sem par igual (ficam sem média automática).
+Nesta rodada: 170 buscados, 128 sem par igual (ficam sem média automática).
 
 Média = a mais nova entre a do site (conferida à mão) e a automática. Só conta média de até 7 dias.
 
-## Acima da média, pra sair (5)
+## Acima da média, pra sair (6)
 Ração e areia: só acima de 15%. Ninguém tira sozinho: confere e decide.
 
 - [676] Sachê Gran Plus Gatos Castrados Salmão e Frango 18 Unidades: site R$ 49,75, média R$ 41,20 (Buscapé, auto: 5 ofertas iguais entre R$ 28,41 e R$ 64,52, 20/12), 21% acima
 - [855] Kit Wella Invigo Nutri-Enrich Shampoo 1L + Máscara 500ml: site R$ 329,90, média R$ 312,71 (Buscapé, auto: 5 ofertas iguais entre R$ 289,00 e R$ 566,95, 20/12), 5% acima
 - [700] Tinta Spray Tekbond Preto 350ml: site R$ 20,90, média R$ 20,19 (Buscapé, auto: 10 ofertas iguais entre R$ 18,54 e R$ 38,88, 20/12), 4% acima
+- [69] Colônia Natura Homem Absoluto 100ml: site R$ 150,33, média R$ 145,33 (Buscapé, auto: 12 ofertas iguais entre R$ 128,80 e R$ 224,91, 20/12), 3% acima
 - [62] Essencial Sentir Intenso Masculino Natura Deo Parfum 100ml: site R$ 189,90, média R$ 183,75 (Buscapé, auto: 17 ofertas iguais entre R$ 136,15 e R$ 284,90, 20/12), 3% acima
 - [845] Perfume Armani Code Eau de Toilette Masculino 200ml: site R$ 838,66, média R$ 812,35 (Buscapé, auto: 8 ofertas iguais entre R$ 629,00 e R$ 890,00, 20/12), 3% acima
 
-## Bem abaixo da média, candidatos à vitrine (54)
+## Bem abaixo da média, candidatos à vitrine (53)
 25% a 60% abaixo e pelo menos R$ 20.
 
 - [21] Tênis Nike Full Force Low masculino: site R$ 484,20, média R$ 1.069,05 (20/12), 55% abaixo
@@ -66,7 +67,6 @@ Ração e areia: só acima de 15%. Ninguém tira sozinho: confere e decide.
 - [1273] Body Splash Victoria's Secret Midnight Bloom 250ml: site R$ 119, média R$ 165,23 (20/12), 28% abaixo
 - [1114] Proteína Max Titanium Whey Pro Concentrado Cookies 1kg: site R$ 96,90, média R$ 133,29 (20/12), 27% abaixo
 - [702] Tinta Peg&Pinte Antimofo Sem Cheiro Branco 18L: site R$ 176,00, média R$ 240,73 (20/12), 27% abaixo
-- [76] Deo Parfum Natura Homem Nós 100 ml: site R$ 131,90, média R$ 180,19 (20/12), 27% abaixo
 - [870] Perfume Rayhaan Corium for Him EDP 100ml Amadeirado: site R$ 181,39, média R$ 246,02 (20/12), 26% abaixo
 - [647] Relógio Technos Feminino Mini Bicolor GL32BC/1K: site R$ 377,00, média R$ 510,20 (20/12), 26% abaixo
 - [1019] Body Splash Victoria's Secret Aqua Kiss 250ml: site R$ 119,90, média R$ 159,90 (20/12), 25% abaixo
