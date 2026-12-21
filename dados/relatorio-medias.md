@@ -1,6 +1,6 @@
-# Média de outras lojas, 21/12 06:44
+# Média de outras lojas, 21/12 17:27
 
-Nesta rodada: 151 buscados, 110 sem par igual (ficam sem média automática).
+Nesta rodada: 150 buscados, 110 sem par igual (ficam sem média automática).
 
 Média = a mais nova entre a do site (conferida à mão) e a automática. Só conta média de até 7 dias.
 
@@ -35,15 +35,16 @@ Ração e areia: só acima de 15%. Ninguém tira sozinho: confere e decide.
 - [1298] Jogo Marvel's Wolverine para PlayStation 5 (mídia física): site R$ 196,23, média R$ 308,00 (20/12), 36% abaixo
 - [55] Perfume Hugo Boss Bottled Night EDT 100ml: site R$ 323,91, média R$ 508,38 (21/12), 36% abaixo
 - [150] Perfume Club De Nuit Iconic Armaf EDP 105ml: site R$ 204,00, média R$ 318,75 (21/12), 36% abaixo
-- [798] Perfume Boss Bottled Beyond Eau de Parfum Masculino 50ml: site R$ 378,00, média R$ 578,63 (21/12), 35% abaixo
+- [798] Perfume Boss Bottled Beyond Eau de Parfum Masculino 50ml: site R$ 378,00, média R$ 582,19 (21/12), 35% abaixo
 - [1302] Relógio Masculino Technos Prata 2115UCJ/1B Aço Inoxidável: site R$ 255,01, média R$ 390,00 (20/12), 35% abaixo
-- [610] Base BT Skin Bruna Tavares: site R$ 78,90, média R$ 118,26 (21/12), 33% abaixo
 - [1300] Air Fryer Oven Philco PAF15B 15L Dupla Resistência 1800W: site R$ 419,00, média R$ 619,00 (20/12), 32% abaixo
 - [1281] Tênis Sandrini Axys Onyx Masculino Street: site R$ 129,99, média R$ 189,99 (20/12), 32% abaixo
+- [52] Perfume Rabanne Invictus Victory Absolu Parfum Intense 100 ml: site R$ 588,28, média R$ 854,97 (21/12), 31% abaixo
 - [1260] Liz D'essence Desodorante Colônia 100ml, O Boticário: site R$ 116,98, média R$ 169,90 (21/12), 31% abaixo
 - [1299] Air Fryer Britânia 5,5L 1500W Antiaderente Redstone BFR50 220V: site R$ 239,00, média R$ 346,00 (20/12), 31% abaixo
 - [1301] Lavadora de Alta Pressão WAP Líder 2200 1750W 1800 PSI 220V: site R$ 488,99, média R$ 700,00 (20/12), 30% abaixo
 - [835] Kit Fran Love Gloss Labial e Lápis Labial By Franciny Ehlke: site R$ 59,99, média R$ 84,96 (21/12), 29% abaixo
+- [647] Relógio Technos Feminino Mini Bicolor GL32BC/1K: site R$ 377,00, média R$ 532,55 (21/12), 29% abaixo
 - [1020] Body Mist Victoria's Secret Bare Vanilla 250ml: site R$ 128,99, média R$ 180,00 (20/12), 28% abaixo
 - [1273] Body Splash Victoria's Secret Midnight Bloom 250ml: site R$ 119, média R$ 165,23 (21/12), 28% abaixo
 - [58] Perfume Árabe 9pm Afnan 100ml: site R$ 213,00, média R$ 295,20 (21/12), 28% abaixo
@@ -51,5 +52,4 @@ Ração e areia: só acima de 15%. Ninguém tira sozinho: confere e decide.
 - [1096] Smartwatch Samsung Galaxy Watch8 40mm Bluetooth Galaxy AI Grafite: site R$ 910,80, média R$ 1.249,00 (21/12), 27% abaixo
 - [702] Tinta Peg&Pinte Antimofo Sem Cheiro Branco 18L: site R$ 176,00, média R$ 240,73 (20/12), 27% abaixo
 - [1022] Body Splash Victoria's Secret Pure Seduction 250ml: site R$ 125,00, média R$ 169,90 (21/12), 26% abaixo
-- [647] Relógio Technos Feminino Mini Bicolor GL32BC/1K: site R$ 377,00, média R$ 510,20 (21/12), 26% abaixo
 - [1019] Body Splash Victoria's Secret Aqua Kiss 250ml: site R$ 119,90, média R$ 159,90 (21/12), 25% abaixo
