@@ -9,17 +9,11 @@ def get(u,acc="text/html"):
             elif e=="deflate":d=zlib.decompress(d)
             return x.status,d.decode("utf-8","replace")
     except Exception as ex: return getattr(ex,'code',0),str(ex)[:200]
-u="https://www.buscape.com.br/fritadeira/fritadeira-eletrica-sem-oleo-air-fryer-britania-redstone-bfr50-capacidade-do-cesto-5-5l"
-st,pg=get(u)
-for m in list(re.finditer('historico-de-precos',pg))[:4]: print("CTX",repr(pg[m.start()-300:m.start()+200]))
-js=sorted(set(re.findall(r'src="(/_next/static/[^"]+\.js)"',pg)))
-print("JS",len(js))
-seen=0
-for j in js:
-    s2,c=get("https://www.buscape.com.br"+j,"*/*")
-    for m in re.finditer(r'.{0,160}(price-?history|priceHistory|historicalPrice|HistoryTimeRange).{0,220}',c,re.I):
-        t=m.group(0)
-        if re.search(r'https?:|/api|fetch|get\(|days|period|range',t,re.I):
-            print("JSREF",j[-40:],repr(t)[:420]); seen+=1
-            if seen>25: break
-    if seen>25: break
+for u in ["https://www.pelando.com.br/mais-quentes","https://www.pelando.com.br/"]:
+    st,pg=get(u); print("URL",u,st,len(pg))
+    m=re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>',pg,re.S)
+    print(" next",bool(m))
+    for k in ["apolloState","__APOLLO_STATE__","dehydratedState","\"offers\"","\"deals\""]:
+        print(" has",k,pg.count(k))
+    titles=re.findall(r'"title":"([^"]{10,120})"',pg)[:15]; print(" titles",titles)
+    for m2 in list(re.finditer(r'"(?:temperature|price|storeName|store)"',pg))[:6]: print("  ctx",repr(pg[m2.start()-200:m2.start()+200]))
