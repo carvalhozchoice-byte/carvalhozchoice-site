@@ -1,7 +1,8 @@
 name: Média de outras lojas
 # 4 rodadas por dia no horário de São Paulo: 6h, 11h, 17h e 22h (o cron do GitHub é em UTC e pode atrasar alguns minutos).
 # Cada rodada busca um quarto do catálogo no Buscapé (cada produto 1 vez por dia) + os candidatos da vitrine (toda rodada).
-# Grava dados/medias.json, dados/medias-historico.json e dados/relatorio-medias.md. Não mexe no index.html.
+# Grava dados/medias.json (com h90 = menor preço em 90 dias), dados/medias-historico.json, dados/precos-historico.json
+# (preço que a conferência leu, por dia) e dados/relatorio-medias.md. Não mexe no index.html.
 on:
   schedule:
     - cron: '0 9 * * *'    # 6h
@@ -11,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: 'rodada, todos ou teste'
+        description: 'rodada, todos, teste ou h90'
         default: 'rodada'
   push:
     branches: [media-lojas]
@@ -25,9 +26,13 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # o histórico próprio de preço lê os commits do index.html
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Histórico próprio de preço (tools/historico.py)
+        run: python tools/historico.py
       - name: Buscar médias
         env:
           MODO: ${{ github.event_name == 'push' && 'teste' || inputs.modo || 'rodada' }}

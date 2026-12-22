@@ -11,6 +11,9 @@ Também imprime o resumo no terminal.
 
 Filtro do achado (post): preço do ML confirmado há até 36h, média de OUTRAS lojas de até 7 dias
 (a menor entre a do site e a automática), queda >= 30% e >= R$ 30, área de uso amplo, até R$ 800.
+Desde 22/12 também (promoção de verdade): marca no produto, nota 4,5 ou mais no anúncio, e preço no
+MENOR valor dos últimos 90 dias (campo h90 do dados/medias.json, gravado pelo robô com o gráfico do
+Buscapé + nosso histórico; até 3 dias de idade). Sem h90 = sem histórico confiável = não é achado.
 """
 import datetime as dt, json, os, re, sys
 
@@ -123,6 +126,7 @@ def main():
 
     # ---------------- Achados do catálogo (dados já confirmados)
     achados = []
+    barrados = {'sem marca': 0, 'sem nota 4,5+': 0, 'sem histórico confiável': 0, 'acima do menor de 90 dias': 0}
     for p in P:
         if p.get('store') != 'Mercado Livre' or p.get('area') not in AREAS_POST or p.get('raul') or p.get('imp'): continue
         if p.get('trava'): continue
@@ -136,18 +140,30 @@ def main():
         eco = mv - pr; pc = eco / mv
         if eco < 30 or pc < .30: continue
         nota, aval = nota_de(p.get('desc'))
-        if nota and num(nota) < 4.5: continue
+        if not (p.get('brand') or '').strip():
+            barrados['sem marca'] += 1; continue
+        if not nota or num(nota) < 4.5:
+            barrados['sem nota 4,5+'] += 1; continue
+        h90 = (medias.get(p['id']) or {}).get('h90') or {}
+        ref90 = num(h90.get('r'))
+        if not ref90 or dias(h90.get('d'), agora) is None or dias(h90.get('d'), agora) > 3:
+            barrados['sem histórico confiável'] += 1; continue
+        if pr > ref90 * 1.01:
+            barrados['acima do menor de 90 dias'] += 1; continue
         achados.append({'id': p['id'], 'nome': p.get('name'), 'preco': p.get('price'), 'media': br(mv),
                         'media_fonte': fonte_de(mref),
                         'nota': nota, 'avaliacoes': aval, 'foto': foto_de(p), 'fala': p.get('pitch'),
                         'data': t.strftime('%d/%m'), 'hora': t.strftime('%Hh%M'),
                         'rel': p.get('rel'), 'link': p.get('url'), 'area': p.get('area'),
-                        'economia': round(eco, 2), 'queda': round(pc * 100), 'ampla': p.get('area') in AREAS_AMPLAS})
+                        'economia': round(eco, 2), 'queda': round(pc * 100), 'ampla': p.get('area') in AREAS_AMPLAS,
+                        'menor90': br(ref90), 'menor90_fonte': h90.get('f')})
     achados.sort(key=lambda x: (not x['ampla'], -x['economia']))
     json.dump(achados, open(os.path.join(saida, 'catalogo.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
     txt = [f"Fiscal: {len(lista)} itens (" + ', '.join(f'{nomes[g].split(" (")[0].lower()} {n}' for g, n in grupos.items()) + ')',
-           f"Achados do catálogo que passam no filtro: {len(achados)}"]
+           f"Achados do catálogo que passam no filtro: {len(achados)}",
+           "Barrados pelo filtro de promoção de verdade (já 30% e R$ 30 abaixo da média): "
+           + (', '.join(f'{k} {v}' for k, v in barrados.items() if v) or 'nenhum')]
     for x in achados[:8]:
         txt.append(f"- [{x['id']}] {x['nome']}: R$ {x['preco']} (outras lojas R$ {x['media']}, -R$ {int(x['economia'])}, {x['queda']}%)")
     open(os.path.join(saida, 'resumo.txt'), 'w', encoding='utf-8').write('\n'.join(txt) + '\n')
