@@ -14,7 +14,7 @@ Régua (a mesma dos achados do site):
   1. marca e nota 4,5 ou mais;
   2. média de outras lojas no Buscapé/Zoom (mesmo produto, 3 ofertas de 2 lojas, sem ML/Shopee/marketplace;
      conservadora: a menor entre a média e o menor preço igual de hoje, e é ela que vai no vmed do site)
-     com o preço pelo menos 30% e R$ 30 abaixo;
+     com o preço pelo menos 25% (régua do Ryan 22/12, sempre tentando 30%) e R$ 30 abaixo;
   3. preço no menor valor do gráfico do Buscapé (menor preço de cada dia, ~40 dias; +1% de folga).
      Sem gráfico do mesmo produto = sem histórico confiável = não passa.
 Uso: python tools/garimpo.py
@@ -23,6 +23,7 @@ import datetime as dt
 import json
 import os
 import random
+import re
 import sys
 import time
 
@@ -30,6 +31,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import media as M  # noqa: E402
 
 PASTA = os.path.join(M.DADOS, "garimpo")
+# cor não muda o produto (o mesmo celular em outra cor conta como a mesma oferta na média)
+CORES = re.compile(r"\b(preto|preta|branco|branca|azul|azul-claro|verde|cinza|grafite|prata|prateado|dourado|rosa|rosé|lilás|lilas|violeta|vermelho|vermelha|bege|amarelo|marrom|nude|claro|escuro)\b", re.I)
 
 
 def main():
@@ -45,7 +48,7 @@ def main():
         nome, marca = (c.get("nome") or "").strip(), (c.get("marca") or "").strip()
         preco, nota = M.num(c.get("preco")), M.num(c.get("nota"))
         r = {**c, "passa": False}
-        prod = {"id": "garimpo", "name": nome, "brand": marca, "price": c.get("preco")}
+        prod = {"id": "garimpo", "name": re.sub(r"\s+", " ", CORES.sub(" ", nome)).strip(), "brand": marca, "price": c.get("preco")}
         if not nome or not preco:
             r["motivo"] = "sem nome ou preço"
         elif not marca:
@@ -74,7 +77,7 @@ def main():
                     r["dias_grafico"] = bn
                 if not mv:
                     r["motivo"] = "sem média de outras lojas (precisa 3 ofertas iguais de 2 lojas)"
-                elif mv - preco < 30 or (mv - preco) / mv < 0.30:
+                elif mv - preco < 30 or (mv - preco) / mv < 0.25:
                     r["motivo"] = f"só {round((mv - preco) / mv * 100)}% (R$ {M.br(mv - preco)}) abaixo da média R$ {r['media']}"
                 elif not r.get("menor40"):
                     r["motivo"] = "sem gráfico de preço do mesmo produto no Buscapé (sem histórico confiável)"

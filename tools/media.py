@@ -16,7 +16,7 @@ Uso: python tools/media.py --teste 15 | --rodada | --todos | --h90
   --rodada: um quarto do catálogo (vai girando: 6h, 11h, 17h, 22h) + candidatos da vitrine
   --h90: só o passo do menor preço em 90 dias (sem refazer as médias)
 
-Menor preço em 90 dias (22/12): pra cada candidato a achado (preço do site 30% e R$ 30 abaixo da
+Menor preço em 90 dias (22/12): pra cada candidato a achado (preço do site 25% e R$ 30 abaixo da
 média de fora), o robô abre a página do produto no Buscapé e lê o histórico de preço (o menor preço
 de cada dia, ~40 dias), soma com o nosso histórico (dados/precos-historico.json, tools/historico.py)
 e grava em dados/medias.json o campo h90 = {r: menor preço de referência, f: de onde veio, d: dia}.
@@ -430,12 +430,12 @@ def nota(p):
 
 
 def candidato(p, medias, hoje):
-    """Passa na régua de preço (30% e R$ 30 abaixo da média de fora de até 7 dias)?"""
+    """Passa na régua de preço (25% e R$ 30 abaixo da média de fora de até 7 dias; régua do Ryan 22/12, sempre tentando 30%)?"""
     m = media_valendo(p, medias, hoje)
     if not m or idade(m.get("d", ""), hoje) > 7:
         return False
     v, mv = num(p.get("price")), num(m["v"])
-    return bool(v and mv and mv - v >= 30 and (mv - v) / mv >= 0.30)
+    return bool(v and mv and mv - v >= 30 and (mv - v) / mv >= 0.25)
 
 
 def historico_buscape(fonte, url, hoje):
@@ -636,7 +636,7 @@ def main():
         time.sleep(random.uniform(*PAUSA))
     if not bloqueado:
         h = passo_h90(P, medias, hoje, agora, cache_hits, modo == "teste")
-        resumo(f"Menor preço em 90 dias: {h['cand']} candidatos (30% e R$ 30 abaixo da média de fora), "
+        resumo(f"Menor preço em 90 dias: {h['cand']} candidatos (25% e R$ 30 abaixo da média de fora), "
                f"{h['buscape']} com gráfico do Buscapé, {h['ok']} com histórico confiável, {h['passa']} no menor preço (passam).")
     corte = (hoje - dt.timedelta(days=60)).isoformat()
     hist = {k: {d: v for d, v in h.items() if d >= corte and v} for k, h in hist.items()}

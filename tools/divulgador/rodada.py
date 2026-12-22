@@ -10,7 +10,7 @@ Lê index.html (const P), dados/medias.json e dados/marcados.json e escreve na p
 Também imprime o resumo no terminal.
 
 Filtro do achado (post): preço do ML confirmado há até 36h, média de OUTRAS lojas de até 7 dias
-(a menor entre a do site e a automática), queda >= 30% e >= R$ 30, área de uso amplo, até R$ 800.
+(a menor entre a do site e a automática), queda >= 25% (desde 22/12; os de 30%+ vêm primeiro) e >= R$ 30, área de uso amplo, até R$ 800.
 Desde 22/12 também (promoção de verdade): marca no produto, nota 4,5 ou mais no anúncio, e preço no
 MENOR valor dos últimos 90 dias (campo h90 do dados/medias.json, gravado pelo robô com o gráfico do
 Buscapé + nosso histórico; até 3 dias de idade). Sem h90 = sem histórico confiável = não é achado.
@@ -138,7 +138,7 @@ def main():
         pr = num(p.get('price')); mv, mref = media_valendo(p, medias.get(p['id']), agora)
         if not pr or not mv or pr > 800: continue
         eco = mv - pr; pc = eco / mv
-        if eco < 30 or pc < .30: continue
+        if eco < 30 or pc < .25: continue
         nota, aval = nota_de(p.get('desc'))
         if not (p.get('brand') or '').strip():
             barrados['sem marca'] += 1; continue
@@ -157,12 +157,12 @@ def main():
                         'rel': p.get('rel'), 'link': p.get('url'), 'area': p.get('area'),
                         'economia': round(eco, 2), 'queda': round(pc * 100), 'ampla': p.get('area') in AREAS_AMPLAS,
                         'menor90': br(ref90), 'menor90_fonte': h90.get('f')})
-    achados.sort(key=lambda x: (not x['ampla'], -x['economia']))
+    achados.sort(key=lambda x: (x['queda'] < 30, not x['ampla'], -x['economia']))   # 30%+ sempre primeiro
     json.dump(achados, open(os.path.join(saida, 'catalogo.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
     txt = [f"Fiscal: {len(lista)} itens (" + ', '.join(f'{nomes[g].split(" (")[0].lower()} {n}' for g, n in grupos.items()) + ')',
            f"Achados do catálogo que passam no filtro: {len(achados)}",
-           "Barrados pelo filtro de promoção de verdade (já 30% e R$ 30 abaixo da média): "
+           "Barrados pelo filtro de promoção de verdade (já 25% e R$ 30 abaixo da média): "
            + (', '.join(f'{k} {v}' for k, v in barrados.items() if v) or 'nenhum')]
     for x in achados[:8]:
         txt.append(f"- [{x['id']}] {x['nome']}: R$ {x['preco']} (outras lojas R$ {x['media']}, -R$ {int(x['economia'])}, {x['queda']}%)")

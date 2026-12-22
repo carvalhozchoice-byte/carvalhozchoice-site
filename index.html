@@ -878,11 +878,11 @@ const vtName=p=>{const t=String(p.name||'').split(/[,|]/)[0].trim();return t.len
 const vtAge=d=>{const[a,b]=String(d||'').split('/').map(Number);if(!a||!b)return 99;const n=new Date();let t=new Date(n.getFullYear(),b-1,a);if(t-n>864e5*30)t.setFullYear(t.getFullYear()-1);return(n-t)/864e5};
 const vtRef=p=>{if(p.vmed&&p.vmed.v&&vtAge(p.vmed.d)<=7){const m=num({price:p.vmed.v});if(m)return{m,t:'média em outras lojas'}}return null};
 const vtMk=p=>(vtRef(p)||{}).m||0;
-/* 22/12: promoção de verdade = menor preço em 90 dias (h90 do robô: gráfico do Buscapé + nosso histórico, até 3 dias), marca, nota 4,5+, 30% e R$ 30 abaixo da média de fora */ const vt90=p=>{const h=p.h90;if(!h||!h.r||vtAge(h.d)>3||!String(p.brand||'').trim())return false;const n=/nota (\d),(\d)/.exec(p.desc||'');return !!n&&+(n[1]+'.'+n[2])>=4.5&&num(p)<=num({price:h.r})*1.01}; const vtDrop=p=>{const r=vtRef(p),v=num(p);if(!r||!v||!vt90(p))return 0;const d=(r.m-v)/r.m*100,pv=p.prev?num({price:p.prev}):0;if(d<30||d>60||r.m-v<30||(pv&&v>pv*1.02))return 0;return Math.round(d)};
+/* 22/12: promoção de verdade = menor preço em 90 dias (h90 do robô: gráfico do Buscapé + nosso histórico, até 3 dias), marca, nota 4,5+, 25% (30%+ primeiro) e R$ 30 abaixo da média de fora */ const vt90=p=>{const h=p.h90;if(!h||!h.r||vtAge(h.d)>3||!String(p.brand||'').trim())return false;const n=/nota (\d),(\d)/.exec(p.desc||'');return !!n&&+(n[1]+'.'+n[2])>=4.5&&num(p)<=num({price:h.r})*1.01}; const vtDrop=p=>{const r=vtRef(p),v=num(p);if(!r||!v||!vt90(p))return 0;const d=(r.m-v)/r.m*100,pv=p.prev?num({price:p.prev}):0;if(d<25||d>60||r.m-v<30||(pv&&v>pv*1.02))return 0;return Math.round(d)};
 let VTL=null;
 const vtPick=()=>{const n=Date.now();let seen=[];try{seen=JSON.parse(localStorage.getItem('cc_vt')||'[]')}catch(_){}
- const pool=P.filter(p=>vtDrop(p)&&(!p.rel||relT(p)>n)).sort((a,b)=>vtDrop(b)-vtDrop(a)).slice(0,60);
- const L=[],ar={};pool.map(p=>[vtDrop(p)*(0.5+Math.random())*(seen.includes(p.id)?0.3:1)+(relT(p)>n?12:0),p]).sort((a,b)=>b[0]-a[0]).forEach(([,p])=>{const k=p.area||p.cat||'';if(L.length<8&&!ar[k]){ar[k]=1;L.push(p.id)}});
+ const pool=P.filter(p=>vtDrop(p)&&(!p.rel||relT(p)>n)).sort((a,b)=>(vtDrop(b)>=30)-(vtDrop(a)>=30)||vtDrop(b)-vtDrop(a)).slice(0,60);
+ const L=[],ar={};pool.map(p=>[vtDrop(p)*(0.5+Math.random())*(seen.includes(p.id)?0.3:1)+(relT(p)>n?12:0)+(vtDrop(p)>=30?100:0),p]).sort((a,b)=>b[0]-a[0]).forEach(([,p])=>{const k=p.area||p.cat||'';if(L.length<8&&!ar[k]){ar[k]=1;L.push(p.id)}});
  try{localStorage.setItem('cc_vt',JSON.stringify(L))}catch(_){}return L};
 function VT(){
  const n=Date.now();if(!VTL)VTL=vtPick();const L=VTL.map(byId).filter(p=>p&&vtDrop(p)&&(!p.rel||relT(p)>n));
