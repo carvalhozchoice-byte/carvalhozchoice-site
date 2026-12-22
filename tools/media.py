@@ -524,7 +524,7 @@ def passo_h90(P, medias, hoje, agora, cache_hits, teste=False):
         cont["cand"] += 1
         e = medias.setdefault(pid, {})
         h = e.get("h90") or {}
-        b, bn = (num(h.get("b")), h.get("bn", 0)) if h.get("bd") == f"{hoje:%d/%m}" else (None, -1)
+        b, bn = (num(h.get("b")), h.get("bn", 0)) if h.get("bd") == f"{hoje:%d/%m}" and h.get("b") else (None, -1)
         if bn == -1:   # ainda não leu o gráfico hoje
             b, bn = None, 0
             fonte, hits = cache_hits.get(pid) or buscar(consulta(p["name"]))
