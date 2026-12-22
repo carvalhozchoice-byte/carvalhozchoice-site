@@ -41,7 +41,7 @@ def main():
         print(f"sem entrada: {e}")
         return
     saida, md = [], [f"# Garimpo {agora:%d/%m %H:%M}: filtro de promoção de verdade", ""]
-    for c in entrada[:80]:
+    for c in entrada[:200]:
         nome, marca = (c.get("nome") or "").strip(), (c.get("marca") or "").strip()
         preco, nota = M.num(c.get("preco")), M.num(c.get("nota"))
         r = {**c, "passa": False}
