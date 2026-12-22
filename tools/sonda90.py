@@ -1,4 +1,4 @@
-import json,re,sys,gzip,zlib,urllib.request,urllib.parse
+import json,re,gzip,zlib,urllib.request,urllib.parse
 UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 def get(u):
     r=urllib.request.Request(u,headers={"User-Agent":UA,"Accept":"text/html","Accept-Language":"pt-BR","Accept-Encoding":"gzip, deflate"})
@@ -11,34 +11,18 @@ def get(u):
     except Exception as ex: return getattr(ex,'code',0),str(ex)
 def nd(pg):
     m=re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>',pg,re.S); return json.loads(m.group(1)) if m else None
-def walk(o,p=""):
-    if isinstance(o,dict):
-        for k,v in o.items():
-            q=p+"/"+k
-            if re.search(r'hist|lowest|menor|chart|graph|period|statistic|insight',k,re.I):
-                print("  KEY",q,json.dumps(v,ensure_ascii=False)[:700])
-            walk(v,q)
-    elif isinstance(o,list):
-        for i,v in enumerate(o[:3]): walk(v,p+f"[{i}]")
-for base in ["https://www.buscape.com.br","https://www.zoom.com.br"]:
-  for q in ["air fryer britania bfr50","perfume sauvage dior 100ml edt"]:
-    st,pg=get(base+"/search?q="+urllib.parse.quote(q)); d=nd(pg) if st==200 else None
-    print("SEARCH",base,q,st,bool(d))
-    if not d: continue
-    h=d["props"]["initialReduxState"]["hits"]["hits"]
-    if not h: continue
-    print(" hit keys",sorted(h[0].keys()))
-    print(" hit0",json.dumps(h[0],ensure_ascii=False)[:1200])
-    u=h[0].get("url") or h[0].get("link") or ""
-    if u and not u.startswith("http"): u=base+u
-    print(" URL",u)
-    st2,pg2=get(u); d2=nd(pg2) if st2==200 else None
-    print(" PRODUCT",st2,len(pg2),bool(d2))
-    for kw in ["Histórico","histórico","menor preço","Menor preço","90 dias","priceHistory"]:
-        i=pg2.find(kw)
-        if i>=0: print("  TXT",kw,repr(re.sub(r'<[^>]+>',' ',pg2[i-200:i+400]))[:600])
-    if d2:
-        walk(d2)
-        print(" pageProps keys", list((d2.get("props",{}).get("pageProps") or {}).keys())[:40])
-        rs=d2.get("props",{}).get("initialReduxState") or {}
-        print(" redux keys", list(rs.keys())[:60])
+for u in ["https://www.buscape.com.br/fritadeira/fritadeira-eletrica-sem-oleo-air-fryer-britania-redstone-bfr50-capacidade-do-cesto-5-5l",
+          "https://www.buscape.com.br/perfume/sauvage-dior-parfum-100ml"]:
+    st,pg=get(u); d=nd(pg)
+    ph=d["props"]["initialReduxState"]["priceHistory"]
+    print("URL",u,"keys",list(ph.keys()))
+    for pid,v in ph["priceHistory"].items():
+        print(" pid",pid,"keys",list(v.keys()))
+        ds=v.get("days") or []
+        print(" days",len(ds),ds[0]["date"] if ds else None,ds[-1]["date"] if ds else None,"min",min((x["price"] for x in ds),default=None))
+        print(" other",{k:(json.dumps(x)[:300]) for k,x in v.items() if k!="days"})
+    for kw in ["90 dias","60 dias","40 dias","30 dias","6 meses","180 dias","1 ano"]:
+        for m in list(re.finditer(kw,pg))[:2]: print("  TXT",kw,repr(re.sub(r'<[^>]+>',' ',pg[m.start()-150:m.start()+100])))
+    for m in set(re.findall(r'["\'](/?[a-zA-Z0-9_./-]*(?:price-?history|pricehistory|historico)[a-zA-Z0-9_./?=&-]*)["\']',pg,re.I)): print("  REF",m[:200])
+    pr=d["props"]["initialReduxState"]["products"]["product"]
+    print(" product keys",list(pr.keys())[:50])
