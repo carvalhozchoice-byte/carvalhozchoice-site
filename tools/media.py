@@ -459,18 +459,50 @@ def historico_buscape(fonte, url, hoje):
     return (min(vals.values()), len(vals)) if vals else (None, 0)
 
 
+UNID_ML = re.compile(r"^\d+(gb|tb|ml|l|kg|g|mm|cm|pol|mah|btu)$")
+
+
+def parecido_card(nosso, outro, marca=""):
+    """Card de produto do Buscapé tem nome curto: voltagem/potência não entram; código de modelo
+    (letra + número, ex.: bfr50, a158wa, 2115ucj) e capacidade (128gb, 100ml) têm que bater."""
+    a, b = tokens(nosso), set(tokens(outro))
+    if not a or not b or (marca and not set(tokens(marca)) <= b):
+        return 0.0
+    sa = set(a)
+    extra = ((b - sa) & VARIANTE) - GENERO
+    if "sem" in b:
+        extra.discard("oleo")                           # "sem óleo" da air fryer não é variante
+    if extra:
+        return 0.0
+    conc_a, conc_b = sa & CONCENTRACAO, b & CONCENTRACAO
+    if conc_a and conc_b and not conc_a & conc_b:
+        return 0.0
+    exig = set()
+    for w in obrigatorios(tokens(re.sub(CONTAGEM, " ", norm(nosso)))):
+        if re.fullmatch(r"\d+(v|w|hz|lumens)", w) or re.fullmatch(r"\d{1,5}", w):
+            continue                                    # voltagem, potência, número solto
+        u = UNID_ML.match(w)
+        if u and not any(re.fullmatch(r"\d+" + u.group(1), x) for x in b):
+            continue                                    # card não fala da capacidade: não exige
+        exig.add(w)
+    if not exig or not exig <= b:
+        return 0.0 if exig else parecido(nosso, outro, marca)
+    palavras = [w for w in a if not re.search(r"\d", w)][:10]
+    return sum(1 for w in palavras if w in b) / len(palavras) if palavras else 1.0
+
+
 def produto_buscape(p, hits):
-    """O card de PRODUTO (não oferta solta) do mesmo item na busca -> url ou None."""
+    """O card de PRODUTO (não oferta solta) do mesmo item na busca -> (url ou None, nomes vistos)."""
     nome, marca = p["name"], p.get("brand") or ""
-    corte = 0.75 if obrigatorios(tokens(nome)) else 0.85
-    melhor = None
+    melhor, vistos = None, []
     for h in hits or []:
         if h.get("type") != "product" or not h.get("url"):
             continue
-        s = parecido(nome, h.get("name") or "", marca)
-        if s >= corte and (not melhor or s > melhor[0]):
+        vistos.append(h.get("name") or "")
+        s = parecido_card(nome, h.get("name") or "", marca)
+        if s >= 0.5 and (not melhor or s > melhor[0]):
             melhor = (s, h["url"])
-    return melhor[1] if melhor else None
+    return (melhor[1] if melhor else None), vistos[:3]
 
 
 def passo_h90(P, medias, hoje, agora, cache_hits, teste=False):
@@ -497,7 +529,9 @@ def passo_h90(P, medias, hoje, agora, cache_hits, teste=False):
             b, bn = None, 0
             fonte, hits = cache_hits.get(pid) or buscar(consulta(p["name"]))
             if fonte:
-                url = produto_buscape(p, hits)
+                url, vistos = produto_buscape(p, hits)
+                if not url:
+                    resumo(f"  h90 [{pid}] sem card igual no {fonte}: {' | '.join(v[:60] for v in vistos) or 'nenhum card'}")
                 if url:
                     b, bn = historico_buscape(fonte, url, hoje)
                     time.sleep(random.uniform(*PAUSA))
