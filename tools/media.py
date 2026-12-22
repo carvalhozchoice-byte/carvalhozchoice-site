@@ -12,8 +12,16 @@ Mesmo produto = as palavras do nome batem (60% ou mais) e modelo, tamanho,
 quantidade e voltagem são iguais. Mercado Livre, Shopee e afins não contam.
 Precisa de 3 ofertas iguais ou mais; senão, não grava média (fica sem).
 
-Uso: python tools/media.py --teste 15 | --rodada | --todos
+Uso: python tools/media.py --teste 15 | --rodada | --todos | --h90
   --rodada: um quarto do catálogo (vai girando: 6h, 11h, 17h, 22h) + candidatos da vitrine
+  --h90: só o passo do menor preço em 90 dias (sem refazer as médias)
+
+Menor preço em 90 dias (22/12): pra cada candidato a achado (preço do site 30% e R$ 30 abaixo da
+média de fora), o robô abre a página do produto no Buscapé e lê o histórico de preço (o menor preço
+de cada dia, ~40 dias), soma com o nosso histórico (dados/precos-historico.json, tools/historico.py)
+e grava em dados/medias.json o campo h90 = {r: menor preço de referência, f: de onde veio, d: dia}.
+Achado só vale se o preço do site for <= r (+1%). Sem Buscapé e com menos de 30 dias de histórico
+próprio, não grava h90 (sem histórico confiável = não é achado).
 """
 import datetime as dt
 import gzip
@@ -30,6 +38,9 @@ import urllib.parse
 import urllib.request
 import zlib
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import historico  # noqa: E402
+
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DADOS = os.path.join(RAIZ, "dados")
 MEDIAS = os.path.join(DADOS, "medias.json")
@@ -40,6 +51,9 @@ FUSO = dt.timezone(dt.timedelta(hours=-3))
 FONTES = [("Buscapé", "https://www.buscape.com.br/search?q={}"), ("Zoom", "https://www.zoom.com.br/search?q={}")]
 MIN_OFERTAS = 3
 PAUSA = (1.2, 2.5)            # segundos entre buscas, pra não pesar no Buscapé
+H90_MIN_DIAS_BUSCAPE = 20   # dias com preço no gráfico do Buscapé pra valer como histórico
+H90_MIN_DIAS_PROPRIO = 30   # dias de histórico próprio pra valer sozinho
+H90_JANELA = 90
 LOJAS_IGNORADAS = ("mercado livre", "mercadolivre", "shopee", "aliexpress", "shein", "temu", "olx", "enjoei", "wish")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 CAB = {"User-Agent": UA, "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
@@ -409,6 +423,148 @@ def marcados(P, medias, hist, hoje, agora):
     return len(mudou), len(acima), len(vencendo), len(sem_cob)
 
 
+# --------------------------------------------------------------- menor preço em 90 dias
+def nota(p):
+    m = re.search(r"nota (\d),(\d)", p.get("desc") or "")
+    return float(f"{m.group(1)}.{m.group(2)}") if m else None
+
+
+def candidato(p, medias, hoje):
+    """Passa na régua de preço (30% e R$ 30 abaixo da média de fora de até 7 dias)?"""
+    m = media_valendo(p, medias, hoje)
+    if not m or idade(m.get("d", ""), hoje) > 7:
+        return False
+    v, mv = num(p.get("price")), num(m["v"])
+    return bool(v and mv and mv - v >= 30 and (mv - v) / mv >= 0.30)
+
+
+def historico_buscape(fonte, url, hoje):
+    """Página do produto no Buscapé/Zoom -> (menor preço da janela, dias com preço) ou (None, 0)."""
+    base = dict(FONTES)[fonte].split("/search")[0]
+    st, pg = baixar(url if url.startswith("http") else base + url)
+    m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', pg or "", re.S)
+    if st != 200 or not m:
+        return None, 0
+    try:
+        ph = json.loads(m.group(1))["props"]["initialReduxState"]["priceHistory"]["priceHistory"]
+    except (KeyError, TypeError, ValueError):
+        return None, 0
+    ini = (hoje - dt.timedelta(days=H90_JANELA)).isoformat()
+    vals = {}
+    for v in (ph or {}).values():
+        for d in (v or {}).get("days") or []:
+            x = num(d.get("price"))
+            if x and ini <= str(d.get("date")) <= hoje.isoformat():
+                vals[d["date"]] = min(x, vals.get(d["date"], x))
+    return (min(vals.values()), len(vals)) if vals else (None, 0)
+
+
+UNID_ML = re.compile(r"^\d+(gb|tb|ml|l|kg|g|mm|cm|pol|mah|btu)$")
+
+
+def parecido_card(nosso, outro, marca=""):
+    """Card de produto do Buscapé tem nome curto: voltagem/potência não entram; código de modelo
+    (letra + número, ex.: bfr50, a158wa, 2115ucj) e capacidade (128gb, 100ml) têm que bater."""
+    a, b = tokens(nosso), set(tokens(outro))
+    if not a or not b or (marca and not set(tokens(marca)) <= b):
+        return 0.0
+    sa = set(a)
+    extra = ((b - sa) & VARIANTE) - GENERO
+    if "sem" in b:
+        extra.discard("oleo")                           # "sem óleo" da air fryer não é variante
+    if extra:
+        return 0.0
+    conc_a, conc_b = sa & CONCENTRACAO, b & CONCENTRACAO
+    if conc_a and conc_b and not conc_a & conc_b:
+        return 0.0
+    exig = set()
+    for w in obrigatorios(tokens(re.sub(CONTAGEM, " ", norm(nosso)))):
+        if re.fullmatch(r"\d+(v|w|hz|lumens)", w) or re.fullmatch(r"\d{1,5}", w):
+            continue                                    # voltagem, potência, número solto
+        u = UNID_ML.match(w)
+        if u and not any(re.fullmatch(r"\d+" + u.group(1), x) for x in b):
+            continue                                    # card não fala da capacidade: não exige
+        exig.add(w)
+    if not exig or not exig <= b:
+        return 0.0 if exig else parecido(nosso, outro, marca)
+    palavras = [w for w in a if not re.search(r"\d", w)][:10]
+    return sum(1 for w in palavras if w in b) / len(palavras) if palavras else 1.0
+
+
+def produto_buscape(p, hits):
+    """O card de PRODUTO (não oferta solta) do mesmo item na busca -> (url ou None, nomes vistos)."""
+    nome, marca = p["name"], p.get("brand") or ""
+    melhor, vistos = None, []
+    for h in hits or []:
+        if h.get("type") != "product" or not h.get("url"):
+            continue
+        vistos.append(h.get("name") or "")
+        s = parecido_card(nome, h.get("name") or "", marca)
+        if s >= 0.5 and (not melhor or s > melhor[0]):
+            melhor = (s, h["url"])
+    return (melhor[1] if melhor else None), vistos[:3]
+
+
+def passo_h90(P, medias, hoje, agora, cache_hits, teste=False):
+    """Grava medias[id]['h90'] pros candidatos a achado (ver o topo do arquivo)."""
+    try:
+        with open(historico.ARQ, encoding="utf-8") as f:
+            proprio = json.load(f).get("itens", {})
+    except (OSError, ValueError):
+        proprio = {}
+    cont = {"cand": 0, "buscape": 0, "ok": 0, "passa": 0}
+    for p in elegiveis(P):
+        pid = str(p["id"])
+        e = medias.get(pid) or {}
+        velho = e.get("h90") and idade(e["h90"].get("d", ""), hoje) > 2
+        if not candidato(p, medias, hoje):
+            if velho:
+                e.pop("h90", None)
+            continue
+        cont["cand"] += 1
+        e = medias.setdefault(pid, {})
+        h = e.get("h90") or {}
+        b, bn = (num(h.get("b")), h.get("bn", 0)) if h.get("bd") == f"{hoje:%d/%m}" and h.get("b") else (None, -1)
+        if bn == -1:   # ainda não leu o gráfico hoje
+            b, bn = None, 0
+            fonte, hits = cache_hits.get(pid) or buscar(consulta(p["name"]))
+            if fonte:
+                url, vistos = produto_buscape(p, hits)
+                if not url:
+                    resumo(f"  h90 [{pid}] sem card igual no {fonte}: {' | '.join(v[:60] for v in vistos) or 'nenhum card'}")
+                if url:
+                    b, bn = historico_buscape(fonte, url, hoje)
+                    time.sleep(random.uniform(*PAUSA))
+            h = {"bd": f"{hoje:%d/%m}", "bn": bn}
+            if b:
+                h["b"] = br(b)
+        if b and bn < H90_MIN_DIAS_BUSCAPE:
+            b = None
+        if b:
+            cont["buscape"] += 1
+        own, span = historico.referencia(proprio, p, hoje, H90_JANELA)
+        refs, desc = [], []
+        if b:
+            refs.append(b)
+            desc.append(f"Buscapé {bn} dias (menor R$ {br(b)})")
+        if own:
+            refs.append(own)
+            desc.append(f"nosso histórico {span} dias (menor R$ {br(own)})")
+        confiavel = bool(b) or (own and span >= H90_MIN_DIAS_PROPRIO)
+        for c in ("r", "f", "d"):
+            h.pop(c, None)
+        if confiavel:
+            cont["ok"] += 1
+            r = min(refs)
+            h.update(r=br(r), f=" + ".join(desc), d=f"{hoje:%d/%m}")
+            if num(p.get("price")) <= r * 1.01:
+                cont["passa"] += 1
+        e["h90"] = h
+        if teste:
+            resumo(f"  h90 [{pid}] {p['name'][:60]} | site R$ {p['price']} | {h}")
+    return cont
+
+
 def resumo(txt):
     print(txt, flush=True)
     arq = os.environ.get("GITHUB_STEP_SUMMARY")
@@ -418,7 +574,8 @@ def resumo(txt):
 
 
 def main():
-    modo = "teste" if "--teste" in sys.argv else "todos" if "--todos" in sys.argv else "rodada"
+    modo = ("teste" if "--teste" in sys.argv else "todos" if "--todos" in sys.argv
+            else "h90" if "--h90" in sys.argv else "rodada")
     n_teste = int(sys.argv[sys.argv.index("--teste") + 1]) if modo == "teste" and len(sys.argv) > sys.argv.index("--teste") + 1 else 15
     agora = dt.datetime.now(FUSO)
     hoje = agora.date()
@@ -433,7 +590,8 @@ def main():
                 e.pop(c, None)
     hist = ler_json(HIST, {})
     hist = {k: {d: (x if isinstance(x, dict) else {"v": x}) for d, x in h.items()} for k, h in hist.items()}
-    alvo = escolher(P, medias, modo, n_teste, hoje, agora)
+    alvo = [] if modo == "h90" else escolher(P, medias, modo, n_teste, hoje, agora)
+    cache_hits = {}
     resumo(f"Modo {modo}: {len(alvo)} produtos")
     feitos = sem_par = 0
     bloqueado = False
@@ -449,6 +607,7 @@ def main():
             continue
         feitos += 1
         pid = str(p["id"])
+        cache_hits[pid] = (fonte, hits)
         vmed, usadas = media_de(p, hits) if pid in com_media else (None, [])
         e = medias.setdefault(pid, {})
         dia = hist.setdefault(pid, {}).setdefault(hoje.isoformat(), {})
@@ -475,6 +634,10 @@ def main():
             for u in usadas[:6]:
                 resumo(f"    R$ {br(u[0])} | {u[1]} | {u[2][:70]} | {u[3]}")
         time.sleep(random.uniform(*PAUSA))
+    if not bloqueado:
+        h = passo_h90(P, medias, hoje, agora, cache_hits, modo == "teste")
+        resumo(f"Menor preço em 90 dias: {h['cand']} candidatos (30% e R$ 30 abaixo da média de fora), "
+               f"{h['buscape']} com gráfico do Buscapé, {h['ok']} com histórico confiável, {h['passa']} no menor preço (passam).")
     corte = (hoje - dt.timedelta(days=60)).isoformat()
     hist = {k: {d: v for d, v in h.items() if d >= corte and v} for k, h in hist.items()}
     na, nb = relatorio(P, medias, hoje, agora, feitos, sem_par, bloqueado)
@@ -482,7 +645,9 @@ def main():
     resumo(f"Marcados: {mm[0]} mudaram, {mm[1]} acima da média, {mm[2]} com conferência vencendo/vencida, {mm[3]} sem cobertura do comparador.")
     resumo(f"\n{feitos} buscados, {feitos - sem_par} com média, {sem_par} sem par igual, em {time.time() - inicio:.0f}s."
            f" Relatório: {na} acima da média, {nb} candidatos à vitrine.")
-    if modo != "teste":
+    if modo == "h90":
+        gravar_json(MEDIAS, medias)
+    elif modo != "teste":
         gravar_json(MEDIAS, medias)
         gravar_json(HIST, hist)
     else:
