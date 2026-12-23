@@ -1,16 +1,17 @@
-# Média de outras lojas, 22/12 18:00
+# Média de outras lojas, 22/12 22:54
 
-Nesta rodada: 0 buscados, 0 sem par igual (ficam sem média automática).
+Nesta rodada: 150 buscados, 115 sem par igual (ficam sem média automática).
 
 Média = a mais nova entre a do site (conferida à mão) e a automática. Só conta média de até 7 dias.
 
-## Acima da média, pra sair (2)
+## Acima da média, pra sair (3)
 Ração e areia: só acima de 15%. Ninguém tira sozinho: confere e decide.
 
-- [845] Perfume Armani Code Eau de Toilette Masculino 200ml: site R$ 838,66, média R$ 812,35 (Buscapé, auto: 8 ofertas iguais entre R$ 629,00 e R$ 890,00, 22/12), 3% acima
+- [159] Perfume Rabanne Invictus Parfum Edp 100ml: site R$ 560,24, média R$ 446,16 (Buscapé, auto: 10 ofertas iguais entre R$ 349,69 e R$ 849,00, 22/12), 26% acima
+- [845] Perfume Armani Code Eau de Toilette Masculino 200ml: site R$ 838,66, média R$ 812,35 (Buscapé, auto: 8 ofertas iguais entre R$ 629,00 e R$ 918,38, 22/12), 3% acima
 - [69] Colônia Natura Homem Absoluto 100ml: site R$ 150,33, média R$ 145,79 (Buscapé, auto: 10 ofertas iguais entre R$ 128,80 e R$ 263,49, 22/12), 3% acima
 
-## Bem abaixo da média, candidatos à vitrine (40)
+## Bem abaixo da média, candidatos à vitrine (41)
 25% a 60% abaixo e pelo menos R$ 20.
 
 - [166] Special Oud Al Wataniah Masculino 100 Ml: site R$ 129,90, média R$ 284,99 (22/12), 54% abaixo
@@ -35,7 +36,6 @@ Ração e areia: só acima de 15%. Ninguém tira sozinho: confere e decide.
 - [1102] Revlon Uniq One Tratamento 10 em 1 Leave-in 150ml: site R$ 46,79, média R$ 73,00 (20/12), 36% abaixo
 - [963] Aparador Philips Multigroom All-in-One Série 3000 8 em 1 MG3917/15: site R$ 170,71, média R$ 259,00 (20/12), 34% abaixo
 - [1305] Kit com 2 Cuecas Calvin Klein Low Rise Trunk Cotton: site R$ 69,99, média R$ 104,50 (22/12), 33% abaixo
-- [1260] Liz D'essence Desodorante Colônia 100ml, O Boticário: site R$ 115,00, média R$ 169,90 (22/12), 32% abaixo
 - [1300] Air Fryer Oven Philco PAF15B 15L Dupla Resistência 1800W: site R$ 419,00, média R$ 619,00 (20/12), 32% abaixo
 - [1299] Air Fryer Britânia 5,5L 1500W Antiaderente Redstone BFR50 220V: site R$ 239,00, média R$ 346,00 (20/12), 31% abaixo
 - [835] Kit Fran Love Gloss Labial e Lápis Labial By Franciny Ehlke: site R$ 59,99, média R$ 86,64 (22/12), 31% abaixo
@@ -43,13 +43,15 @@ Ração e areia: só acima de 15%. Ninguém tira sozinho: confere e decide.
 - [647] Relógio Technos Feminino Mini Bicolor GL32BC/1K: site R$ 377,00, média R$ 540,00 (22/12), 30% abaixo
 - [186] Chinelo Lacoste Slide Original: site R$ 139,58, média R$ 199,00 (22/12), 30% abaixo
 - [741] Tinta Eucatex Peg & Pinte Acrílica Fosca Branco Neve 18L: site R$ 174,90, média R$ 248,76 (22/12), 30% abaixo
+- [1022] Body Splash Victoria's Secret Pure Seduction 250ml: site R$ 125,00, média R$ 177,32 (22/12), 30% abaixo
 - [1306] Liquidificador Britânia BLQ1100 1100W 2,7L Preto: site R$ 89,91, média R$ 127,17 (22/12), 29% abaixo
 - [58] Perfume Árabe 9pm Afnan 100ml: site R$ 213,00, média R$ 299,00 (20/12), 29% abaixo
+- [351] Perfume Gabriela Sabatini EDT 60ml Feminino: site R$ 96,81, média R$ 135,85 (22/12), 29% abaixo
 - [1273] Body Splash Victoria's Secret Midnight Bloom 250ml: site R$ 119,00, média R$ 166,94 (22/12), 29% abaixo
 - [1020] Body Mist Victoria's Secret Bare Vanilla 250ml: site R$ 128,99, média R$ 180,00 (20/12), 28% abaixo
-- [1022] Body Splash Victoria's Secret Pure Seduction 250ml: site R$ 125,00, média R$ 173,53 (22/12), 28% abaixo
 - [52] Perfume Rabanne Invictus Victory Absolu Parfum Intense 100 ml: site R$ 588,28, média R$ 809,97 (22/12), 27% abaixo
 - [1114] Proteína Max Titanium Whey Pro Concentrado Cookies 1kg: site R$ 96,90, média R$ 133,29 (20/12), 27% abaixo
+- [1260] Liz D'essence Desodorante Colônia 100ml, O Boticário: site R$ 115,00, média R$ 157,40 (22/12), 27% abaixo
 - [1293] Samsung Galaxy S26 5G 256GB 12GB Preto: site R$ 4.077,39, média R$ 5.564,89 (20/12), 27% abaixo
 - [75] Natura Homem Aromáticos Deo Colônia 100 ml: site R$ 103,45, média R$ 140,48 (22/12), 26% abaixo
 - [1107] Mala de Bordo 10kg Vegas 3.0 Samsonite Preta: site R$ 770,72, média R$ 1.030,00 (16/12), 25% abaixo
