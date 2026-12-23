@@ -1,6 +1,6 @@
-# Média de outras lojas, 23/12 06:28
+# Média de outras lojas, 23/12 06:38
 
-Nesta rodada: 153 buscados, 119 sem par igual (ficam sem média automática).
+Nesta rodada: 151 buscados, 119 sem par igual (ficam sem média automática).
 
 Média = a mais nova entre a do site (conferida à mão) e a automática. Só conta média de até 7 dias.
 
