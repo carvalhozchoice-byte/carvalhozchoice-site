@@ -1,4 +1,4 @@
-# Média de outras lojas, 24/12 01:04
+# Média de outras lojas, 24/12 01:28
 
 Nesta rodada: 0 buscados, 0 sem par igual (ficam sem média automática).
 
@@ -10,7 +10,7 @@ Ração e areia: só acima de 15%. Ninguém tira sozinho: confere e decide.
 - [1301] Lavadora de Alta Pressão WAP Líder 2200 1750W 1800 PSI 220V: site R$ 733,36, média R$ 700,00 (Zoom, menor preço fora: Amazon R$ 700 na 220V (Magazine Luiza R$ 800, Webcontinental R$ 858), 20/12), 5% acima
 - [845] Perfume Armani Code Eau de Toilette Masculino 200ml: site R$ 838,66, média R$ 812,35 (Buscapé, auto: 8 ofertas iguais entre R$ 629,00 e R$ 918,38, 22/12), 3% acima
 
-## Bem abaixo da média, candidatos à vitrine (45)
+## Bem abaixo da média, candidatos à vitrine (44)
 25% a 60% abaixo e pelo menos R$ 20.
 
 - [166] Special Oud Al Wataniah Masculino 100 Ml: site R$ 129,99, média R$ 284,99 (22/12), 54% abaixo
@@ -20,7 +20,6 @@ Ração e areia: só acima de 15%. Ninguém tira sozinho: confere e decide.
 - [1304] Tênis New Balance Dynasoft Flash V7 Masculino Preto: site R$ 299,99, média R$ 539,99 (22/12), 44% abaixo
 - [14] LEGO Classic Maleta Criativa, 213 peças: site R$ 120,36, média R$ 215,12 (23/12), 44% abaixo
 - [1116] Coleira Antiparasitária MSD Scalibor 48cm: site R$ 53,42, média R$ 92,00 (20/12), 42% abaixo
-- [315] Tênis Masculino Break Start adidas: site R$ 238,99, média R$ 409,90 (24/12), 42% abaixo
 - [346] Perfume Yara Lattafa Feminino EDP 100ml: site R$ 176,36, média R$ 296,11 (23/12), 40% abaixo
 - [659] Apple iPhone 16e 128GB Preto: site R$ 3.157,55, média R$ 5.273,01 (23/12), 40% abaixo
 - [213] LEGO Botanicals Bonsai 10281: site R$ 289,77, média R$ 474,99 (23/12), 39% abaixo
