@@ -1,0 +1,65 @@
+# Garimpo 24/12 00:41: filtro de promoção de verdade
+
+2 de 62 passam.
+- não | Fritadeira Air Fryer Philco PAF11B 11 Litros | R$ 296,10 | sem média de outras lojas (precisa 3 ofertas iguais de 2 lojas)
+- não | Gin Tanqueray London Dry 750ml | R$ 80,97 | só 3% (R$ 2,72) abaixo da média R$ 83,69
+- não | Climatizador Symphony Ventus 7i 7 Litros | R$ 380,88 | sem média de outras lojas (precisa 3 ofertas iguais de 2 lojas)
+- não | Micro-ondas Electrolux ME23B 23L | R$ 460,06 | sem média de outras lojas (precisa 3 ofertas iguais de 2 lojas)
+- não | Air Fryer Oven Britânia 11L BFR2200 | R$ 329,00 | sem média de outras lojas (precisa 3 ofertas iguais de 2 lojas)
+- não | Motorola Edge 60 Neo 512GB 12GB | R$ 2159,10 | acima do menor preço do gráfico (40 dias): R$ 1.753,00
+- não | Samsung Galaxy A57 5G 128GB 8GB | R$ 1998,90 | só -11% (R$ -199,90) abaixo da média R$ 1.799,00
+- não | Máquina de Gelo Elgin Easy Ice 12kg | R$ 474,90 | sem média de outras lojas (precisa 3 ofertas iguais de 2 lojas)
+- não | Whisky Johnnie Walker Red Label 1L | R$ 74,20 | só 0% (R$ 0,00) abaixo da média R$ 74,20
+- não | Apple iPhone 15 256GB | R$ 4369,05 | sem média de outras lojas (precisa 3 ofertas iguais de 2 lojas)
+- não | Air Fryer Oven Philco PAF15C 15 Litros | R$ 449,00 | sem média de outras lojas (precisa 3 ofertas iguais de 2 lojas)
+- não | Air Fryer Philco PAF95A 9,5L | R$ 349,00 | só -5% (R$ -17,45) abaixo da média R$ 331,55
+- não | Liquidificador Mondial Pratic Turbo L-98-B 550W | R$ 95,04 | só -12% (R$ -10,10) abaixo da média R$ 84,94
+- não | Samsung Galaxy A37 5G 256GB 8GB | R$ 1989,00 | só -11% (R$ -189,99) abaixo da média R$ 1.799,01
+- não | Panela de Arroz Mondial Fast Rice 5 Premium NPE-08-5X | R$ 137,97 | só -1% (R$ -1,97) abaixo da média R$ 136,00
+- não | Carolina Herrera 212 NYC Men Eau de Toilette 100ml | R$ 568,99 | só -21% (R$ -99,99) abaixo da média R$ 469,00
+- não | Samsung Galaxy Tab S10 FE 5G 128GB | R$ 2960,17 | sem média de outras lojas (precisa 3 ofertas iguais de 2 lojas)
+- não | Fone Soundcore P20i | R$ 149,00 | sem média de outras lojas (precisa 3 ofertas iguais de 2 lojas)
+- não | Aspirador Vertical WAP High Speed Max 1350W | R$ 139,00 | sem média de outras lojas (precisa 3 ofertas iguais de 2 lojas)
+- não | Multifuncional Epson EcoTank L5590 | R$ 2445,43 | sem média de outras lojas (precisa 3 ofertas iguais de 2 lojas)
+- não | Câmera Intelbras IM4 Dual Wi-Fi | R$ 330,65 | só -40% (R$ -94,04) abaixo da média R$ 236,61
+- não | Whey Black Skull 100% HD 900g | R$ 99,90 | só 5% (R$ 5,37) abaixo da média R$ 105,27
+- não | Modelador Taiff Curves 25mm | R$ 192,34 | só -5% (R$ -9,67) abaixo da média R$ 182,67
+- não | Batedeira Planetária Britânia BBP900A 900W | R$ 269,00 | só 20% (R$ 69,11) abaixo da média R$ 338,11
+- não | Cafeteira Espresso Tres 3 Corações Luna | R$ 387,03 | só -6% (R$ -20,73) abaixo da média R$ 366,30
+- não | Apple iPhone Air 512GB | R$ 5669,10 | só -11% (R$ -570,10) abaixo da média R$ 5.099,00
+- não | Cooktop Dako Pratiko 4 bocas | R$ 397,85 | sem média de outras lojas (precisa 3 ofertas iguais de 2 lojas)
+- não | Aspirador Vertical WAP Power Speed 2000W | R$ 699,00 | sem média de outras lojas (precisa 3 ofertas iguais de 2 lojas)
+- não | Creatina Vitafor 300g | R$ 57,33 | sem média de outras lojas (precisa 3 ofertas iguais de 2 lojas)
+- não | Whisky Ballantines Finest 1L | R$ 64,47 | sem média de outras lojas (precisa 3 ofertas iguais de 2 lojas)
+- não | Chaleira Elétrica Mondial Pratic CE-06 | R$ 78,56 | sem média de outras lojas (precisa 3 ofertas iguais de 2 lojas)
+- não | Bicicleta Caloi Aspen Aro 29 | R$ 1373,00 | só -15% (R$ -180,76) abaixo da média R$ 1.192,24
+- não | Perfume Carolina Herrera Good Girl Eau de Parfum 150ml | R$ 774,00 | só -11% (R$ -74,81) abaixo da média R$ 699,19
+- não | Aspirador Vertical Philco PAS56 sem fio | R$ 399,00 | sem média de outras lojas (precisa 3 ofertas iguais de 2 lojas)
+- não | Soundbar JBL Cinema SB190 2.1 | R$ 750,40 | sem média de outras lojas (precisa 3 ofertas iguais de 2 lojas)
+- não | Caixa de Som Philips TAX3000M | R$ 919,00 | sem média de outras lojas (precisa 3 ofertas iguais de 2 lojas)
+- não | Geladeira Consul CRA30MB 263 Litros | R$ 1605,40 | sem média de outras lojas (precisa 3 ofertas iguais de 2 lojas)
+- não | Whey 100% Pure Integralmedica 900g refil | R$ 156,00 | só 0% (R$ 0,00) abaixo da média R$ 156,00
+- não | Samsung Galaxy Fit 3 | R$ 269,00 | sem média de outras lojas (precisa 3 ofertas iguais de 2 lojas)
+- não | Torre de Som LG XBOOM RNC5 | R$ 735,37 | sem média de outras lojas (precisa 3 ofertas iguais de 2 lojas)
+- não | Máquina de Lavar Consul 13kg CWH13AB | R$ 1580,02 | só -7% (R$ -101,02) abaixo da média R$ 1.479,00
+- não | Monitor LG UltraGear 25 200Hz 25GS50F | R$ 799,90 | sem média de outras lojas (precisa 3 ofertas iguais de 2 lojas)
+- não | Whey Iso Triple Zero Integralmedica 900g | R$ 294,00 | sem média de outras lojas (precisa 3 ofertas iguais de 2 lojas)
+- não | Espremedor Mondial Premium E-02 | R$ 62,57 | só -1% (R$ -0,47) abaixo da média R$ 62,10
+- não | Aspirador Vertical Philco PAS4000V Power Clean | R$ 230,54 | sem média de outras lojas (precisa 3 ofertas iguais de 2 lojas)
+- não | Micro-ondas LG 30L Limpa Fácil | R$ 689,00 | sem média de outras lojas (precisa 3 ofertas iguais de 2 lojas)
+- PASSA | Perfume Lancôme La Vie Est Belle Eau de Parfum | R$ 368,86 | 35% abaixo da média R$ 569,26 e no menor preço de 40 dias (menor fora R$ 1.061,92)
+- não | Whey 100% Pure Integralmedica 900g pouch | R$ 155,00 | só 1% (R$ 1,00) abaixo da média R$ 156,00
+- não | Multiprocessador Philco 5 em 1 1000W | R$ 229,00 | só 19% (R$ 55,05) abaixo da média R$ 284,05
+- não | Prancha Mondial Golden Rose P-20 | R$ 98,94 | só 14% (R$ 15,96) abaixo da média R$ 114,90
+- não | Vodka Absolut Raspberri 750ml | R$ 68,82 | só -4% (R$ -2,41) abaixo da média R$ 66,41
+- não | Escova Secadora Revlon One Step Root Booster | R$ 294,31 | sem média de outras lojas (precisa 3 ofertas iguais de 2 lojas)
+- não | Escova Térmica Gama Eleganza Plus | R$ 119,90 | sem média de outras lojas (precisa 3 ofertas iguais de 2 lojas)
+- não | Motorola Edge 60 Fusion 256GB | R$ 2191,93 | sem média de outras lojas (precisa 3 ofertas iguais de 2 lojas)
+- não | LEGO Creator 31376 Hamster | R$ 53,89 | sem gráfico de preço do mesmo produto no Buscapé (sem histórico confiável)
+- não | Escova Secadora Mondial ES-50 1300W | R$ 104,00 | sem média de outras lojas (precisa 3 ofertas iguais de 2 lojas)
+- não | Fone JBL Soundgear Clips OpenSound | R$ 447,20 | sem média de outras lojas (precisa 3 ofertas iguais de 2 lojas)
+- não | Air Fryer Philco PAF12A Barbecue | R$ 499,00 | sem média de outras lojas (precisa 3 ofertas iguais de 2 lojas)
+- não | Whey 100% Pure Integralmedica 900g cookies | R$ 188,38 | só -21% (R$ -32,38) abaixo da média R$ 156,00
+- não | Mala Samsonite Vegas 3.0 Grande | R$ 719,54 | sem média de outras lojas (precisa 3 ofertas iguais de 2 lojas)
+- PASSA | Perfume Orientica Royal Amber Eau de Parfum 80ml | R$ 278,00 | 29% abaixo da média R$ 389,21 e no menor preço de 40 dias (menor fora R$ 639,90)
+- não | Powerbank Baseus AM41 Magsafe 10000mAh | R$ 311,41 | sem média de outras lojas (precisa 3 ofertas iguais de 2 lojas)
