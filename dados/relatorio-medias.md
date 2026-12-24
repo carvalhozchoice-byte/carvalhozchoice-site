@@ -1,6 +1,6 @@
-# Média de outras lojas, 23/12 17:27
+# Média de outras lojas, 23/12 22:54
 
-Nesta rodada: 154 buscados, 116 sem par igual (ficam sem média automática).
+Nesta rodada: 152 buscados, 117 sem par igual (ficam sem média automática).
 
 Média = a mais nova entre a do site (conferida à mão) e a automática. Só conta média de até 7 dias.
 
@@ -15,12 +15,12 @@ Ração e areia: só acima de 15%. Ninguém tira sozinho: confere e decide.
 
 - [166] Special Oud Al Wataniah Masculino 100 Ml: site R$ 129,99, média R$ 284,99 (22/12), 54% abaixo
 - [36] Relógio Casio Vintage A158WA prata: site R$ 105,94, média R$ 228,44 (23/12), 54% abaixo
-- [150] Perfume Club De Nuit Iconic Armaf EDP 105ml: site R$ 182,00, média R$ 335,00 (23/12), 46% abaixo
+- [150] Perfume Club De Nuit Iconic Armaf EDP 105ml: site R$ 182,00, média R$ 331,49 (23/12), 45% abaixo
 - [410] Tênis New Balance Fresh Foam 520 V9 Masculino Verde-claro: site R$ 274,99, média R$ 500,00 (20/12), 45% abaixo
 - [1304] Tênis New Balance Dynasoft Flash V7 Masculino Preto: site R$ 299,99, média R$ 539,99 (22/12), 44% abaixo
 - [1302] Relógio Masculino Technos Prata 2115UCJ/1B Aço Inoxidável: site R$ 224,41, média R$ 390,00 (20/12), 42% abaixo
 - [1116] Coleira Antiparasitária MSD Scalibor 48cm: site R$ 53,42, média R$ 92,00 (20/12), 42% abaixo
-- [346] Perfume Yara Lattafa Feminino EDP 100ml: site R$ 176,36, média R$ 299,93 (23/12), 41% abaixo
+- [346] Perfume Yara Lattafa Feminino EDP 100ml: site R$ 176,36, média R$ 296,11 (23/12), 40% abaixo
 - [659] Apple iPhone 16e 128GB Preto: site R$ 3.157,55, média R$ 5.273,01 (23/12), 40% abaixo
 - [213] LEGO Botanicals Bonsai 10281: site R$ 289,77, média R$ 474,99 (23/12), 39% abaixo
 - [1105] Tênis Casual Feminino Advantage Base 2.0 adidas: site R$ 185,57, média R$ 299,62 (23/12), 38% abaixo
