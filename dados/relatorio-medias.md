@@ -1,6 +1,6 @@
-# Média de outras lojas, 25/12 17:26
+# Média de outras lojas, 25/12 22:50
 
-Nesta rodada: 164 buscados, 121 sem par igual (ficam sem média automática).
+Nesta rodada: 168 buscados, 128 sem par igual (ficam sem média automática).
 
 Média = a mais nova entre a do site (conferida à mão) e a automática. Só conta média de até 7 dias.
 
@@ -9,7 +9,7 @@ Ração e areia: só acima de 15%. Ninguém tira sozinho: confere e decide.
 
 - [1301] Lavadora de Alta Pressão WAP Líder 2200 1750W 1800 PSI 220V: site R$ 733,36, média R$ 700,00 (Zoom, menor preço fora: Amazon R$ 700 na 220V (Magazine Luiza R$ 800, Webcontinental R$ 858), 20/12), 5% acima
 - [845] Perfume Armani Code Eau de Toilette Masculino 200ml: site R$ 838,66, média R$ 812,35 (Buscapé, auto: 8 ofertas iguais entre R$ 629,00 e R$ 936,06, 25/12), 3% acima
-- [69] Colônia Natura Homem Absoluto 100ml: site R$ 150,33, média R$ 145,79 (Buscapé, auto: 10 ofertas iguais entre R$ 128,80 e R$ 263,49, 24/12), 3% acima
+- [69] Colônia Natura Homem Absoluto 100ml: site R$ 150,33, média R$ 145,79 (Buscapé, auto: 10 ofertas iguais entre R$ 128,80 e R$ 263,49, 25/12), 3% acima
 
 ## Bem abaixo da média, candidatos à vitrine (46)
 25% a 60% abaixo e pelo menos R$ 20.
@@ -17,8 +17,8 @@ Ração e areia: só acima de 15%. Ninguém tira sozinho: confere e decide.
 - [474] Sandália Bebecê Salto Bloco: site R$ 75,59, média R$ 187,90 (25/12), 60% abaixo
 - [166] Special Oud Al Wataniah Masculino 100 Ml: site R$ 129,99, média R$ 284,99 (22/12), 54% abaixo
 - [36] Relógio Casio Vintage A158WA prata: site R$ 105,94, média R$ 230,00 (20/12), 54% abaixo
+- [150] Perfume Club De Nuit Iconic Armaf EDP 105ml: site R$ 182,00, média R$ 331,49 (25/12), 45% abaixo
 - [410] Tênis New Balance Fresh Foam 520 V9 Masculino Verde-claro: site R$ 274,99, média R$ 500,00 (20/12), 45% abaixo
-- [150] Perfume Club De Nuit Iconic Armaf EDP 105ml: site R$ 182,00, média R$ 329,99 (25/12), 45% abaixo
 - [1304] Tênis New Balance Dynasoft Flash V7 Masculino Preto: site R$ 299,99, média R$ 539,99 (22/12), 44% abaixo
 - [14] LEGO Classic Maleta Criativa, 213 peças: site R$ 120,36, média R$ 215,12 (25/12), 44% abaixo
 - [659] Apple iPhone 16e 128GB Preto: site R$ 3.157,55, média R$ 5.590,30 (25/12), 44% abaixo
