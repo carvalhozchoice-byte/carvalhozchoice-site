@@ -1,6 +1,6 @@
-# Média de outras lojas, 27/12 17:20
+# Média de outras lojas, 27/12 22:58
 
-Nesta rodada: 165 buscados, 121 sem par igual (ficam sem média automática).
+Nesta rodada: 166 buscados, 127 sem par igual (ficam sem média automática).
 
 Média = a mais nova entre a do site (conferida à mão) e a automática. Só conta média de até 7 dias.
 
@@ -29,8 +29,6 @@ Nenhum.
 - [955] Smartwatch Samsung Galaxy Watch8 LTE 44mm com Galaxy AI e Cristal de S: site R$ 1.499,00, média R$ 2.361,45 (20/12), 37% abaixo
 - [139] Perfume Azzaro The Most Wanted Intense EDP 100 ml: site R$ 409,00, média R$ 643,09 (27/12), 36% abaixo
 - [1308] Perfume Árabe Masculino Asad Bourbon Lattafa Eau De Parfum 100ml: site R$ 187,55, média R$ 294,80 (27/12), 36% abaixo
-- [1260] Liz D'essence Desodorante Colônia 100ml, O Boticário: site R$ 110,00, média R$ 169,90 (27/12), 35% abaixo
-- [497] Batedeira Planetária Mondial 700W BP-03-P: site R$ 273,96, média R$ 419,90 (27/12), 35% abaixo
 - [1302] Relógio Masculino Technos Prata 2115UCJ/1B Aço Inoxidável: site R$ 255,01, média R$ 390,00 (20/12), 35% abaixo
 - [222] Samsung Galaxy A27 5G 128GB 6GB: site R$ 1.255,76, média R$ 1.914,17 (27/12), 34% abaixo
 - [40] Perfume Jean Paul Gaultier Le Beau Paradise Garden Eau de Parfum 125 m: site R$ 583,99, média R$ 878,74 (27/12), 34% abaixo
@@ -41,7 +39,9 @@ Nenhum.
 - [827] Sandália Feminina Moleca Salto Bloco Grosso Fivela: site R$ 74,90, média R$ 109,99 (23/12), 32% abaixo
 - [885] Espremedor Premium Mondial 30W E-02: site R$ 62,57, média R$ 91,79 (27/12), 32% abaixo
 - [52] Perfume Rabanne Invictus Victory Absolu Parfum Intense 100 ml: site R$ 585,00, média R$ 854,97 (27/12), 32% abaixo
+- [497] Batedeira Planetária Mondial 700W BP-03-P: site R$ 273,96, média R$ 398,90 (27/12), 31% abaixo
 - [475] Scarpin Vizzano Salto Médio: site R$ 95,00, média R$ 136,96 (27/12), 31% abaixo
+- [1260] Liz D'essence Desodorante Colônia 100ml, O Boticário: site R$ 110,00, média R$ 156,92 (27/12), 30% abaixo
 - [741] Tinta Eucatex Peg & Pinte Acrílica Fosca Branco Neve 18L: site R$ 174,90, média R$ 248,76 (27/12), 30% abaixo
 - [1022] Body Splash Victoria's Secret Pure Seduction 250ml: site R$ 125,00, média R$ 177,32 (27/12), 30% abaixo
 - [320] Tênis Nike Court Vision Low Next Nature Feminino Preto: site R$ 368,41, média R$ 522,49 (26/12), 29% abaixo
