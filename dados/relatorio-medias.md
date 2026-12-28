@@ -1,6 +1,6 @@
-# Média de outras lojas, 28/12 11:43
+# Média de outras lojas, 28/12 17:27
 
-Nesta rodada: 166 buscados, 124 sem par igual (ficam sem média automática).
+Nesta rodada: 166 buscados, 122 sem par igual (ficam sem média automática).
 
 Média = a mais nova entre a do site (conferida à mão) e a automática. Só conta média de até 7 dias.
 
@@ -16,27 +16,27 @@ Nenhum.
 - [1266] Perfume Árabe Sabah Al Ward Al Wataniah Feminino Eau de Parfum 100ml: site R$ 134,90, média R$ 286,39 (28/12), 53% abaixo
 - [166] Special Oud Al Wataniah Masculino 100 Ml: site R$ 139,99, média R$ 284,99 (22/12), 51% abaixo
 - [1304] Tênis New Balance Dynasoft Flash V7 Masculino Preto: site R$ 269,99, média R$ 539,99 (22/12), 50% abaixo
+- [1307] Perfume Orientica Luxury Collection Royal Amber Eau de Parfum 80ml: site R$ 279,90, média R$ 511,73 (28/12), 45% abaixo
 - [659] Apple iPhone 16e 128GB Preto: site R$ 3.205,10, média R$ 5.590,30 (28/12), 43% abaixo
-- [150] Perfume Club De Nuit Iconic Armaf EDP 105ml: site R$ 187,00, média R$ 318,75 (28/12), 41% abaixo
-- [346] Perfume Yara Lattafa Feminino EDP 100ml: site R$ 176,36, média R$ 299,96 (28/12), 41% abaixo
-- [1308] Perfume Árabe Masculino Asad Bourbon Lattafa Eau De Parfum 100ml: site R$ 187,55, média R$ 313,69 (28/12), 40% abaixo
-- [1307] Perfume Orientica Luxury Collection Royal Amber Eau de Parfum 80ml: site R$ 279,90, média R$ 465,94 (28/12), 40% abaixo
+- [346] Perfume Yara Lattafa Feminino EDP 100ml: site R$ 176,36, média R$ 299,90 (28/12), 41% abaixo
+- [150] Perfume Club De Nuit Iconic Armaf EDP 105ml: site R$ 187,00, média R$ 313,12 (28/12), 40% abaixo
 - [1273] Body Splash Victoria's Secret Midnight Bloom 250ml: site R$ 98,87, média R$ 163,86 (28/12), 40% abaixo
 - [1105] Tênis Casual Feminino Advantage Base 2.0 adidas: site R$ 185,57, média R$ 306,50 (28/12), 39% abaixo
 - [213] LEGO Botanicals Bonsai 10281: site R$ 289,77, média R$ 474,99 (23/12), 39% abaixo
+- [351] Perfume Gabriela Sabatini EDT 60ml Feminino: site R$ 75,77, média R$ 121,89 (28/12), 38% abaixo
 - [139] Perfume Azzaro The Most Wanted Intense EDP 100 ml: site R$ 409,00, média R$ 643,09 (28/12), 36% abaixo
-- [351] Perfume Gabriela Sabatini EDT 60ml Feminino: site R$ 75,77, média R$ 115,90 (28/12), 35% abaixo
+- [1308] Perfume Árabe Masculino Asad Bourbon Lattafa Eau De Parfum 100ml: site R$ 187,55, média R$ 294,80 (28/12), 36% abaixo
+- [1260] Liz D'essence Desodorante Colônia 100ml, O Boticário: site R$ 110,00, média R$ 169,90 (28/12), 35% abaixo
 - [222] Samsung Galaxy A27 5G 128GB 6GB: site R$ 1.255,76, média R$ 1.914,17 (28/12), 34% abaixo
 - [40] Perfume Jean Paul Gaultier Le Beau Paradise Garden Eau de Parfum 125 m: site R$ 583,99, média R$ 878,74 (28/12), 34% abaixo
 - [318] Tênis Masculino Olympikus Corre Vento 3: site R$ 271,99, média R$ 399,99 (24/12), 32% abaixo
 - [827] Sandália Feminina Moleca Salto Bloco Grosso Fivela: site R$ 74,90, média R$ 109,99 (23/12), 32% abaixo
 - [885] Espremedor Premium Mondial 30W E-02: site R$ 62,57, média R$ 91,79 (28/12), 32% abaixo
 - [52] Perfume Rabanne Invictus Victory Absolu Parfum Intense 100 ml: site R$ 585,00, média R$ 854,97 (28/12), 32% abaixo
-- [475] Scarpin Vizzano Salto Médio: site R$ 95,00, média R$ 136,96 (28/12), 31% abaixo
-- [1260] Liz D'essence Desodorante Colônia 100ml, O Boticário: site R$ 110,00, média R$ 156,92 (28/12), 30% abaixo
+- [475] Scarpin Vizzano Salto Médio: site R$ 95,00, média R$ 136,39 (28/12), 30% abaixo
 - [741] Tinta Eucatex Peg & Pinte Acrílica Fosca Branco Neve 18L: site R$ 174,90, média R$ 248,76 (28/12), 30% abaixo
-- [1022] Body Splash Victoria's Secret Pure Seduction 250ml: site R$ 125,00, média R$ 177,32 (28/12), 30% abaixo
 - [320] Tênis Nike Court Vision Low Next Nature Feminino Preto: site R$ 368,41, média R$ 522,49 (26/12), 29% abaixo
+- [1022] Body Splash Victoria's Secret Pure Seduction 250ml: site R$ 125,00, média R$ 175,00 (28/12), 29% abaixo
 - [1018] Body Splash Victoria's Secret Coconut Passion 250ml: site R$ 131,00, média R$ 181,44 (28/12), 28% abaixo
 - [48] Perfume Masculino Eau de Toilette Ralph Lauren Polo Green 125 ml: site R$ 456,33, média R$ 620,41 (28/12), 26% abaixo
 - [102] Monitor Gamer AOC 24G4 24" IPS 180Hz 0,5ms: site R$ 999,99, média R$ 1.349,98 (28/12), 26% abaixo
