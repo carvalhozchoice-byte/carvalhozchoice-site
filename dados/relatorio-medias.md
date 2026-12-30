@@ -1,31 +1,33 @@
-# Média de outras lojas, 29/12 17:32
+# Média de outras lojas, 29/12 22:53
 
-Nesta rodada: 425 buscados, 355 sem par igual (ficam sem média automática).
+Nesta rodada: 425 buscados, 356 sem par igual (ficam sem média automática).
 
 Média = a mais nova entre a do site (conferida à mão) e a automática. Só conta média de até 7 dias.
 
-## Acima da média, pra sair (1)
+## Acima da média, pra sair (0)
 Ração e areia: só acima de 15%. Ninguém tira sozinho: confere e decide.
 
-- [1254] Ração Golden Seleção Natural Cães Adultos Mini Bits 3kg: site R$ 64,00, média R$ 55,25 (Buscapé, auto: 4 ofertas iguais entre R$ 54,00 e R$ 59,98, 29/12), 16% acima
+Nenhum.
 
-## Bem abaixo da média, candidatos à vitrine (30)
+## Bem abaixo da média, candidatos à vitrine (32)
 25% a 60% abaixo e pelo menos R$ 20.
 
 - [36] Relógio Casio Vintage A158WA prata: site R$ 101,94, média R$ 228,97 (29/12), 55% abaixo
 - [166] Special Oud Al Wataniah Masculino 100 Ml: site R$ 139,99, média R$ 284,99 (22/12), 51% abaixo
+- [150] Perfume Club De Nuit Iconic Armaf EDP 105ml: site R$ 187,00, média R$ 374,92 (29/12), 50% abaixo
 - [1304] Tênis New Balance Dynasoft Flash V7 Masculino Preto: site R$ 269,99, média R$ 539,99 (22/12), 50% abaixo
-- [1307] Perfume Orientica Luxury Collection Royal Amber Eau de Parfum 80ml: site R$ 279,90, média R$ 511,73 (29/12), 45% abaixo
+- [604] Prancha Alisadora Mondial Golden Rose/Preto Bivolt P-20: site R$ 98,94, média R$ 183,83 (29/12), 46% abaixo
+- [1307] Perfume Orientica Luxury Collection Royal Amber Eau de Parfum 80ml: site R$ 279,90, média R$ 510,05 (29/12), 45% abaixo
 - [1273] Body Splash Victoria's Secret Midnight Bloom 250ml: site R$ 98,87, média R$ 169,15 (29/12), 42% abaixo
-- [150] Perfume Club De Nuit Iconic Armaf EDP 105ml: site R$ 187,00, média R$ 318,75 (29/12), 41% abaixo
-- [346] Perfume Yara Lattafa Feminino EDP 100ml: site R$ 176,36, média R$ 299,90 (29/12), 41% abaixo
+- [346] Perfume Yara Lattafa Feminino EDP 100ml: site R$ 176,36, média R$ 297,74 (29/12), 41% abaixo
+- [1105] Tênis Casual Feminino Advantage Base 2.0 adidas: site R$ 185,57, média R$ 306,50 (29/12), 39% abaixo
 - [659] Apple iPhone 16e 128GB Preto: site R$ 3.205,10, média R$ 5.273,01 (29/12), 39% abaixo
 - [213] LEGO Botanicals Bonsai 10281: site R$ 289,77, média R$ 474,99 (23/12), 39% abaixo
 - [351] Perfume Gabriela Sabatini EDT 60ml Feminino: site R$ 75,77, média R$ 121,89 (29/12), 38% abaixo
+- [1264] Tênis New Balance BB80 Branco Unissex: site R$ 267,89, média R$ 430,83 (29/12), 38% abaixo
 - [1308] Perfume Árabe Masculino Asad Bourbon Lattafa Eau De Parfum 100ml: site R$ 187,55, média R$ 299,00 (29/12), 37% abaixo
 - [139] Perfume Azzaro The Most Wanted Intense EDP 100 ml: site R$ 409,00, média R$ 643,09 (29/12), 36% abaixo
 - [1260] Liz D'essence Desodorante Colônia 100ml, O Boticário: site R$ 110,00, média R$ 169,90 (29/12), 35% abaixo
-- [1105] Tênis Casual Feminino Advantage Base 2.0 adidas: site R$ 185,57, média R$ 284,01 (29/12), 35% abaixo
 - [222] Samsung Galaxy A27 5G 128GB 6GB: site R$ 1.255,76, média R$ 1.914,17 (29/12), 34% abaixo
 - [40] Perfume Jean Paul Gaultier Le Beau Paradise Garden Eau de Parfum 125 m: site R$ 583,99, média R$ 878,74 (29/12), 34% abaixo
 - [318] Tênis Masculino Olympikus Corre Vento 3: site R$ 271,99, média R$ 399,99 (24/12), 32% abaixo
