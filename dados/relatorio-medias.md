@@ -1,6 +1,6 @@
-# Média de outras lojas, 31/12 11:41
+# Média de outras lojas, 31/12 17:28
 
-Nesta rodada: 425 buscados, 356 sem par igual (ficam sem média automática).
+Nesta rodada: 425 buscados, 354 sem par igual (ficam sem média automática).
 
 Média = a mais nova entre a do site (conferida à mão) e a automática. Só conta média de até 7 dias.
 
@@ -18,14 +18,13 @@ Ração e areia: só acima de 15%. Ninguém tira sozinho: confere e decide.
 - [1307] Perfume Orientica Luxury Collection Royal Amber Eau de Parfum 80ml: site R$ 279,90, média R$ 510,05 (31/12), 45% abaixo
 - [1273] Body Splash Victoria's Secret Midnight Bloom 250ml: site R$ 98,87, média R$ 169,90 (31/12), 42% abaixo
 - [222] Samsung Galaxy A27 5G 128GB 6GB: site R$ 1.255,76, média R$ 2.150,97 (31/12), 42% abaixo
-- [346] Perfume Yara Lattafa Feminino EDP 100ml: site R$ 176,36, média R$ 299,90 (31/12), 41% abaixo
+- [346] Perfume Yara Lattafa Feminino EDP 100ml: site R$ 176,36, média R$ 299,93 (31/12), 41% abaixo
 - [1105] Tênis Casual Feminino Advantage Base 2.0 adidas: site R$ 185,57, média R$ 306,50 (31/12), 39% abaixo
 - [659] Apple iPhone 16e 128GB Preto: site R$ 3.205,10, média R$ 5.273,01 (31/12), 39% abaixo
 - [351] Perfume Gabriela Sabatini EDT 60ml Feminino: site R$ 75,77, média R$ 121,89 (31/12), 38% abaixo
+- [1308] Perfume Árabe Masculino Asad Bourbon Lattafa Eau De Parfum 100ml: site R$ 187,55, média R$ 299,00 (31/12), 37% abaixo
 - [139] Perfume Azzaro The Most Wanted Intense EDP 100 ml: site R$ 409,00, média R$ 647,50 (31/12), 37% abaixo
-- [1308] Perfume Árabe Masculino Asad Bourbon Lattafa Eau De Parfum 100ml: site R$ 187,55, média R$ 294,80 (31/12), 36% abaixo
 - [497] Batedeira Planetária Mondial 700W BP-03-P: site R$ 273,96, média R$ 419,90 (31/12), 35% abaixo
-- [604] Prancha Alisadora Mondial Golden Rose/Preto Bivolt P-20: site R$ 98,94, média R$ 151,25 (31/12), 35% abaixo
 - [318] Tênis Masculino Olympikus Corre Vento 3: site R$ 271,99, média R$ 399,99 (24/12), 32% abaixo
 - [52] Perfume Rabanne Invictus Victory Absolu Parfum Intense 100 ml: site R$ 585,00, média R$ 854,97 (31/12), 32% abaixo
 - [55] Perfume Hugo Boss Bottled Night EDT 100ml: site R$ 339,00, média R$ 494,65 (31/12), 31% abaixo
@@ -35,6 +34,7 @@ Ração e areia: só acima de 15%. Ninguém tira sozinho: confere e decide.
 - [741] Tinta Eucatex Peg & Pinte Acrílica Fosca Branco Neve 18L: site R$ 174,90, média R$ 248,76 (31/12), 30% abaixo
 - [1019] Body Splash Victoria's Secret Aqua Kiss 250ml: site R$ 119,00, média R$ 168,96 (31/12), 30% abaixo
 - [320] Tênis Nike Court Vision Low Next Nature Feminino Preto: site R$ 368,41, média R$ 522,49 (26/12), 29% abaixo
+- [1264] Tênis New Balance BB80 Branco Unissex: site R$ 267,89, média R$ 368,08 (31/12), 27% abaixo
 - [48] Perfume Masculino Eau de Toilette Ralph Lauren Polo Green 125 ml: site R$ 456,33, média R$ 620,41 (31/12), 26% abaixo
 - [102] Monitor Gamer AOC 24G4 24" IPS 180Hz 0,5ms: site R$ 999,99, média R$ 1.349,98 (31/12), 26% abaixo
 - [289] Relógio Masculino Technos Racer Preto: site R$ 265,00, média R$ 357,70 (26/12), 26% abaixo
