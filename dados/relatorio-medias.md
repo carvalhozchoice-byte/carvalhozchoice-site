@@ -1,4 +1,4 @@
-# Média de outras lojas, 31/12 17:28
+# Média de outras lojas, 31/12 22:57
 
 Nesta rodada: 425 buscados, 354 sem par igual (ficam sem média automática).
 
@@ -14,17 +14,17 @@ Ração e areia: só acima de 15%. Ninguém tira sozinho: confere e decide.
 25% a 60% abaixo e pelo menos R$ 20.
 
 - [36] Relógio Casio Vintage A158WA prata: site R$ 101,94, média R$ 228,97 (31/12), 55% abaixo
-- [150] Perfume Club De Nuit Iconic Armaf EDP 105ml: site R$ 187,00, média R$ 374,92 (31/12), 50% abaixo
 - [1307] Perfume Orientica Luxury Collection Royal Amber Eau de Parfum 80ml: site R$ 279,90, média R$ 510,05 (31/12), 45% abaixo
 - [1273] Body Splash Victoria's Secret Midnight Bloom 250ml: site R$ 98,87, média R$ 169,90 (31/12), 42% abaixo
 - [222] Samsung Galaxy A27 5G 128GB 6GB: site R$ 1.255,76, média R$ 2.150,97 (31/12), 42% abaixo
-- [346] Perfume Yara Lattafa Feminino EDP 100ml: site R$ 176,36, média R$ 299,93 (31/12), 41% abaixo
-- [1105] Tênis Casual Feminino Advantage Base 2.0 adidas: site R$ 185,57, média R$ 306,50 (31/12), 39% abaixo
+- [346] Perfume Yara Lattafa Feminino EDP 100ml: site R$ 176,36, média R$ 299,90 (31/12), 41% abaixo
+- [150] Perfume Club De Nuit Iconic Armaf EDP 105ml: site R$ 187,00, média R$ 311,62 (31/12), 40% abaixo
 - [659] Apple iPhone 16e 128GB Preto: site R$ 3.205,10, média R$ 5.273,01 (31/12), 39% abaixo
 - [351] Perfume Gabriela Sabatini EDT 60ml Feminino: site R$ 75,77, média R$ 121,89 (31/12), 38% abaixo
-- [1308] Perfume Árabe Masculino Asad Bourbon Lattafa Eau De Parfum 100ml: site R$ 187,55, média R$ 299,00 (31/12), 37% abaixo
 - [139] Perfume Azzaro The Most Wanted Intense EDP 100 ml: site R$ 409,00, média R$ 647,50 (31/12), 37% abaixo
+- [1308] Perfume Árabe Masculino Asad Bourbon Lattafa Eau De Parfum 100ml: site R$ 187,55, média R$ 294,80 (31/12), 36% abaixo
 - [497] Batedeira Planetária Mondial 700W BP-03-P: site R$ 273,96, média R$ 419,90 (31/12), 35% abaixo
+- [1105] Tênis Casual Feminino Advantage Base 2.0 adidas: site R$ 185,57, média R$ 284,01 (31/12), 35% abaixo
 - [318] Tênis Masculino Olympikus Corre Vento 3: site R$ 271,99, média R$ 399,99 (24/12), 32% abaixo
 - [52] Perfume Rabanne Invictus Victory Absolu Parfum Intense 100 ml: site R$ 585,00, média R$ 854,97 (31/12), 32% abaixo
 - [55] Perfume Hugo Boss Bottled Night EDT 100ml: site R$ 339,00, média R$ 494,65 (31/12), 31% abaixo
