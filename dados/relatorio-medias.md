@@ -1,16 +1,17 @@
-# Média de outras lojas, 02/01 06:26
+# Média de outras lojas, 02/01 11:25
 
-Nesta rodada: 425 buscados, 354 sem par igual (ficam sem média automática).
+Nesta rodada: 425 buscados, 357 sem par igual (ficam sem média automática).
 
 Média = a mais nova entre a do site (conferida à mão) e a automática. Só conta média de até 7 dias.
 
-## Acima da média, pra sair (2)
+## Acima da média, pra sair (3)
 Ração e areia: só acima de 15%. Ninguém tira sozinho: confere e decide.
 
 - [1254] Ração Golden Seleção Natural Cães Adultos Mini Bits 3kg: site R$ 64,00, média R$ 53,31 (Buscapé, auto: 3 ofertas iguais entre R$ 49,44 e R$ 59,98, 02/01), 20% acima
 - [797] Lava-Louças Midea 14 Serviços Branca 127V: site R$ 3.349,00, média R$ 3.227,88 (Buscapé, auto: 5 ofertas iguais entre R$ 2.736,80 e R$ 5.479,90, 02/01), 4% acima
+- [69] Colônia Natura Homem Absoluto 100ml: site R$ 150,33, média R$ 145,55 (Buscapé, auto: 9 ofertas iguais entre R$ 128,80 e R$ 224,91, 02/01), 3% acima
 
-## Bem abaixo da média, candidatos à vitrine (25)
+## Bem abaixo da média, candidatos à vitrine (26)
 25% a 60% abaixo e pelo menos R$ 20.
 
 - [36] Relógio Casio Vintage A158WA prata: site R$ 101,94, média R$ 228,97 (02/01), 55% abaixo
@@ -37,4 +38,5 @@ Ração e areia: só acima de 15%. Ninguém tira sozinho: confere e decide.
 - [289] Relógio Masculino Technos Racer Preto: site R$ 265,00, média R$ 357,70 (26/12), 26% abaixo
 - [1019] Body Splash Victoria's Secret Aqua Kiss 250ml: site R$ 119,00, média R$ 159,90 (02/01), 26% abaixo
 - [14] LEGO Classic Maleta Criativa, 213 peças: site R$ 163,52, média R$ 219,38 (02/01), 25% abaixo
+- [847] Natura Essencial Desejos Masculino Deo Parfum 100ml: site R$ 138,00, média R$ 184,49 (02/01), 25% abaixo
 - [885] Espremedor Premium Mondial 30W E-02: site R$ 62,57, média R$ 83,44 (02/01), 25% abaixo
